@@ -193,7 +193,7 @@ export function InvoiceFormModal({ open, onClose, patient: fixedPatient, invoice
           <legend className="mb-1 text-sm font-medium text-slate-700">{t('billing.lines')}</legend>
           {hasPayments && <p className="text-xs text-slate-500">{t('billing.linesFrozen')}</p>}
           {lines.map((l, i) => {
-            const p = parsed[i];
+            const p = parsed[i]!;
             return (
               <div key={l.key} className="grid grid-cols-[1fr_auto] gap-2 rounded-xl p-3 ring-1 ring-slate-200 sm:grid-cols-[1fr_5rem_8rem_auto] sm:items-end">
                 <TextField

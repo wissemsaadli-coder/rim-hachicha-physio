@@ -64,7 +64,7 @@ export function PlanFormModal({ open, onClose, patientId, plan }: { open: boolea
     setForm((f) => {
       const phases = [...f.phases];
       const [p] = phases.splice(index, 1);
-      phases.splice(index + delta, 0, p);
+      if (p) phases.splice(index + delta, 0, p);
       return { ...f, phases };
     });
 

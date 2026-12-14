@@ -332,7 +332,7 @@ export function PatientFile({ patient }: { patient: User }) {
     const next = e.key === (rtl ? 'ArrowLeft' : 'ArrowRight') ? 1 : e.key === (rtl ? 'ArrowRight' : 'ArrowLeft') ? -1 : 0;
     if (!next) return;
     e.preventDefault();
-    const target = visible[(index + next + visible.length) % visible.length];
+    const target = visible[(index + next + visible.length) % visible.length]!;
     setTab(target.id);
     document.getElementById(`${baseId}-tab-${target.id}`)?.focus();
   };
