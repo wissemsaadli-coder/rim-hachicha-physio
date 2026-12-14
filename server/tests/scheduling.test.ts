@@ -92,6 +92,14 @@ describe('weekly rules and exceptions', () => {
     expect(res.body.slots.map((s: { time: string; capacity: number }) => `${s.time}x${s.capacity}`)).toEqual(['14:00x5', '16:00x2', '18:00x3']);
   });
 
+  it('shows past slots to the clinic but only upcoming ones to patients', async () => {
+    const { admin, patient } = await setup();
+    await everyDayAt('10:00');
+    const range = { from: localDate(-2), to: localDate(-1) };
+    expect((await admin.agent.get('/api/schedule/slots').query(range)).body.slots).toHaveLength(2);
+    expect((await patient.agent.get('/api/schedule/slots').query(range)).body.slots).toHaveLength(0);
+  });
+
   it('validates exceptions and refuses huge ranges', async () => {
     const { admin } = await setup();
     expect((await admin.agent.post('/api/schedule/exceptions').send({ kind: 'capacity', dateFrom: localDate(1) })).status).toBe(400);

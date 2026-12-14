@@ -51,7 +51,8 @@ export interface SlotView extends Slot {
   mine?: { id: string; status: string };
 }
 
-export async function slotsWithAvailability(from: string, to: string, patientId?: Types.ObjectId) {
+export async function slotsWithAvailability(from: string, to: string, opts: { patientId?: Types.ObjectId; includePast?: boolean } = {}) {
+  const { patientId, includePast = false } = opts;
   assertRange(from, to);
   const { slots, timezone } = await computeSlots(from, to);
   if (slots.length === 0) return { timezone, slots: [] as SlotView[] };
@@ -69,7 +70,7 @@ export async function slotsWithAvailability(from: string, to: string, patientId?
 
   const now = Date.now();
   const view: SlotView[] = slots
-    .filter((s) => new Date(s.start).getTime() > now)
+    .filter((s) => includePast || new Date(s.start).getTime() > now)
     .map((s) => {
       const t = new Date(s.start).getTime();
       const booked = taken.get(t) ?? 0;

@@ -8,8 +8,10 @@ Built with the MERN stack (MongoDB, Express, React, Node.js) and TypeScript, in 
 | Area | Who | Status |
 | --- | --- | --- |
 | Public website: services, rehab pages per injury (ACL…), images and videos | Everyone | Home page done, content pages in step 4 |
-| Patient space: treatment plan and next step, sessions, bills, booking requests | Patients (`client`) | Step 2 and 3 |
-| Management: patients, calendar, recurring working hours, billing, website content | Admin and staff | Accounts done, rest in steps 2 to 4 |
+| Patient space: booking requests, appointments | Patients (`client`) | Done |
+| Patient space: treatment plan and next step, sessions, bills | Patients (`client`) | Step 3 |
+| Management: patients, agenda, recurring working hours, booking requests | Admin and staff | Done |
+| Management: treatment sessions, billing, website content | Admin and staff | Steps 3 and 4 |
 
 ### Roles and permissions
 
@@ -18,6 +20,17 @@ Built with the MERN stack (MongoDB, Express, React, Node.js) and TypeScript, in 
 - **client** (patient): only ever sees their own data.
 
 Staff create patient accounts. The patient receives a temporary password and must choose their own at first sign-in. Patients sign in with their phone number or email.
+
+## Scheduling
+
+- **Weekly slots** (`Working hours` page): e.g. Mon, Wed and Sun at 14:00, or Mon–Fri from 09:00 to 12:00 (one slot per session). Each rule can set its own capacity and duration, and a validity period.
+- **Exceptions**: closures (whole days or one slot), a different capacity for one slot on one day, or an extra one-off slot.
+- **Booking rules**: session length (60 min), patients per slot (3), how far ahead patients can book, minimum notice to book and to cancel, and how many open requests a patient may have.
+- Patients see only free/full counts, never who booked. A request holds a seat until the clinic approves or declines it. Seats are allocated safely even when several patients book the last place at the same moment.
+- Staff can book a patient directly (confirmed at once), including outside working hours, and record whether the patient came.
+- In-app notifications tell the clinic about new requests and cancellations, and the patient about decisions.
+
+All times are stored in UTC and shown in the clinic time zone (`Africa/Tunis` by default), with a 24-hour clock.
 
 ## Project layout
 

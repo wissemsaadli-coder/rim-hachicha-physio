@@ -1,10 +1,11 @@
-import { Home, LayoutDashboard, LogOut, Menu, UserCog, Users, UserRound, X, type LucideIcon } from 'lucide-react';
+import { CalendarDays, CalendarPlus, CalendarRange, Clock, Home, LayoutDashboard, LogOut, Menu, UserCog, Users, UserRound, X, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet, useNavigate } from 'react-router';
 import { useAuth } from '../auth/AuthContext';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { Logo } from '../components/Logo';
+import { NotificationBell } from '../features/notifications/NotificationBell';
 import { api } from '../lib/api';
 import { cn } from '../lib/cn';
 import { fullName, initials } from '../lib/format';
@@ -29,7 +30,11 @@ export function AppLayout() {
 
   const items: NavItem[] = [
     { to: '/app', label: t('nav.overview'), icon: LayoutDashboard, end: true },
+    { to: '/app/appointments', label: t('nav.appointments'), icon: CalendarDays, roles: ['client'] },
+    { to: '/app/book', label: t('nav.book'), icon: CalendarPlus, roles: ['client'] },
+    { to: '/app/agenda', label: t('nav.agenda'), icon: CalendarRange, permission: 'appointments.read' },
     { to: '/app/clients', label: t('nav.clients'), icon: Users, permission: 'patients.read' },
+    { to: '/app/schedule', label: t('nav.schedule'), icon: Clock, permission: 'schedule.read' },
     { to: '/app/team', label: t('nav.team'), icon: UserCog, roles: ['admin'] },
     { to: '/app/account', label: t('nav.account'), icon: UserRound },
   ];
@@ -120,7 +125,7 @@ export function AppLayout() {
           <Menu className="size-6" />
         </button>
         <Logo to="/app" />
-        <span className="w-10" />
+        <NotificationBell />
       </header>
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" id="app-drawer">
@@ -141,6 +146,7 @@ export function AppLayout() {
 
       <div className="lg:ps-64">
         <div className="hidden h-14 items-center justify-end gap-3 border-b border-slate-200 bg-white px-6 lg:flex">
+          <NotificationBell />
           <LanguageSwitcher onChange={handleLanguage} />
         </div>
         <main id="main" className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-8">

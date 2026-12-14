@@ -1,9 +1,13 @@
-import { CalendarDays, UserCog, Users } from 'lucide-react';
+import { CalendarDays, Inbox, UserCog, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useAuth } from '../../auth/AuthContext';
 import { Card, PageHeader } from '../../components/ui/Card';
 import { useUsers } from '../../features/users/api';
+import { useMyAppointments, usePendingRequests } from '../../features/appointments/api';
+import { StatusBadge } from '../../features/appointments/StatusBadge';
+import { useSettings } from '../../features/schedule/api';
+import { fmtDateTime } from '../../lib/datetime';
 
 function StatCard({ label, value, to, icon: Icon }: { label: string; value?: number; to: string; icon: typeof Users }) {
   return (
@@ -21,6 +25,39 @@ function StatCard({ label, value, to, icon: Icon }: { label: string; value?: num
   );
 }
 
+function ClientOverview() {
+  const { t } = useTranslation();
+  const { data } = useMyAppointments('upcoming');
+  const next = data?.[0];
+  const { data: settings } = useSettings();
+  const { i18n } = useTranslation();
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <Card className="p-5">
+        <p className="text-sm font-medium text-slate-500">{t('dashboard.nextAppointment')}</p>
+        {next ? (
+          <div className="mt-2 flex items-center justify-between gap-3">
+            <p className="text-lg font-semibold text-slate-900 first-letter:uppercase">{fmtDateTime(next.start, settings?.timezone ?? 'Africa/Tunis', i18n.language)}</p>
+            <StatusBadge status={next.status} />
+          </div>
+        ) : (
+          <p className="mt-2 text-slate-600">{t('appointments.noneUpcoming')}</p>
+        )}
+        <Link to="/app/appointments" className="mt-3 inline-block text-sm font-medium text-brand-700 hover:underline">{t('booking.myAppointments')}</Link>
+      </Card>
+      <Link to="/app/book" className="block rounded-2xl">
+        <Card className="flex h-full items-center gap-4 bg-brand-700 p-5 text-white ring-brand-700 transition hover:bg-brand-800">
+          <CalendarDays className="size-8 shrink-0" aria-hidden />
+          <div>
+            <p className="text-lg font-semibold">{t('booking.title')}</p>
+            <p className="text-sm text-brand-100">{t('booking.intro')}</p>
+          </div>
+        </Card>
+      </Link>
+    </div>
+  );
+}
+
 function StaffOverview() {
   const { t } = useTranslation();
   const { can, user } = useAuth();
@@ -29,9 +66,16 @@ function StaffOverview() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {can('patients.read') && <StatCard label={t('dashboard.clientsCard')} value={clients.data?.total} to="/app/clients" icon={Users} />}
+      {can('appointments.read') && <PendingStat />}
       {isAdmin && <TeamStat />}
     </div>
   );
+}
+
+function PendingStat() {
+  const { t } = useTranslation();
+  const { data } = usePendingRequests();
+  return <StatCard label={t('dashboard.pendingCard')} value={data?.length} to="/app/agenda" icon={Inbox} />;
 }
 
 function TeamStat() {
@@ -48,11 +92,7 @@ export function OverviewPage() {
   return (
     <>
       <PageHeader title={t('dashboard.welcome', { name: user.firstName })} description={isClient ? t('dashboard.clientIntro') : t('dashboard.staffIntro')} />
-      {!isClient && <StaffOverview />}
-      <Card className="mt-6 flex items-start gap-4 p-5">
-        <CalendarDays className="size-6 shrink-0 text-brand-700" aria-hidden />
-        <p className="text-sm text-slate-600">{t('dashboard.upcomingFeatures')}</p>
-      </Card>
+      {isClient ? <ClientOverview /> : <StaffOverview />}
     </>
   );
 }

@@ -143,13 +143,17 @@ scheduleRouter.delete('/exceptions/:id', requirePermission('schedule.write'), va
 const slotsQuery = z.object({ from: date, to: date });
 
 /**
- * Upcoming slots with seat counts. Everyone signed in can see them, but only
+ * Slots with seat counts (patients only get upcoming ones). Everyone signed in can see them, but only
  * counts: never who is booked. Patients also see which slots are theirs.
  */
 scheduleRouter.get('/slots', validate({ query: slotsQuery }), async (req, res) => {
   const { query } = getValidated<{ query: typeof slotsQuery }>(req);
   const user = req.user!;
   const isPatient = user.role === 'client';
-  const result = await slotsWithAvailability(query.from, query.to, isPatient ? user._id : undefined);
+  // The clinic also sees past slots of the week, to review what happened.
+  const result = await slotsWithAvailability(query.from, query.to, {
+    patientId: isPatient ? user._id : undefined,
+    includePast: !isPatient,
+  });
   res.json(result);
 });

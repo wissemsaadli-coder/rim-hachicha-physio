@@ -12,6 +12,10 @@ const OverviewPage = lazy(() => import('./pages/app/OverviewPage').then((m) => (
 const AccountPage = lazy(() => import('./pages/app/AccountPage').then((m) => ({ default: m.AccountPage })));
 const UsersPage = lazy(() => import('./pages/app/UsersPage').then((m) => ({ default: m.UsersPage })));
 const UserDetailPage = lazy(() => import('./pages/app/UserDetailPage').then((m) => ({ default: m.UserDetailPage })));
+const AgendaPage = lazy(() => import('./pages/app/AgendaPage').then((m) => ({ default: m.AgendaPage })));
+const SchedulePage = lazy(() => import('./pages/app/SchedulePage').then((m) => ({ default: m.SchedulePage })));
+const BookPage = lazy(() => import('./pages/app/BookPage').then((m) => ({ default: m.BookPage })));
+const MyAppointmentsPage = lazy(() => import('./pages/app/MyAppointmentsPage').then((m) => ({ default: m.MyAppointmentsPage })));
 const LoginPage = lazy(() => import('./pages/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
 const ChangePasswordPage = lazy(() => import('./pages/auth/ChangePasswordPage').then((m) => ({ default: m.ChangePasswordPage })));
 
@@ -43,6 +47,16 @@ export function AppRoutes() {
           <Route element={<AppLayout />}>
             <Route index element={<OverviewPage />} />
             <Route path="account" element={<AccountPage />} />
+            <Route element={<RequireRole roles={['client']} />}>
+              <Route path="appointments" element={<MyAppointmentsPage />} />
+              <Route path="book" element={<BookPage />} />
+            </Route>
+            <Route path="agenda" element={<RequirePermission permission="appointments.read" />}>
+              <Route index element={<AgendaPage />} />
+            </Route>
+            <Route path="schedule" element={<RequirePermission permission="schedule.read" />}>
+              <Route index element={<SchedulePage />} />
+            </Route>
             <Route path="clients" element={<RequirePermission permission="patients.read" />}>
               <Route index element={<UsersPage role="client" />} />
               <Route path=":id" element={<UserDetailPage role="client" />} />

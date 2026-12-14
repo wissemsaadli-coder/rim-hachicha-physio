@@ -23,7 +23,8 @@
     "active": "Active",
     "inactive": "Inactive",
     "all": "All",
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "delete": "Delete"
   },
   "nav": {
     "home": "Home",
@@ -40,7 +41,12 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "language": "Language",
-    "mainNavigation": "Main navigation"
+    "mainNavigation": "Main navigation",
+    "appointments": "My appointments",
+    "book": "Book",
+    "agenda": "Agenda",
+    "schedule": "Working hours",
+    "notifications": "Notifications"
   },
   "roles": {
     "admin": "Administrator",
@@ -93,7 +99,13 @@
     "EMAIL_OR_PHONE_REQUIRED": "Enter an email address or a phone number.",
     "INVALID_DATE_OF_BIRTH": "Enter a valid date of birth.",
     "INVALID": "This value is not valid.",
-    "PASSWORDS_DONT_MATCH": "The passwords do not match."
+    "PASSWORDS_DONT_MATCH": "The passwords do not match.",
+    "INVALID_TIME": "Enter a valid time.",
+    "INVALID_DATE": "Enter a valid date.",
+    "WEEKDAYS_REQUIRED": "Choose at least one day.",
+    "END_BEFORE_START": "The end must be after the start.",
+    "SINGLE_DAY_ONLY": "This type applies to a single day.",
+    "INVALID_TIMEZONE": "Unknown time zone."
   },
   "errors": {
     "GENERIC": "Something went wrong. Please try again.",
@@ -117,7 +129,27 @@
     "USE_CHANGE_PASSWORD": "Use “Change password” for your own account.",
     "notFoundTitle": "Page not found",
     "notFoundText": "The page you are looking for does not exist or has moved.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "SLOT_FULL": "This slot was just filled. Please choose another one.",
+    "SLOT_NOT_AVAILABLE": "This time is not available for booking.",
+    "TOO_LATE_TO_BOOK": "This slot is too soon to be booked online. Please call the practice.",
+    "TOO_FAR_AHEAD": "This date is too far ahead to be booked.",
+    "TOO_MANY_PENDING_REQUESTS": "You already have several requests waiting for confirmation.",
+    "ALREADY_BOOKED": "You already have a booking in this slot.",
+    "NOT_PENDING": "This request has already been handled.",
+    "CANNOT_CANCEL": "This appointment can no longer be cancelled.",
+    "TOO_LATE_TO_CANCEL": "It is too late to cancel online (less than {{hours}} hours before). Please call the practice.",
+    "NOT_CONFIRMED": "Only confirmed appointments can be marked.",
+    "NOT_STARTED_YET": "The appointment has not started yet.",
+    "PATIENT_NOT_FOUND": "Patient not found.",
+    "PATIENT_INACTIVE": "This patient's account is disabled.",
+    "START_IN_PAST": "This time is in the past.",
+    "APPOINTMENT_NOT_FOUND": "Appointment not found.",
+    "RULE_NOT_FOUND": "These weekly slots no longer exist.",
+    "EXCEPTION_NOT_FOUND": "This exception no longer exists.",
+    "INVALID_RANGE": "Invalid date range.",
+    "RANGE_TOO_LARGE": "The date range is too large.",
+    "NOTIFICATION_NOT_FOUND": "Notification not found."
   },
   "home": {
     "heroEyebrow": "Physiotherapy practice",
@@ -167,7 +199,9 @@
     "staffIntro": "Here is an overview of the practice.",
     "clientsCard": "Active patients",
     "teamCard": "Team members",
-    "upcomingFeatures": "Appointments, treatment sessions and billing are being built and will appear here."
+    "upcomingFeatures": "Treatment follow-up and billing will appear here soon.",
+    "nextAppointment": "Next appointment",
+    "pendingCard": "Requests to review"
   },
   "users": {
     "clientsTitle": "Patients",
@@ -215,5 +249,151 @@
     "preferences": "Preferences",
     "languageHelp": "Used for the interface and future notifications.",
     "security": "Security"
+  },
+  "appointments": {
+    "status": {
+      "requested": "Pending",
+      "confirmed": "Confirmed",
+      "declined": "Declined",
+      "cancelled": "Cancelled",
+      "completed": "Done",
+      "no_show": "Missed"
+    },
+    "myTitle": "My appointments",
+    "myIntro": "Your upcoming and past appointments at the practice.",
+    "upcoming": "Upcoming",
+    "past": "History",
+    "noneUpcoming": "You have no upcoming appointment.",
+    "nonePast": "No past appointments yet.",
+    "cancel": "Cancel",
+    "withdraw": "Withdraw request",
+    "cancelTitle": "Cancel this appointment?",
+    "cancelText": "Your appointment on {{when}} will be cancelled and the slot freed for someone else.",
+    "confirmCancel": "Yes, cancel",
+    "reason": "Reason",
+    "cancelPolicy": "Confirmed appointments can be cancelled online up to {{hours}} hours in advance. After that, please call the practice."
+  },
+  "booking": {
+    "title": "Book an appointment",
+    "intro": "Pick a free slot. The practice will confirm your request shortly.",
+    "myAppointments": "My appointments",
+    "legendFree": "Available",
+    "legendFull": "Full",
+    "legendMine": "Your booking",
+    "noSlots": "—",
+    "noSlotsThisWeek": "No available slots this week. Try the next week.",
+    "full": "Full",
+    "seatsLeft_one": "{{count}} place",
+    "seatsLeft_other": "{{count}} places",
+    "confirmTitle": "Request this appointment",
+    "confirmText": "Send a request for {{when}}? The practice will confirm it and you will be notified.",
+    "note": "Message for the practice",
+    "noteHint": "For example the reason of the visit or the injury.",
+    "send": "Send request",
+    "requestSent": "Your request for {{when}} has been sent. You will be notified once it is confirmed."
+  },
+  "agenda": {
+    "title": "Agenda",
+    "intro": "All appointments of the week, by slot.",
+    "pendingTitle_one": "{{count}} request to review",
+    "pendingTitle_other": "{{count}} requests to review",
+    "pendingIntro": "Patients asked for these slots. Their seat is held until you decide.",
+    "approve": "Approve",
+    "decline": "Decline",
+    "closed": "Closed",
+    "add": "Add",
+    "book": "Book",
+    "bookTitle": "Book a patient on {{when}}",
+    "bookCustom": "Book outside working hours",
+    "customHelp": "Use this for an appointment at a time that is not in the weekly schedule. Slot capacity does not apply.",
+    "seatsInfo": "{{booked}} of {{capacity}} places taken.",
+    "patient": "Patient",
+    "staffNote": "Internal note",
+    "staffNoteHint": "Only visible to the team, never to the patient.",
+    "appointment": "Appointment",
+    "openFile": "Open file",
+    "source": "Booked by",
+    "sourceStaff": "The practice",
+    "sourcePatient": "Patient request",
+    "outsideSchedule": "Outside schedule",
+    "patientNote": "Message from the patient",
+    "markCompleted": "Mark as done",
+    "markNoShow": "Mark as missed",
+    "reasonHint": "Shown to the patient."
+  },
+  "schedule": {
+    "title": "Working hours",
+    "intro": "Define when patients can be seen, how many per slot, and exceptions like holidays.",
+    "previousWeek": "Previous week",
+    "nextWeek": "Next week",
+    "today": "Today",
+    "rulesTitle": "Weekly schedule",
+    "rulesIntro": "Recurring slots, e.g. every Monday, Wednesday and Sunday at 2 PM.",
+    "newRule": "Add weekly slots",
+    "editRule": "Edit weekly slots",
+    "noRules": "No weekly slots yet. Add the first one so patients can book.",
+    "days": "Days",
+    "timeMode": "Times",
+    "mode": {
+      "single": "One slot at a fixed time",
+      "range": "Consecutive slots within a time range"
+    },
+    "modeHelp": {
+      "single": "One slot starting at this time on each selected day.",
+      "range": "One slot every {{minutes}} minutes between the two times."
+    },
+    "from": "From",
+    "until": "Until",
+    "time": "Time",
+    "date": "Date",
+    "capacity": "Patients per slot",
+    "durationMinutes": "Duration (minutes)",
+    "defaultHint": "Leave empty to use the default ({{value}}).",
+    "validFrom": "Starting on",
+    "validUntil": "Ending on",
+    "label": "Label",
+    "labelPlaceholder": "e.g. Summer hours",
+    "ruleSummary": "{{capacity}} patients · {{minutes}} min",
+    "ruleSummaryCapacity": "{{capacity}} patients",
+    "deleteRuleConfirm": "Delete these weekly slots? Existing appointments are kept.",
+    "exceptionsTitle": "Exceptions",
+    "exceptionsIntro": "Closures, holidays, a different capacity for one slot, or an extra slot.",
+    "newException": "Add an exception",
+    "noExceptions": "No upcoming exceptions.",
+    "exceptionKind": "Type",
+    "kind": {
+      "closed": "Closed",
+      "capacity": "Different capacity",
+      "extra": "Extra slot"
+    },
+    "kindHelp": {
+      "closed": "No bookings on these days, or only at the given time.",
+      "capacity": "Change how many patients one slot can take on a given day.",
+      "extra": "Open an additional slot on a given day."
+    },
+    "closedTimeHint": "Leave empty to close the whole day.",
+    "reason": "Reason",
+    "settingsTitle": "Booking rules",
+    "settingsIntro": "Defaults used everywhere unless a slot says otherwise.",
+    "settings": {
+      "sessionDurationMinutes": "Session duration (minutes)",
+      "defaultCapacity": "Patients per slot (default)",
+      "bookingWindowDays": "Booking possible up to (days ahead)",
+      "minBookingNoticeHours": "Minimum notice to book (hours)",
+      "minCancelNoticeHours": "Patients can cancel up to (hours before)",
+      "maxPendingRequestsPerPatient": "Open requests per patient (max)"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "titleWithCount": "Notifications ({{count}} unread)",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications.",
+    "appointment.requested": "{{name}} requested an appointment on {{when}}.",
+    "appointment.approved": "Your appointment on {{when}} is confirmed.",
+    "appointment.declined": "Your request for {{when}} could not be accepted.",
+    "appointment.cancelled_by_patient": "{{name}} cancelled the appointment on {{when}}.",
+    "appointment.cancelled_by_clinic": "The practice cancelled your appointment on {{when}}.",
+    "appointment.booked": "An appointment was booked for you on {{when}}."
   }
 }
