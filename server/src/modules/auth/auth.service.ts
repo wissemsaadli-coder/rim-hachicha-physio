@@ -1,0 +1,169 @@
+import { randomUUID } from 'node:crypto';
+import type { Request } from 'express';
+import { env } from '../../config/env.js';
+import { RefreshToken } from '../../models/RefreshToken.js';
+import {
+  DUMMY_PASSWORD_HASH,
+  LOCK_DURATION_MS,
+  MAX_FAILED_LOGINS,
+  User,
+  type UserDocument,
+} from '../../models/User.js';
+import { AppError } from '../../utils/AppError.js';
+import { audit } from '../../utils/audit.js';
+import { randomToken, sha256 } from '../../utils/crypto.js';
+import { phoneSchema } from '../../utils/validation.js';
+import bcrypt from 'bcryptjs';
+import { signAccessToken } from './tokens.js';
+
+export interface IssuedTokens {
+  accessToken: string;
+  refreshToken: string;
+  refreshExpires: Date;
+  rememberMe: boolean;
+}
+
+function findByIdentifier(identifier: string) {
+  if (identifier.includes('@')) {
+    return User.findOne({ email: identifier.toLowerCase() });
+  }
+  const phone = phoneSchema.safeParse(identifier);
+  if (!phone.success) return null;
+  return User.findOne({ phone: phone.data });
+}
+
+export async function login(
+  req: Request,
+  identifier: string,
+  password: string,
+  rememberMe: boolean,
+): Promise<{ user: UserDocument; tokens: IssuedTokens }> {
+  const query = findByIdentifier(identifier);
+  const user = query
+    ? await query.select('+passwordHash +failedLoginAttempts +lockUntil +tokenVersion')
+    : null;
+
+  if (!user) {
+    // Spend the same time as a real check so attackers cannot discover accounts.
+    await bcrypt.compare(password, DUMMY_PASSWORD_HASH);
+    throw AppError.unauthorized('INVALID_CREDENTIALS');
+  }
+
+  if (user.isLocked()) {
+    throw new AppError(423, 'ACCOUNT_LOCKED');
+  }
+
+  const valid = await user.verifyPassword(password);
+  if (!valid) {
+    user.failedLoginAttempts = (user.failedLoginAttempts ?? 0) + 1;
+    if (user.failedLoginAttempts >= MAX_FAILED_LOGINS) {
+      user.lockUntil = new Date(Date.now() + LOCK_DURATION_MS);
+      user.failedLoginAttempts = 0;
+      await audit(req, { action: 'auth.account_locked', actor: user._id, targetType: 'User', targetId: user._id });
+    }
+    await user.save();
+    throw AppError.unauthorized('INVALID_CREDENTIALS');
+  }
+
+  if (!user.isActive) {
+    throw AppError.forbidden('ACCOUNT_DISABLED');
+  }
+
+  user.failedLoginAttempts = 0;
+  user.lockUntil = undefined;
+  user.lastLoginAt = new Date();
+  await user.save();
+
+  const tokens = await issueTokens(req, user, rememberMe, randomUUID());
+  await audit(req, { action: 'auth.login', actor: user._id });
+  return { user, tokens };
+}
+
+async function issueTokens(
+  req: Request,
+  user: UserDocument,
+  rememberMe: boolean,
+  family: string,
+): Promise<IssuedTokens> {
+  const days = rememberMe ? env.REFRESH_TOKEN_REMEMBER_TTL_DAYS : env.REFRESH_TOKEN_TTL_DAYS;
+  const refreshExpires = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+  const refreshToken = randomToken();
+  await RefreshToken.create({
+    user: user._id,
+    tokenHash: sha256(refreshToken),
+    family,
+    expiresAt: refreshExpires,
+    rememberMe,
+    userAgent: req.get('user-agent')?.slice(0, 300),
+    ip: req.ip,
+  });
+  const accessToken = signAccessToken({ sub: String(user._id), role: user.role, tv: user.tokenVersion ?? 0 });
+  return { accessToken, refreshToken, refreshExpires, rememberMe };
+}
+
+/**
+ * Rotates the refresh token. If a token that was already rotated is presented
+ * again, it was probably stolen: the whole family is revoked.
+ */
+export async function refresh(req: Request, presented: string | undefined): Promise<{ user: UserDocument; tokens: IssuedTokens }> {
+  if (!presented) throw AppError.unauthorized('REFRESH_TOKEN_MISSING');
+  const stored = await RefreshToken.findOne({ tokenHash: sha256(presented) });
+  if (!stored || stored.expiresAt.getTime() <= Date.now()) {
+    throw AppError.unauthorized('REFRESH_TOKEN_INVALID');
+  }
+  if (stored.revokedAt) {
+    await RefreshToken.updateMany({ family: stored.family, revokedAt: null }, { revokedAt: new Date() });
+    await audit(req, { action: 'auth.refresh_token_reuse', actor: stored.user, metadata: { family: stored.family } });
+    throw AppError.unauthorized('REFRESH_TOKEN_REUSED');
+  }
+
+  const user = await User.findById(stored.user).select('+tokenVersion');
+  if (!user || !user.isActive) {
+    stored.revokedAt = new Date();
+    await stored.save();
+    throw AppError.unauthorized('REFRESH_TOKEN_INVALID');
+  }
+
+  const tokens = await issueTokens(req, user, stored.rememberMe, stored.family);
+  const replacement = await RefreshToken.findOne({ tokenHash: sha256(tokens.refreshToken) }).select('_id');
+  stored.revokedAt = new Date();
+  stored.replacedBy = replacement?._id;
+  await stored.save();
+  return { user, tokens };
+}
+
+export async function logout(presented: string | undefined): Promise<void> {
+  if (!presented) return;
+  const stored = await RefreshToken.findOne({ tokenHash: sha256(presented) });
+  if (stored) {
+    await RefreshToken.updateMany({ family: stored.family, revokedAt: null }, { revokedAt: new Date() });
+  }
+}
+
+/** Invalidates every access and refresh token of a user. */
+export async function revokeAllSessions(userId: unknown): Promise<void> {
+  await RefreshToken.updateMany({ user: userId, revokedAt: null }, { revokedAt: new Date() });
+  await User.updateOne({ _id: userId }, { $inc: { tokenVersion: 1 } });
+}
+
+export async function changePassword(
+  req: Request,
+  user: UserDocument,
+  currentPassword: string,
+  newPassword: string,
+): Promise<IssuedTokens> {
+  const withHash = await User.findById(user._id).select('+passwordHash +tokenVersion');
+  if (!withHash) throw AppError.unauthorized();
+  if (!(await withHash.verifyPassword(currentPassword))) {
+    throw AppError.badRequest('CURRENT_PASSWORD_INCORRECT');
+  }
+  await withHash.setPassword(newPassword);
+  withHash.mustChangePassword = false;
+  await withHash.save();
+  await revokeAllSessions(withHash._id);
+  await audit(req, { action: 'auth.password_changed', actor: withHash._id });
+
+  // Keep the current device signed in with fresh tokens.
+  const fresh = await User.findById(withHash._id).select('+tokenVersion');
+  return issueTokens(req, fresh!, false, randomUUID());
+}
