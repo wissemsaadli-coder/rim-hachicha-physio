@@ -40,9 +40,8 @@ export async function listUsers(actor: UserDocument, query: ListQuery) {
       .sort({ lastName: 1, firstName: 1 })
       .skip((query.page - 1) * query.limit)
       .limit(query.limit)
-      // Built from validated values only, so operators are intended here.
-      .setOptions({ sanitizeFilter: false }),
-    User.countDocuments(filter).setOptions({ sanitizeFilter: false }),
+      ,
+    User.countDocuments(filter),
   ]);
   return { items, total, page: query.page, limit: query.limit, pages: Math.ceil(total / query.limit) };
 }

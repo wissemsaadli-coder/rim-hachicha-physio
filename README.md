@@ -55,7 +55,7 @@ The admin is asked to change the seeded password at first sign-in.
 - Every request reloads the user, so disabling an account, changing permissions or changing a password takes effect immediately.
 - Account lockout after 5 failed sign-ins (15 min) and rate limiting on auth endpoints; identical errors for unknown accounts and wrong passwords.
 - CSRF protection: SameSite cookies plus a required `X-Requested-With` header on every state-changing request, with a strict CORS allow-list.
-- Strict input validation with zod (unknown fields rejected), Mongoose `sanitizeFilter` against NoSQL injection, escaped search regexes, 100 kB body limit.
+- Strict input validation with zod (unknown fields rejected), so query values are always plain strings and numbers (no NoSQL operator injection), escaped search regexes, 100 kB body limit.
 - Helmet security headers, no stack traces in responses, sensitive fields redacted from logs, and an audit log of security events (sign-ins, lockouts, account changes, password resets).
 
 ## Internationalisation

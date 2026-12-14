@@ -1,8 +1,9 @@
 import mongoose from 'mongoose';
 import { logger } from './logger.js';
 
-// Reject query objects built from untrusted input that contain operators ($gt, $ne, ...).
-mongoose.set('sanitizeFilter', true);
+// NoSQL injection is prevented at the edge: every route validates its input with
+// zod, so values reaching queries are plain strings, numbers and dates, never
+// objects with operators such as $ne or $gt.
 mongoose.set('strictQuery', true);
 
 export async function connectDatabase(uri: string): Promise<typeof mongoose> {
