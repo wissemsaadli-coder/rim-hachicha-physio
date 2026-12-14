@@ -16,6 +16,8 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
   } else if (err instanceof mongoose.Error.ValidationError) {
     const details = Object.values(err.errors).map((e) => ({ path: e.path, code: e.message }));
     error = AppError.badRequest('VALIDATION_ERROR', details);
+  } else if (err instanceof mongoose.Error.VersionError) {
+    error = AppError.conflict('CONCURRENT_UPDATE');
   } else if (err instanceof mongoose.Error.CastError) {
     error = AppError.badRequest('INVALID_ID');
   } else if (isDuplicateKeyError(err)) {

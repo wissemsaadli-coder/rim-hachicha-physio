@@ -12,6 +12,8 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { apiLimiter } from './middleware/rateLimit.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { usersRouter } from './modules/users/users.routes.js';
+import { billingRouter } from './modules/billing/billing.routes.js';
+import { treatmentRouter } from './modules/treatment/treatment.routes.js';
 import { appointmentsRouter } from './modules/appointments/appointments.routes.js';
 import { notificationsRouter } from './modules/notifications/notifications.routes.js';
 import { scheduleRouter } from './modules/schedule/schedule.routes.js';
@@ -55,6 +57,8 @@ export function createApp(): Express {
   app.use('/api/schedule', scheduleRouter);
   app.use('/api/appointments', appointmentsRouter);
   app.use('/api/notifications', notificationsRouter);
+  app.use('/api/treatment', treatmentRouter);
+  app.use('/api/invoices', billingRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

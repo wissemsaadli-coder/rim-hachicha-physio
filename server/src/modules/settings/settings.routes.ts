@@ -24,6 +24,17 @@ const updateSettingsSchema = z
   })
   .strict();
 
+const updateClinicSchema = z
+  .object({
+    defaultSessionPrice: z.number().int().min(0).max(10_000_000).optional(),
+    clinicName: z.string().trim().min(1).max(150).optional(),
+    clinicAddress: z.string().trim().max(300).optional(),
+    clinicPhone: z.string().trim().max(30).optional(),
+    clinicEmail: z.union([z.literal(''), z.string().trim().email('INVALID_EMAIL').max(254)]).optional(),
+    taxId: z.string().trim().max(50).optional(),
+  })
+  .strict();
+
 settingsRouter.get('/', authenticate, async (_req, res) => {
   res.json({ settings: await getClinicSettings() });
 });
@@ -38,6 +49,21 @@ settingsRouter.put(
     await getClinicSettings();
     const settings = await ClinicSettings.findOneAndUpdate({ key: 'clinic' }, { $set: body }, { new: true, runValidators: true }).orFail();
     await audit(req, { action: 'settings.updated', metadata: body });
+    res.json({ settings });
+  },
+);
+
+/** Practice details printed on bills, and the default session price. */
+settingsRouter.put(
+  '/clinic',
+  authenticate,
+  requirePermission('billing.write'),
+  validate({ body: updateClinicSchema }),
+  async (req, res) => {
+    const { body } = getValidated<{ body: typeof updateClinicSchema }>(req);
+    await getClinicSettings();
+    const settings = await ClinicSettings.findOneAndUpdate({ key: 'clinic' }, { $set: body }, { new: true, runValidators: true }).orFail();
+    await audit(req, { action: 'settings.clinic_updated', metadata: { fields: Object.keys(body) } });
     res.json({ settings });
   },
 );
