@@ -1,0 +1,24 @@
+import type { Language } from './types';
+
+const LOCALES: Record<Language, string> = { fr: 'fr-TN', ar: 'ar-TN', en: 'en-GB' };
+
+export function localeFor(lang: string): string {
+  return LOCALES[(lang as Language) in LOCALES ? (lang as Language) : 'fr'];
+}
+
+export function formatDate(value: string | Date | undefined, lang: string, opts?: Intl.DateTimeFormatOptions) {
+  if (!value) return '';
+  return new Intl.DateTimeFormat(localeFor(lang), { dateStyle: 'medium', ...opts }).format(new Date(value));
+}
+
+export function formatDateTime(value: string | Date | undefined, lang: string) {
+  return formatDate(value, lang, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+export function fullName(u: { firstName: string; lastName: string }) {
+  return `${u.firstName} ${u.lastName}`.trim();
+}
+
+export function initials(u: { firstName: string; lastName: string }) {
+  return `${u.firstName[0] ?? ''}${u.lastName[0] ?? ''}`.toUpperCase();
+}

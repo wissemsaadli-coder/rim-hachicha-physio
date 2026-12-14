@@ -1,0 +1,219 @@
+{
+  "common": {
+    "appName": "Rim Hachicha",
+    "appTagline": "Kinésithérapie",
+    "loading": "Chargement…",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "create": "Créer",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "search": "Rechercher",
+    "back": "Retour",
+    "actions": "Actions",
+    "optional": "facultatif",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {{page}} sur {{pages}}",
+    "noResults": "Aucun résultat.",
+    "retry": "Réessayer",
+    "copy": "Copier",
+    "copied": "Copié",
+    "active": "Actif",
+    "inactive": "Inactif",
+    "all": "Tous",
+    "comingSoon": "Bientôt disponible"
+  },
+  "nav": {
+    "home": "Accueil",
+    "services": "Soins",
+    "patientArea": "Espace patient",
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "dashboard": "Tableau de bord",
+    "overview": "Vue d'ensemble",
+    "clients": "Patients",
+    "team": "Équipe",
+    "account": "Mon compte",
+    "skipToContent": "Aller au contenu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "language": "Langue",
+    "mainNavigation": "Navigation principale"
+  },
+  "roles": {
+    "admin": "Administratrice",
+    "staff": "Équipe",
+    "client": "Patient"
+  },
+  "permissions": {
+    "patients.read": "Voir les patients",
+    "patients.write": "Créer et modifier les patients",
+    "schedule.read": "Voir les horaires",
+    "schedule.write": "Gérer les horaires",
+    "appointments.read": "Voir l'agenda complet",
+    "appointments.write": "Gérer les rendez-vous et les demandes",
+    "sessions.read": "Voir les séances",
+    "sessions.write": "Saisir les séances",
+    "billing.read": "Voir les factures",
+    "billing.write": "Gérer les factures et paiements",
+    "content.write": "Modifier le site public",
+    "audit.read": "Voir le journal d'activité"
+  },
+  "auth": {
+    "loginTitle": "Connexion",
+    "loginSubtitle": "Accédez à votre espace pour suivre votre traitement, vos rendez-vous et vos factures.",
+    "identifier": "E-mail ou numéro de téléphone",
+    "password": "Mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "rememberMe": "Rester connecté sur cet appareil",
+    "submit": "Se connecter",
+    "submitting": "Connexion…",
+    "noAccount": "Pas encore de compte ? Le cabinet le crée pour vous lors de votre première visite.",
+    "forgotPassword": "Mot de passe oublié ? Contactez le cabinet pour le réinitialiser.",
+    "changePasswordTitle": "Changer le mot de passe",
+    "mustChangePassword": "Pour votre sécurité, veuillez choisir un nouveau mot de passe avant de continuer.",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le nouveau mot de passe",
+    "passwordRules": "Au moins 10 caractères, dont une lettre et un chiffre.",
+    "passwordChanged": "Votre mot de passe a été modifié. Vos autres appareils ont été déconnectés.",
+    "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter."
+  },
+  "validation": {
+    "REQUIRED": "Ce champ est obligatoire.",
+    "INVALID_EMAIL": "Saisissez une adresse e-mail valide.",
+    "INVALID_PHONE": "Saisissez un numéro valide, par ex. +216 20 123 456.",
+    "PASSWORD_TOO_SHORT": "Le mot de passe doit contenir au moins 10 caractères.",
+    "PASSWORD_TOO_LONG": "Le mot de passe est trop long.",
+    "PASSWORD_TOO_WEAK": "Le mot de passe doit contenir une lettre et un chiffre.",
+    "PASSWORD_UNCHANGED": "Le nouveau mot de passe doit être différent de l'actuel.",
+    "EMAIL_OR_PHONE_REQUIRED": "Saisissez un e-mail ou un numéro de téléphone.",
+    "INVALID_DATE_OF_BIRTH": "Saisissez une date de naissance valide.",
+    "INVALID": "Cette valeur n'est pas valide.",
+    "PASSWORDS_DONT_MATCH": "Les mots de passe ne correspondent pas."
+  },
+  "errors": {
+    "GENERIC": "Une erreur est survenue. Veuillez réessayer.",
+    "NETWORK_ERROR": "Impossible de joindre le serveur. Vérifiez votre connexion.",
+    "INTERNAL_ERROR": "Erreur du serveur. Veuillez réessayer plus tard.",
+    "INVALID_CREDENTIALS": "E-mail/téléphone ou mot de passe incorrect.",
+    "ACCOUNT_LOCKED": "Trop de tentatives. Votre compte est bloqué pendant 15 minutes.",
+    "ACCOUNT_DISABLED": "Ce compte est désactivé. Veuillez contacter le cabinet.",
+    "TOO_MANY_REQUESTS": "Trop de tentatives. Veuillez patienter quelques minutes.",
+    "UNAUTHENTICATED": "Veuillez vous connecter.",
+    "TOKEN_INVALID": "Votre session a expiré. Veuillez vous reconnecter.",
+    "FORBIDDEN": "Vous n'avez pas l'autorisation d'effectuer cette action.",
+    "PASSWORD_CHANGE_REQUIRED": "Veuillez d'abord changer votre mot de passe.",
+    "CURRENT_PASSWORD_INCORRECT": "Le mot de passe actuel est incorrect.",
+    "VALIDATION_ERROR": "Veuillez corriger les champs signalés.",
+    "DUPLICATE_VALUE": "Cet e-mail ou ce numéro est déjà utilisé par un autre compte.",
+    "USER_NOT_FOUND": "Ce compte n'existe pas.",
+    "NOT_FOUND": "Introuvable.",
+    "CANNOT_DEACTIVATE_SELF": "Vous ne pouvez pas désactiver votre propre compte.",
+    "CANNOT_SET_PERMISSIONS": "Les autorisations ne concernent que les comptes de l'équipe.",
+    "USE_CHANGE_PASSWORD": "Utilisez « Changer le mot de passe » pour votre propre compte.",
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil"
+  },
+  "home": {
+    "heroEyebrow": "Cabinet de kinésithérapie",
+    "heroTitle": "Récupérer, mieux bouger, retrouver ce que vous aimez",
+    "heroText": "Rééducation personnalisée après une opération ou une blessure, kinésithérapie du sport et prise en charge de la douleur, avec un suivi à chaque étape.",
+    "ctaPatient": "Espace patient",
+    "ctaServices": "Nos soins",
+    "servicesTitle": "Nos domaines de prise en charge",
+    "servicesIntro": "Chaque traitement commence par un bilan complet et un programme construit autour de vos objectifs.",
+    "service": {
+      "postOp": {
+        "title": "Rééducation post-opératoire",
+        "text": "Ligament croisé (LCA), ménisque, épaule, prothèses de hanche et de genou."
+      },
+      "sports": {
+        "title": "Blessures sportives",
+        "text": "Entorses, déchirures musculaires, tendinopathies et reprise du sport en sécurité."
+      },
+      "spine": {
+        "title": "Dos et cervicales",
+        "text": "Lombalgies, sciatiques, cervicalgies et posture."
+      },
+      "neuro": {
+        "title": "Rééducation neurologique",
+        "text": "Équilibre, marche et mobilité après un AVC ou une atteinte neurologique."
+      }
+    },
+    "whyTitle": "Votre suivi, en ligne",
+    "why": {
+      "plan": {
+        "title": "Un programme clair",
+        "text": "Visualisez chaque étape de votre rééducation et la suite prévue."
+      },
+      "booking": {
+        "title": "Réservation simple",
+        "text": "Trouvez un créneau libre et envoyez une demande en quelques clics."
+      },
+      "history": {
+        "title": "Séances et factures",
+        "text": "L'historique de vos séances et vos factures, toujours disponibles."
+      }
+    }
+  },
+  "dashboard": {
+    "welcome": "Bonjour {{name}}",
+    "clientIntro": "Bienvenue dans votre espace. Vos rendez-vous, séances et factures apparaîtront ici.",
+    "staffIntro": "Voici un aperçu du cabinet.",
+    "clientsCard": "Patients actifs",
+    "teamCard": "Membres de l'équipe",
+    "upcomingFeatures": "Les rendez-vous, les séances et la facturation sont en cours de développement et apparaîtront ici."
+  },
+  "users": {
+    "clientsTitle": "Patients",
+    "clientsIntro": "Créez des comptes patients pour qu'ils suivent leur traitement en ligne.",
+    "teamTitle": "Équipe",
+    "teamIntro": "Les comptes de l'équipe et ce que chacun est autorisé à faire.",
+    "newClient": "Nouveau patient",
+    "newStaff": "Nouveau membre",
+    "editTitle": "Modifier {{name}}",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "dateOfBirth": "Date de naissance",
+    "gender": "Sexe",
+    "female": "Femme",
+    "male": "Homme",
+    "notSpecified": "Non précisé",
+    "language": "Langue préférée",
+    "status": "Statut",
+    "lastLogin": "Dernière connexion",
+    "never": "Jamais",
+    "createdOn": "Créé le",
+    "permissions": "Autorisations",
+    "permissionsHelp": "Choisissez ce que cette personne peut faire. L'administratrice peut toujours tout faire.",
+    "contact": "Contact",
+    "searchPlaceholder": "Rechercher par nom, e-mail ou téléphone",
+    "empty": "Aucun compte pour le moment.",
+    "resetPassword": "Réinitialiser le mot de passe",
+    "resetConfirm": "Générer un nouveau mot de passe temporaire pour {{name}} ? Cette personne sera déconnectée de tous ses appareils.",
+    "tempPasswordTitle": "Mot de passe temporaire",
+    "tempPasswordHelp": "Communiquez ce mot de passe à {{name}}. Il n'est affiché qu'une seule fois. Un nouveau mot de passe sera choisi à la première connexion.",
+    "loginWith": "Identifiant de connexion : {{identifier}}",
+    "deactivate": "Désactiver le compte",
+    "activate": "Réactiver le compte",
+    "deactivateConfirm": "Désactiver le compte de {{name}} ? La personne sera déconnectée immédiatement.",
+    "saved": "Modifications enregistrées.",
+    "created": "Compte créé.",
+    "details": "Détails",
+    "identifierHelp": "Un e-mail ou un téléphone est obligatoire. Il servira à se connecter."
+  },
+  "account": {
+    "title": "Mon compte",
+    "profile": "Profil",
+    "preferences": "Préférences",
+    "languageHelp": "Utilisée pour l'interface et les futures notifications.",
+    "security": "Sécurité"
+  }
+}

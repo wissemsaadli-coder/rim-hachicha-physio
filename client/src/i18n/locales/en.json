@@ -1,0 +1,219 @@
+{
+  "common": {
+    "appName": "Rim Hachicha",
+    "appTagline": "Physiotherapy",
+    "loading": "Loading…",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "create": "Create",
+    "edit": "Edit",
+    "close": "Close",
+    "search": "Search",
+    "back": "Back",
+    "actions": "Actions",
+    "optional": "optional",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{pages}}",
+    "noResults": "No results.",
+    "retry": "Try again",
+    "copy": "Copy",
+    "copied": "Copied",
+    "active": "Active",
+    "inactive": "Inactive",
+    "all": "All",
+    "comingSoon": "Coming soon"
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "patientArea": "Patient area",
+    "login": "Sign in",
+    "logout": "Sign out",
+    "dashboard": "Dashboard",
+    "overview": "Overview",
+    "clients": "Patients",
+    "team": "Team",
+    "account": "My account",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "mainNavigation": "Main navigation"
+  },
+  "roles": {
+    "admin": "Administrator",
+    "staff": "Staff",
+    "client": "Patient"
+  },
+  "permissions": {
+    "patients.read": "View patients",
+    "patients.write": "Create and edit patients",
+    "schedule.read": "View working hours",
+    "schedule.write": "Manage working hours",
+    "appointments.read": "View the full calendar",
+    "appointments.write": "Manage appointments and requests",
+    "sessions.read": "View treatment sessions",
+    "sessions.write": "Record treatment sessions",
+    "billing.read": "View bills",
+    "billing.write": "Manage bills and payments",
+    "content.write": "Edit the public website",
+    "audit.read": "View the activity log"
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "loginSubtitle": "Access your personal space to follow your treatment, appointments and bills.",
+    "identifier": "Email or phone number",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "rememberMe": "Keep me signed in on this device",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "noAccount": "No account yet? The practice creates it for you at your first visit.",
+    "forgotPassword": "Forgot your password? Contact the practice and we will reset it.",
+    "changePasswordTitle": "Change password",
+    "mustChangePassword": "For your security, please choose a new password before continuing.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "passwordRules": "At least 10 characters, including a letter and a number.",
+    "passwordChanged": "Your password has been changed. Other devices have been signed out.",
+    "sessionExpired": "Your session has expired. Please sign in again."
+  },
+  "validation": {
+    "REQUIRED": "This field is required.",
+    "INVALID_EMAIL": "Enter a valid email address.",
+    "INVALID_PHONE": "Enter a valid phone number, e.g. +216 20 123 456.",
+    "PASSWORD_TOO_SHORT": "The password must be at least 10 characters.",
+    "PASSWORD_TOO_LONG": "The password is too long.",
+    "PASSWORD_TOO_WEAK": "The password must contain a letter and a number.",
+    "PASSWORD_UNCHANGED": "The new password must be different from the current one.",
+    "EMAIL_OR_PHONE_REQUIRED": "Enter an email address or a phone number.",
+    "INVALID_DATE_OF_BIRTH": "Enter a valid date of birth.",
+    "INVALID": "This value is not valid.",
+    "PASSWORDS_DONT_MATCH": "The passwords do not match."
+  },
+  "errors": {
+    "GENERIC": "Something went wrong. Please try again.",
+    "NETWORK_ERROR": "Unable to reach the server. Check your connection.",
+    "INTERNAL_ERROR": "A server error occurred. Please try again later.",
+    "INVALID_CREDENTIALS": "Incorrect email/phone or password.",
+    "ACCOUNT_LOCKED": "Too many failed attempts. Your account is locked for 15 minutes.",
+    "ACCOUNT_DISABLED": "This account has been disabled. Please contact the practice.",
+    "TOO_MANY_REQUESTS": "Too many attempts. Please wait a few minutes.",
+    "UNAUTHENTICATED": "Please sign in.",
+    "TOKEN_INVALID": "Your session has expired. Please sign in again.",
+    "FORBIDDEN": "You do not have permission to do this.",
+    "PASSWORD_CHANGE_REQUIRED": "Please change your password first.",
+    "CURRENT_PASSWORD_INCORRECT": "The current password is incorrect.",
+    "VALIDATION_ERROR": "Please correct the highlighted fields.",
+    "DUPLICATE_VALUE": "This email or phone number is already used by another account.",
+    "USER_NOT_FOUND": "This account does not exist.",
+    "NOT_FOUND": "Not found.",
+    "CANNOT_DEACTIVATE_SELF": "You cannot disable your own account.",
+    "CANNOT_SET_PERMISSIONS": "Permissions can only be set on staff accounts.",
+    "USE_CHANGE_PASSWORD": "Use “Change password” for your own account.",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page you are looking for does not exist or has moved.",
+    "backHome": "Back to home"
+  },
+  "home": {
+    "heroEyebrow": "Physiotherapy practice",
+    "heroTitle": "Recover, move better, get back to what you love",
+    "heroText": "Personalised rehabilitation after surgery or injury, sports physiotherapy and pain management, with follow-up at every step.",
+    "ctaPatient": "Patient area",
+    "ctaServices": "Our services",
+    "servicesTitle": "How we can help",
+    "servicesIntro": "Every treatment starts with a full assessment and a plan built around your goals.",
+    "service": {
+      "postOp": {
+        "title": "Post-operative rehabilitation",
+        "text": "ACL reconstruction, meniscus, shoulder, hip and knee replacement."
+      },
+      "sports": {
+        "title": "Sports injuries",
+        "text": "Sprains, muscle tears, tendinopathies and a safe return to sport."
+      },
+      "spine": {
+        "title": "Back and neck pain",
+        "text": "Low back pain, sciatica, neck pain and posture."
+      },
+      "neuro": {
+        "title": "Neurological rehabilitation",
+        "text": "Balance, walking and mobility after stroke or neurological conditions."
+      }
+    },
+    "whyTitle": "Your follow-up, online",
+    "why": {
+      "plan": {
+        "title": "A clear treatment plan",
+        "text": "See every step of your rehabilitation and what comes next."
+      },
+      "booking": {
+        "title": "Easy booking",
+        "text": "Find a free slot and send a request in a few clicks."
+      },
+      "history": {
+        "title": "Sessions and bills",
+        "text": "Your session history and bills, always available."
+      }
+    }
+  },
+  "dashboard": {
+    "welcome": "Hello {{name}}",
+    "clientIntro": "Welcome to your personal space. Your appointments, sessions and bills will appear here.",
+    "staffIntro": "Here is an overview of the practice.",
+    "clientsCard": "Active patients",
+    "teamCard": "Team members",
+    "upcomingFeatures": "Appointments, treatment sessions and billing are being built and will appear here."
+  },
+  "users": {
+    "clientsTitle": "Patients",
+    "clientsIntro": "Create patient accounts so they can follow their treatment online.",
+    "teamTitle": "Team",
+    "teamIntro": "Staff accounts and what each person is allowed to do.",
+    "newClient": "New patient",
+    "newStaff": "New team member",
+    "editTitle": "Edit {{name}}",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "dateOfBirth": "Date of birth",
+    "gender": "Sex",
+    "female": "Female",
+    "male": "Male",
+    "notSpecified": "Not specified",
+    "language": "Preferred language",
+    "status": "Status",
+    "lastLogin": "Last sign-in",
+    "never": "Never",
+    "createdOn": "Created on",
+    "permissions": "Permissions",
+    "permissionsHelp": "Choose what this person can do. The administrator can always do everything.",
+    "contact": "Contact",
+    "searchPlaceholder": "Search by name, email or phone",
+    "empty": "No accounts yet.",
+    "resetPassword": "Reset password",
+    "resetConfirm": "Generate a new temporary password for {{name}}? They will be signed out of all devices.",
+    "tempPasswordTitle": "Temporary password",
+    "tempPasswordHelp": "Give this password to {{name}}. It is shown only once. They will choose their own password at first sign-in.",
+    "loginWith": "They sign in with: {{identifier}}",
+    "deactivate": "Disable account",
+    "activate": "Enable account",
+    "deactivateConfirm": "Disable {{name}}'s account? They will be signed out immediately.",
+    "saved": "Changes saved.",
+    "created": "Account created.",
+    "details": "Details",
+    "identifierHelp": "Email or phone is required. It will be used to sign in."
+  },
+  "account": {
+    "title": "My account",
+    "profile": "Profile",
+    "preferences": "Preferences",
+    "languageHelp": "Used for the interface and future notifications.",
+    "security": "Security"
+  }
+}
