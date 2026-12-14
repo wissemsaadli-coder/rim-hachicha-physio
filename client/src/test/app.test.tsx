@@ -10,8 +10,11 @@ import { makeUser, mockApi, renderApp } from './utils';
 const unauthenticated = (url: URL) =>
   url.pathname === '/api/auth/me' ? { status: 401, body: { error: { code: 'UNAUTHENTICATED' } } } : undefined;
 
+// Plural forms differ per language (Arabic has six), so compare the base key.
+const PLURAL = /_(zero|one|two|few|many|other)$/;
 function keys(obj: object, prefix = ''): string[] {
-  return Object.entries(obj).flatMap(([k, v]) => (typeof v === 'object' ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`]));
+  const all = Object.entries(obj).flatMap(([k, v]) => (typeof v === 'object' ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`.replace(PLURAL, '')]));
+  return [...new Set(all)];
 }
 
 describe('translations', () => {

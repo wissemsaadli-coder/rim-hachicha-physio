@@ -12,7 +12,7 @@ export function formatDate(value: string | Date | undefined, lang: string, opts?
 }
 
 export function formatDateTime(value: string | Date | undefined, lang: string) {
-  return formatDate(value, lang, { dateStyle: 'medium', timeStyle: 'short' });
+  return formatDate(value, lang, { dateStyle: 'medium', timeStyle: 'short', hourCycle: 'h23' });
 }
 
 export function fullName(u: { firstName: string; lastName: string }) {

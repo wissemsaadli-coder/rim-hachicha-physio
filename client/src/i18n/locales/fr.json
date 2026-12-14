@@ -23,7 +23,8 @@
     "active": "Actif",
     "inactive": "Inactif",
     "all": "Tous",
-    "comingSoon": "Bientôt disponible"
+    "comingSoon": "Bientôt disponible",
+    "delete": "Supprimer"
   },
   "nav": {
     "home": "Accueil",
@@ -40,7 +41,12 @@
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "language": "Langue",
-    "mainNavigation": "Navigation principale"
+    "mainNavigation": "Navigation principale",
+    "appointments": "Mes rendez-vous",
+    "book": "Réserver",
+    "agenda": "Agenda",
+    "schedule": "Horaires",
+    "notifications": "Notifications"
   },
   "roles": {
     "admin": "Administratrice",
@@ -93,7 +99,13 @@
     "EMAIL_OR_PHONE_REQUIRED": "Saisissez un e-mail ou un numéro de téléphone.",
     "INVALID_DATE_OF_BIRTH": "Saisissez une date de naissance valide.",
     "INVALID": "Cette valeur n'est pas valide.",
-    "PASSWORDS_DONT_MATCH": "Les mots de passe ne correspondent pas."
+    "PASSWORDS_DONT_MATCH": "Les mots de passe ne correspondent pas.",
+    "INVALID_TIME": "Saisissez une heure valide.",
+    "INVALID_DATE": "Saisissez une date valide.",
+    "WEEKDAYS_REQUIRED": "Choisissez au moins un jour.",
+    "END_BEFORE_START": "La fin doit être après le début.",
+    "SINGLE_DAY_ONLY": "Ce type s'applique à un seul jour.",
+    "INVALID_TIMEZONE": "Fuseau horaire inconnu."
   },
   "errors": {
     "GENERIC": "Une erreur est survenue. Veuillez réessayer.",
@@ -117,7 +129,27 @@
     "USE_CHANGE_PASSWORD": "Utilisez « Changer le mot de passe » pour votre propre compte.",
     "notFoundTitle": "Page introuvable",
     "notFoundText": "La page que vous cherchez n'existe pas ou a été déplacée.",
-    "backHome": "Retour à l'accueil"
+    "backHome": "Retour à l'accueil",
+    "SLOT_FULL": "Ce créneau vient d'être complété. Veuillez en choisir un autre.",
+    "SLOT_NOT_AVAILABLE": "Cet horaire n'est pas disponible à la réservation.",
+    "TOO_LATE_TO_BOOK": "Ce créneau est trop proche pour être réservé en ligne. Merci d'appeler le cabinet.",
+    "TOO_FAR_AHEAD": "Cette date est trop lointaine pour être réservée.",
+    "TOO_MANY_PENDING_REQUESTS": "Vous avez déjà plusieurs demandes en attente de confirmation.",
+    "ALREADY_BOOKED": "Vous avez déjà une réservation sur ce créneau.",
+    "NOT_PENDING": "Cette demande a déjà été traitée.",
+    "CANNOT_CANCEL": "Ce rendez-vous ne peut plus être annulé.",
+    "TOO_LATE_TO_CANCEL": "Il est trop tard pour annuler en ligne (moins de {{hours}} heures avant). Merci d'appeler le cabinet.",
+    "NOT_CONFIRMED": "Seuls les rendez-vous confirmés peuvent être marqués.",
+    "NOT_STARTED_YET": "Le rendez-vous n'a pas encore commencé.",
+    "PATIENT_NOT_FOUND": "Patient introuvable.",
+    "PATIENT_INACTIVE": "Le compte de ce patient est désactivé.",
+    "START_IN_PAST": "Cet horaire est déjà passé.",
+    "APPOINTMENT_NOT_FOUND": "Rendez-vous introuvable.",
+    "RULE_NOT_FOUND": "Ces créneaux n'existent plus.",
+    "EXCEPTION_NOT_FOUND": "Cette exception n'existe plus.",
+    "INVALID_RANGE": "Période invalide.",
+    "RANGE_TOO_LARGE": "La période est trop longue.",
+    "NOTIFICATION_NOT_FOUND": "Notification introuvable."
   },
   "home": {
     "heroEyebrow": "Cabinet de kinésithérapie",
@@ -167,7 +199,9 @@
     "staffIntro": "Voici un aperçu du cabinet.",
     "clientsCard": "Patients actifs",
     "teamCard": "Membres de l'équipe",
-    "upcomingFeatures": "Les rendez-vous, les séances et la facturation sont en cours de développement et apparaîtront ici."
+    "upcomingFeatures": "Le suivi du traitement et la facturation apparaîtront ici prochainement.",
+    "nextAppointment": "Prochain rendez-vous",
+    "pendingCard": "Demandes à traiter"
   },
   "users": {
     "clientsTitle": "Patients",
@@ -215,5 +249,151 @@
     "preferences": "Préférences",
     "languageHelp": "Utilisée pour l'interface et les futures notifications.",
     "security": "Sécurité"
+  },
+  "appointments": {
+    "status": {
+      "requested": "En attente",
+      "confirmed": "Confirmé",
+      "declined": "Refusé",
+      "cancelled": "Annulé",
+      "completed": "Effectué",
+      "no_show": "Absent"
+    },
+    "myTitle": "Mes rendez-vous",
+    "myIntro": "Vos rendez-vous à venir et passés au cabinet.",
+    "upcoming": "À venir",
+    "past": "Historique",
+    "noneUpcoming": "Vous n'avez aucun rendez-vous à venir.",
+    "nonePast": "Aucun rendez-vous passé pour le moment.",
+    "cancel": "Annuler",
+    "withdraw": "Retirer la demande",
+    "cancelTitle": "Annuler ce rendez-vous ?",
+    "cancelText": "Votre rendez-vous du {{when}} sera annulé et le créneau libéré pour un autre patient.",
+    "confirmCancel": "Oui, annuler",
+    "reason": "Motif",
+    "cancelPolicy": "Un rendez-vous confirmé peut être annulé en ligne jusqu'à {{hours}} heures à l'avance. Au-delà, merci d'appeler le cabinet."
+  },
+  "booking": {
+    "title": "Prendre rendez-vous",
+    "intro": "Choisissez un créneau libre. Le cabinet confirmera votre demande rapidement.",
+    "myAppointments": "Mes rendez-vous",
+    "legendFree": "Disponible",
+    "legendFull": "Complet",
+    "legendMine": "Votre réservation",
+    "noSlots": "—",
+    "noSlotsThisWeek": "Aucun créneau disponible cette semaine. Essayez la semaine suivante.",
+    "full": "Complet",
+    "seatsLeft_one": "{{count}} place",
+    "seatsLeft_other": "{{count}} places",
+    "confirmTitle": "Demander ce rendez-vous",
+    "confirmText": "Envoyer une demande pour le {{when}} ? Le cabinet la confirmera et vous serez notifié.",
+    "note": "Message pour le cabinet",
+    "noteHint": "Par exemple le motif de la visite ou la blessure.",
+    "send": "Envoyer la demande",
+    "requestSent": "Votre demande pour le {{when}} a été envoyée. Vous serez notifié dès sa confirmation."
+  },
+  "agenda": {
+    "title": "Agenda",
+    "intro": "Tous les rendez-vous de la semaine, par créneau.",
+    "pendingTitle_one": "{{count}} demande à traiter",
+    "pendingTitle_other": "{{count}} demandes à traiter",
+    "pendingIntro": "Des patients ont demandé ces créneaux. Leur place est réservée jusqu'à votre décision.",
+    "approve": "Accepter",
+    "decline": "Refuser",
+    "closed": "Fermé",
+    "add": "Ajouter",
+    "book": "Réserver",
+    "bookTitle": "Réserver un patient le {{when}}",
+    "bookCustom": "Réserver hors horaires",
+    "customHelp": "Pour un rendez-vous à une heure qui ne fait pas partie des horaires habituels. La capacité du créneau ne s'applique pas.",
+    "seatsInfo": "{{booked}} place(s) prise(s) sur {{capacity}}.",
+    "patient": "Patient",
+    "staffNote": "Note interne",
+    "staffNoteHint": "Visible uniquement par l'équipe, jamais par le patient.",
+    "appointment": "Rendez-vous",
+    "openFile": "Ouvrir le dossier",
+    "source": "Réservé par",
+    "sourceStaff": "Le cabinet",
+    "sourcePatient": "Demande du patient",
+    "outsideSchedule": "Hors horaires",
+    "patientNote": "Message du patient",
+    "markCompleted": "Marquer effectué",
+    "markNoShow": "Marquer absent",
+    "reasonHint": "Affiché au patient."
+  },
+  "schedule": {
+    "title": "Horaires",
+    "intro": "Définissez quand les patients peuvent être reçus, combien par créneau, et les exceptions comme les congés.",
+    "previousWeek": "Semaine précédente",
+    "nextWeek": "Semaine suivante",
+    "today": "Aujourd'hui",
+    "rulesTitle": "Horaires de la semaine",
+    "rulesIntro": "Créneaux récurrents, par ex. chaque lundi, mercredi et dimanche à 14 h.",
+    "newRule": "Ajouter des créneaux",
+    "editRule": "Modifier les créneaux",
+    "noRules": "Aucun créneau pour l'instant. Ajoutez-en un pour que les patients puissent réserver.",
+    "days": "Jours",
+    "timeMode": "Heures",
+    "mode": {
+      "single": "Un créneau à heure fixe",
+      "range": "Créneaux successifs sur une plage horaire"
+    },
+    "modeHelp": {
+      "single": "Un créneau commençant à cette heure chaque jour sélectionné.",
+      "range": "Un créneau toutes les {{minutes}} minutes entre les deux heures."
+    },
+    "from": "De",
+    "until": "Jusqu'à",
+    "time": "Heure",
+    "date": "Date",
+    "capacity": "Patients par créneau",
+    "durationMinutes": "Durée (minutes)",
+    "defaultHint": "Laisser vide pour la valeur par défaut ({{value}}).",
+    "validFrom": "À partir du",
+    "validUntil": "Jusqu'au",
+    "label": "Libellé",
+    "labelPlaceholder": "ex. Horaires d'été",
+    "ruleSummary": "{{capacity}} patients · {{minutes}} min",
+    "ruleSummaryCapacity": "{{capacity}} patients",
+    "deleteRuleConfirm": "Supprimer ces créneaux ? Les rendez-vous existants sont conservés.",
+    "exceptionsTitle": "Exceptions",
+    "exceptionsIntro": "Fermetures, congés, capacité différente pour un créneau ou créneau supplémentaire.",
+    "newException": "Ajouter une exception",
+    "noExceptions": "Aucune exception à venir.",
+    "exceptionKind": "Type",
+    "kind": {
+      "closed": "Fermé",
+      "capacity": "Capacité différente",
+      "extra": "Créneau supplémentaire"
+    },
+    "kindHelp": {
+      "closed": "Aucune réservation ces jours-là, ou seulement à l'heure indiquée.",
+      "capacity": "Modifier le nombre de patients d'un créneau un jour donné.",
+      "extra": "Ouvrir un créneau supplémentaire un jour donné."
+    },
+    "closedTimeHint": "Laisser vide pour fermer toute la journée.",
+    "reason": "Motif",
+    "settingsTitle": "Règles de réservation",
+    "settingsIntro": "Valeurs par défaut utilisées partout, sauf si un créneau en décide autrement.",
+    "settings": {
+      "sessionDurationMinutes": "Durée d'une séance (minutes)",
+      "defaultCapacity": "Patients par créneau (par défaut)",
+      "bookingWindowDays": "Réservation possible jusqu'à (jours)",
+      "minBookingNoticeHours": "Délai minimum pour réserver (heures)",
+      "minCancelNoticeHours": "Annulation possible jusqu'à (heures avant)",
+      "maxPendingRequestsPerPatient": "Demandes en attente par patient (max)"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "titleWithCount": "Notifications ({{count}} non lues)",
+    "markAllRead": "Tout marquer comme lu",
+    "empty": "Aucune notification.",
+    "appointment.requested": "{{name}} a demandé un rendez-vous le {{when}}.",
+    "appointment.approved": "Votre rendez-vous du {{when}} est confirmé.",
+    "appointment.declined": "Votre demande pour le {{when}} n'a pas pu être acceptée.",
+    "appointment.cancelled_by_patient": "{{name}} a annulé le rendez-vous du {{when}}.",
+    "appointment.cancelled_by_clinic": "Le cabinet a annulé votre rendez-vous du {{when}}.",
+    "appointment.booked": "Un rendez-vous a été réservé pour vous le {{when}}."
   }
 }
