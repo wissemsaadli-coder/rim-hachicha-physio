@@ -51,6 +51,13 @@ export interface ClinicSettings {
   minBookingNoticeHours: number;
   minCancelNoticeHours: number;
   maxPendingRequestsPerPatient: number;
+  /** Millimes. */
+  defaultSessionPrice: number;
+  clinicName: string;
+  clinicAddress?: string;
+  clinicPhone?: string;
+  clinicEmail?: string;
+  taxId?: string;
 }
 
 export interface AvailabilityRule {
@@ -131,4 +138,99 @@ export interface AppNotification {
   data: { patientName?: string; start?: string; reason?: string };
   readAt?: string;
   createdAt: string;
+}
+
+export type PlanStatus = 'active' | 'paused' | 'completed' | 'cancelled';
+export type PhaseStatus = 'upcoming' | 'in_progress' | 'done';
+
+export interface PlanPhase {
+  id: string;
+  title: string;
+  description?: string;
+  status: PhaseStatus;
+  plannedSessions?: number;
+}
+
+export interface TreatmentPlan {
+  id: string;
+  patient: string;
+  title: string;
+  condition?: string;
+  injuryKey?: string;
+  goals?: string;
+  status: PlanStatus;
+  startDate: string;
+  endDate?: string;
+  plannedSessions?: number;
+  phases: PlanPhase[];
+  nextStep?: string;
+  /** Staff only. */
+  privateNotes?: string;
+  sessionsDone: number;
+  updatedAt: string;
+}
+
+export interface TreatmentSession {
+  id: string;
+  patient: string;
+  plan?: string;
+  appointment?: string;
+  date: string;
+  durationMinutes: number;
+  therapist?: { id?: string; _id?: string; firstName: string; lastName: string };
+  summary?: string;
+  homeExercises?: string;
+  painBefore?: number;
+  painAfter?: number;
+  /** Staff only. */
+  privateNotes?: string;
+  invoice?: string;
+}
+
+export type InvoiceStatus = 'unpaid' | 'partially_paid' | 'paid' | 'cancelled';
+export type PaymentMethod = 'cash' | 'card' | 'cheque' | 'transfer' | 'other';
+
+export interface InvoiceItem {
+  id: string;
+  description: string;
+  quantity: number;
+  /** Millimes. */
+  unitPrice: number;
+  session?: string;
+}
+
+export interface Payment {
+  id: string;
+  amount: number;
+  date: string;
+  method: PaymentMethod;
+  reference?: string;
+  recordedBy?: string | { firstName: string; lastName: string };
+}
+
+export interface Invoice {
+  id: string;
+  number: string;
+  patient: string | PatientRef;
+  issueDate: string;
+  dueDate?: string;
+  currency: 'TND';
+  items: InvoiceItem[];
+  payments: Payment[];
+  total: number;
+  paid: number;
+  balance: number;
+  status: InvoiceStatus;
+  notes?: string;
+  cancelledAt?: string;
+  cancelReason?: string;
+  createdAt: string;
+}
+
+export interface Issuer {
+  name: string;
+  address?: string;
+  phone?: string;
+  email?: string;
+  taxId?: string;
 }

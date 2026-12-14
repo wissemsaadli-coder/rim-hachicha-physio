@@ -1,4 +1,5 @@
-import { CalendarDays, Inbox, UserCog, Users } from 'lucide-react';
+import { CalendarDays, Flag, Inbox, Receipt, UserCog, Users } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useAuth } from '../../auth/AuthContext';
@@ -8,8 +9,12 @@ import { useMyAppointments, usePendingRequests } from '../../features/appointmen
 import { StatusBadge } from '../../features/appointments/StatusBadge';
 import { useSettings } from '../../features/schedule/api';
 import { fmtDateTime } from '../../lib/datetime';
+import { useInvoices, useMyInvoices } from '../../features/billing/api';
+import { useMyTreatment } from '../../features/treatment/api';
+import { Progress } from '../../features/treatment/PlanView';
+import { formatMoney } from '../../lib/money';
 
-function StatCard({ label, value, to, icon: Icon }: { label: string; value?: number; to: string; icon: typeof Users }) {
+function StatCard({ label, value, to, icon: Icon }: { label: string; value?: ReactNode; to: string; icon: typeof Users }) {
   return (
     <Link to={to} className="block rounded-2xl focus-visible:outline-2">
       <Card className="flex items-center gap-4 p-5 transition hover:shadow-md">
@@ -54,7 +59,55 @@ function ClientOverview() {
           </div>
         </Card>
       </Link>
+      <FollowUpCard />
+      <BalanceCard />
     </div>
+  );
+}
+
+/** Where the patient is in their treatment and what comes next. */
+function FollowUpCard() {
+  const { t } = useTranslation();
+  const { data } = useMyTreatment();
+  const plan = data?.plans.find((p) => p.status === 'active') ?? data?.plans[0];
+  return (
+    <Card className="space-y-3 p-5">
+      <p className="text-sm font-medium text-slate-500">{t('treatment.myTitle')}</p>
+      {!data ? (
+        <p className="text-slate-400">…</p>
+      ) : !plan ? (
+        <p className="text-slate-600">{t('treatment.noPlanYet')}</p>
+      ) : (
+        <>
+          <p className="font-semibold text-slate-900">{plan.title}</p>
+          <Progress done={plan.sessionsDone} planned={plan.plannedSessions} />
+          {plan.nextStep && (
+            <p className="flex gap-2 text-sm text-slate-700">
+              <Flag className="mt-0.5 size-4 shrink-0 text-brand-700" aria-hidden />
+              <span>
+                <span className="font-medium">{t('treatment.nextStepLabel')} </span>
+                {plan.nextStep}
+              </span>
+            </p>
+          )}
+        </>
+      )}
+      <Link to="/app/treatment" className="inline-block text-sm font-medium text-brand-700 hover:underline">{t('treatment.seeAll')}</Link>
+    </Card>
+  );
+}
+
+function BalanceCard() {
+  const { t, i18n } = useTranslation();
+  const { data } = useMyInvoices();
+  return (
+    <Card className="p-5">
+      <p className="text-sm font-medium text-slate-500">{t('billing.myBalance')}</p>
+      <p className={`mt-2 text-2xl font-bold tabular-nums ${data && data.balance > 0 ? 'text-red-700' : 'text-slate-900'}`}>
+        {data ? formatMoney(data.balance, i18n.language) : '…'}
+      </p>
+      <Link to="/app/bills" className="mt-3 inline-block text-sm font-medium text-brand-700 hover:underline">{t('billing.myTitle')}</Link>
+    </Card>
   );
 }
 
@@ -67,6 +120,7 @@ function StaffOverview() {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {can('patients.read') && <StatCard label={t('dashboard.clientsCard')} value={clients.data?.total} to="/app/clients" icon={Users} />}
       {can('appointments.read') && <PendingStat />}
+      {can('billing.read') && <BalanceStat />}
       {isAdmin && <TeamStat />}
     </div>
   );
@@ -76,6 +130,12 @@ function PendingStat() {
   const { t } = useTranslation();
   const { data } = usePendingRequests();
   return <StatCard label={t('dashboard.pendingCard')} value={data?.length} to="/app/agenda" icon={Inbox} />;
+}
+
+function BalanceStat() {
+  const { t, i18n } = useTranslation();
+  const { data } = useInvoices({ limit: 1 });
+  return <StatCard label={t('billing.totalBalance')} value={data && formatMoney(data.totals.balance, i18n.language)} to="/app/billing" icon={Receipt} />;
 }
 
 function TeamStat() {

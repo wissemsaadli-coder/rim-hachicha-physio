@@ -9,9 +9,10 @@ Built with the MERN stack (MongoDB, Express, React, Node.js) and TypeScript, in 
 | --- | --- | --- |
 | Public website: services, rehab pages per injury (ACL…), images and videos | Everyone | Home page done, content pages in step 4 |
 | Patient space: booking requests, appointments | Patients (`client`) | Done |
-| Patient space: treatment plan and next step, sessions, bills | Patients (`client`) | Step 3 |
+| Patient space: treatment plan, steps and next step, sessions, bills | Patients (`client`) | Done |
 | Management: patients, agenda, recurring working hours, booking requests | Admin and staff | Done |
-| Management: treatment sessions, billing, website content | Admin and staff | Steps 3 and 4 |
+| Management: patient file (plans, sessions, appointments, bills), billing and payments | Admin and staff | Done |
+| Management: website content | Admin | Step 4 |
 
 ### Roles and permissions
 
@@ -31,6 +32,13 @@ Staff create patient accounts. The patient receives a temporary password and mus
 - In-app notifications tell the clinic about new requests and cancellations, and the patient about decisions.
 
 All times are stored in UTC and shown in the clinic time zone (`Africa/Tunis` by default), with a 24-hour clock.
+
+## Follow-up and billing
+
+- A **treatment plan** has a condition, goals, ordered steps (upcoming, in progress, done), a planned number of sessions and the **next step** shown to the patient. Internal notes are never sent to patients.
+- A **session** is recorded from a confirmed appointment (which is then marked done) or on its own, with what was done, exercises for home and pain before and after.
+- **Bills** are in Tunisian dinars, stored as integer millimes so totals are exact. Numbers are sequential per year (`2027-0001`). Totals and status are computed by the server, never taken from input. Unbilled sessions can be added in one click at the default session price. A session can be on only one bill, even when two bills are created at the same moment.
+- Payments (cash, card, cheque, transfer) can be partial; overpaying is refused. Once a bill has payments its amounts are frozen; a bill without payments can be cancelled, which frees its sessions. Bills print cleanly (or save as PDF) with the practice details set in the billing settings.
 
 ## Project layout
 

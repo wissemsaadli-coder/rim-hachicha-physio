@@ -19,6 +19,12 @@ const idParams = z.object({ id: objectId });
 const day = z.coerce.date().refine((d) => !Number.isNaN(d.getTime()), 'INVALID_DATE');
 const millimes = z.number().int().min(0).max(100_000_000);
 
+/** Today in the clinic's time zone, stored like any calendar date (midnight UTC). */
+async function clinicToday() {
+  const { timezone } = await getClinicSettings();
+  return new Date(DateTime.now().setZone(timezone).toISODate()!);
+}
+
 /** Practice details printed on the bill. */
 async function issuer() {
   const s = await getClinicSettings();
@@ -165,7 +171,7 @@ billingRouter.post('/', requirePermission('billing.write'), validate({ body: cre
   await requirePatient(body.patientId);
   const sessionIds = await checkSessions(body.items, body.patientId);
   const settings = await getClinicSettings();
-  const issueDate = body.issueDate ?? new Date();
+  const issueDate = body.issueDate ?? (await clinicToday());
   const year = DateTime.fromJSDate(issueDate, { zone: settings.timezone }).year;
 
   // Sessions are claimed before a number is taken, so a lost race burns no number.
@@ -240,7 +246,7 @@ billingRouter.post(
     const { params, body } = getValidated<{ params: typeof idParams; body: typeof paymentSchema }>(req);
     const inv = await loadOpen(params.id);
     if (body.amount > inv.balance) throw AppError.badRequest('PAYMENT_EXCEEDS_BALANCE', { balance: inv.balance });
-    inv.payments.push({ ...body, date: body.date ?? new Date(), recordedBy: req.user!._id } as never);
+    inv.payments.push({ ...body, date: body.date ?? (await clinicToday()), recordedBy: req.user!._id } as never);
     await inv.save();
     await audit(req, { action: 'invoice.payment_added', targetType: 'Invoice', targetId: inv._id, metadata: { amount: body.amount, method: body.method } });
     res.status(201).json({ invoice: inv });

@@ -1,4 +1,4 @@
-import { CalendarDays, CalendarPlus, CalendarRange, Clock, Home, LayoutDashboard, LogOut, Menu, UserCog, Users, UserRound, X, type LucideIcon } from 'lucide-react';
+import { Activity, CalendarDays, CalendarPlus, CalendarRange, Clock, Home, Receipt, LayoutDashboard, LogOut, Menu, UserCog, Users, UserRound, X, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet, useNavigate } from 'react-router';
@@ -32,8 +32,11 @@ export function AppLayout() {
     { to: '/app', label: t('nav.overview'), icon: LayoutDashboard, end: true },
     { to: '/app/appointments', label: t('nav.appointments'), icon: CalendarDays, roles: ['client'] },
     { to: '/app/book', label: t('nav.book'), icon: CalendarPlus, roles: ['client'] },
+    { to: '/app/treatment', label: t('nav.treatment'), icon: Activity, roles: ['client'] },
+    { to: '/app/bills', label: t('nav.bills'), icon: Receipt, roles: ['client'] },
     { to: '/app/agenda', label: t('nav.agenda'), icon: CalendarRange, permission: 'appointments.read' },
     { to: '/app/clients', label: t('nav.clients'), icon: Users, permission: 'patients.read' },
+    { to: '/app/billing', label: t('nav.billing'), icon: Receipt, permission: 'billing.read' },
     { to: '/app/schedule', label: t('nav.schedule'), icon: Clock, permission: 'schedule.read' },
     { to: '/app/team', label: t('nav.team'), icon: UserCog, roles: ['admin'] },
     { to: '/app/account', label: t('nav.account'), icon: UserRound },

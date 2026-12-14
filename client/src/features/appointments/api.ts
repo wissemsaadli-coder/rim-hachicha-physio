@@ -78,3 +78,16 @@ export function useUpdateStaffNote() {
     onSuccess: invalidate,
   });
 }
+
+/** One patient's appointments over the last two years and the next six months. */
+export function usePatientAppointments(patientId: string, enabled = true) {
+  const today = new Date();
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  const from = iso(new Date(today.getFullYear() - 2, today.getMonth(), today.getDate()));
+  const to = iso(new Date(today.getFullYear(), today.getMonth() + 6, today.getDate()));
+  return useQuery({
+    queryKey: [...appointmentKeys.all, 'patient', patientId] as const,
+    queryFn: () => api.get<{ items: Appointment[] }>('/appointments', { from, to, patientId }).then((r) => r.items.reverse()),
+    enabled,
+  });
+}

@@ -337,3 +337,10 @@ it('keeps a settings singleton', async () => {
   await Promise.all([admin.agent.get('/api/settings'), admin.agent.get('/api/settings'), admin.agent.get('/api/settings')]);
   expect(await ClinicSettings.countDocuments()).toBe(1);
 });
+
+it("allows a long range only for one patient's history", async () => {
+  const { admin, patient } = await setup();
+  const long = 'from=2025-01-01&to=2026-12-31';
+  expect((await admin.agent.get(`/api/appointments?${long}`)).body.error.code).toBe('RANGE_TOO_LARGE');
+  expect((await admin.agent.get(`/api/appointments?${long}&patientId=${patient.user._id}`)).status).toBe(200);
+});
