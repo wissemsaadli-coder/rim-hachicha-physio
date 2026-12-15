@@ -22,6 +22,7 @@ import { appointmentManagers } from '../../modules/notifications/notifications.s
 import { computeSlots } from '../../modules/schedule/schedule.service.js';
 import type { Slot } from '../../modules/schedule/slots.js';
 import { starterPages } from '../starterContent.js';
+import { seedActivityLog } from './demoActivity.js';
 import {
   ADMIN_PROFILE,
   CANCEL_REASONS,
@@ -44,6 +45,7 @@ export interface DemoSummary {
   appointments: Record<string, number>;
   invoices: number;
   pages: number;
+  activity: number;
 }
 
 /** Small deterministic random generator (mulberry32). */
@@ -212,6 +214,11 @@ export async function seedDemo(options: { now?: Date; existingAdmin?: UserDocume
       visits.push({ slot, status });
     }
     visits.reverse();
+
+    // The account was opened a few days before the first visit, so "new patients per month" looks real.
+    const firstVisit = visits[0] ? new Date(visits[0].slot.start).getTime() : now.getTime() - rng.int(1, 10) * 86_400_000;
+    // Straight to the collection: Mongoose treats createdAt as immutable.
+    await User.collection.updateOne({ _id: patient._id }, { $set: { createdAt: new Date(Math.min(firstVisit - rng.int(1, 6) * 86_400_000, now.getTime())) } });
 
     // Two active patients came recently but their session is not written up yet.
     if (p.stage === 'active' && (index === 0 || index === 2) && visits.at(-1)?.status === 'completed') {
@@ -470,6 +477,8 @@ export async function seedDemo(options: { now?: Date; existingAdmin?: UserDocume
     await Notification.collection.insertMany(notifications.map(({ readAt, ...n }) => ({ ...n, ...(readAt ? { readAt } : {}) })));
   }
 
+  const activity = await seedActivityLog({ now, timezone: tz, rng });
+
   const appointments: Record<string, number> = {};
   for (const a of appointmentDocs) appointments[a.status!] = (appointments[a.status!] ?? 0) + 1;
   return {
@@ -481,5 +490,6 @@ export async function seedDemo(options: { now?: Date; existingAdmin?: UserDocume
     appointments,
     invoices: invoiceCount,
     pages: await ContentPage.countDocuments(),
+    activity,
   };
 }

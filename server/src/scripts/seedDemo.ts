@@ -45,7 +45,7 @@ async function run() {
   const lines = [
     '',
     `Demo clinic ready in "${dbName}":`,
-    `  ${summary.patients} patients, ${summary.plans} treatment plans, ${summary.sessions} sessions, ${summary.invoices} bills, ${summary.pages} website pages`,
+    `  ${summary.patients} patients, ${summary.plans} treatment plans, ${summary.sessions} sessions, ${summary.invoices} bills, ${summary.pages} website pages, ${summary.activity} activity log entries`,
     `  appointments: ${Object.entries(summary.appointments).map(([k, v]) => `${v} ${k}`).join(', ')}`,
     '',
     `Sign in at http://localhost:5173/login with password ${DEMO_PASSWORD}:`,

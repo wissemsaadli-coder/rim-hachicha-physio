@@ -45,12 +45,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const setUser = useCallback((u: User | null) => queryClient.setQueryData(ME_QUERY_KEY, u), [queryClient]);
 
-  useEffect(() => {
-    setSessionExpiredHandler(() => {
+  /**
+   * Switches the signed-in person. Everything cached for the previous one is
+   * dropped, but the session query itself is only overwritten: clearing it
+   * would detach the components watching it and leave the old user on screen.
+   */
+  const switchUser = useCallback(
+    (u: User | null) => {
+      void queryClient.cancelQueries();
       queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== ME_QUERY_KEY[0] });
-      setUser(null);
-    });
-  }, [queryClient, setUser]);
+      setUser(u);
+    },
+    [queryClient, setUser],
+  );
+
+  useEffect(() => {
+    setSessionExpiredHandler(() => switchUser(null));
+  }, [switchUser]);
 
   // Follow the language saved on the account the first time the user signs in on a device.
   useEffect(() => {
@@ -66,21 +77,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(
     async (input: LoginInput) => {
       const { user: u } = await loginMutation.mutateAsync(input);
-      queryClient.clear();
-      setUser(u);
+      switchUser(u);
       return u;
     },
-    [loginMutation, queryClient, setUser],
+    [loginMutation, switchUser],
   );
 
   const logout = useCallback(async () => {
     try {
       await api.post('/auth/logout');
+    } catch {
+      // Signed out locally anyway; the server session ends at its own expiry.
     } finally {
-      queryClient.clear();
-      setUser(null);
+      switchUser(null);
     }
-  }, [queryClient, setUser]);
+  }, [switchUser]);
 
   const value = useMemo<AuthContextValue>(
     () => ({

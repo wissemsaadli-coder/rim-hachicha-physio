@@ -106,7 +106,7 @@ treatmentRouter.post('/plans', requirePermission('sessions.write'), validate({ b
     patient: patientId,
     createdBy: req.user!._id,
   });
-  await audit(req, { action: 'plan.created', targetType: 'TreatmentPlan', targetId: plan._id });
+  await audit(req, { action: 'plan.created', targetType: 'TreatmentPlan', targetId: plan._id, patient: plan.patient });
   realtime.treatmentChanged(plan.patient);
   res.status(201).json({ plan: { ...plan.toJSON(), sessionsDone: 0 } });
 });
@@ -128,7 +128,7 @@ treatmentRouter.patch(
     plan.updatedBy = req.user!._id;
     await plan.save();
     const counts = await sessionCounts([plan._id]);
-    await audit(req, { action: 'plan.updated', targetType: 'TreatmentPlan', targetId: plan._id });
+    await audit(req, { action: 'plan.updated', targetType: 'TreatmentPlan', targetId: plan._id, patient: plan.patient });
     realtime.treatmentChanged(plan.patient);
     res.json({ plan: { ...plan.toJSON(), sessionsDone: counts.get(String(plan._id)) ?? 0 } });
   },
@@ -139,7 +139,7 @@ treatmentRouter.delete('/plans/:id', requirePermission('sessions.write'), valida
   if (await TreatmentSession.exists({ plan: params.id })) throw AppError.conflict('PLAN_HAS_SESSIONS');
   const plan = await TreatmentPlan.findByIdAndDelete(params.id);
   if (!plan) throw AppError.notFound('PLAN_NOT_FOUND');
-  await audit(req, { action: 'plan.deleted', targetType: 'TreatmentPlan', targetId: plan._id });
+  await audit(req, { action: 'plan.deleted', targetType: 'TreatmentPlan', targetId: plan._id, patient: plan.patient });
   realtime.treatmentChanged(plan.patient);
   res.status(204).end();
 });
@@ -226,7 +226,7 @@ treatmentRouter.post('/sessions', requirePermission('sessions.write'), validate(
     appointment.status = 'completed';
     await appointment.save();
   }
-  await audit(req, { action: 'session.created', targetType: 'TreatmentSession', targetId: session._id });
+  await audit(req, { action: 'session.created', targetType: 'TreatmentSession', targetId: session._id, patient: session.patient });
   realtime.treatmentChanged(patientId);
   if (appointment) realtime.appointmentsChanged(patientId);
   await session.populate('therapist', 'firstName lastName');
@@ -248,7 +248,7 @@ treatmentRouter.patch(
     if (painBefore !== undefined) session.set('painBefore', painBefore ?? undefined);
     if (painAfter !== undefined) session.set('painAfter', painAfter ?? undefined);
     await session.save();
-    await audit(req, { action: 'session.updated', targetType: 'TreatmentSession', targetId: session._id });
+    await audit(req, { action: 'session.updated', targetType: 'TreatmentSession', targetId: session._id, patient: session.patient });
     realtime.treatmentChanged(session.patient);
     await session.populate('therapist', 'firstName lastName');
     res.json({ session });
@@ -261,7 +261,7 @@ treatmentRouter.delete('/sessions/:id', requirePermission('sessions.write'), val
   if (!session) throw AppError.notFound('SESSION_NOT_FOUND');
   if (session.invoice) throw AppError.conflict('SESSION_INVOICED');
   await session.deleteOne();
-  await audit(req, { action: 'session.deleted', targetType: 'TreatmentSession', targetId: session._id });
+  await audit(req, { action: 'session.deleted', targetType: 'TreatmentSession', targetId: session._id, patient: session.patient });
   realtime.treatmentChanged(session.patient);
   res.status(204).end();
 });

@@ -113,6 +113,21 @@ test('from a booking request to a paid bill', async ({ browser }) => {
     await expect(patient.getByText(/35,000/).first()).toBeVisible();
   });
 
+  await test.step('the dashboard and the activity log reflect the day', async () => {
+    await admin.goto('/app');
+    // The booked appointment shows in this or next week's fill rate.
+    await expect(admin.getByText(/^1 place prise sur \d+$/)).toBeVisible();
+    await expect(admin.getByRole('heading', { name: "Chiffre d'affaires" })).toBeVisible();
+    await expect(admin.getByText(/encaissé 35,000\sDT sur la période/)).toBeVisible();
+
+    await admin.goto(`/app/clients/${patientId}`);
+    await admin.getByRole('link', { name: 'Historique' }).click();
+    await expect(admin).toHaveURL(/\/app\/activity\?patient=/);
+    for (const label of [/Paiement de 35,000\sDT enregistré/, /^Facture \d{4}-\d{4} créée$/, 'Séance enregistrée', 'Demande acceptée', 'Demande de rendez-vous', 'Compte créé (Patient)']) {
+      await expect(admin.getByText(label).first()).toBeVisible();
+    }
+  });
+
   await test.step('the patient cannot reach team pages or other patients’ data', async () => {
     await patient.goto('/app/clients');
     await expect(patient).not.toHaveURL(/\/app\/clients/);
@@ -126,7 +141,7 @@ test('from a booking request to a paid bill', async ({ browser }) => {
   });
 
   await test.step('team screens pass the accessibility checks', async () => {
-    for (const path of ['/app', '/app/agenda', '/app/schedule', '/app/clients', `/app/clients/${patientId}`, '/app/billing', '/app/content', '/app/content/new', '/app/media', '/app/team', '/app/account']) {
+    for (const path of ['/app', '/app/agenda', '/app/schedule', '/app/clients', `/app/clients/${patientId}`, '/app/billing', '/app/content', '/app/content/new', '/app/media', '/app/team', '/app/activity', '/app/account']) {
       await admin.goto(path);
       await expect(admin.getByRole('heading', { level: 1 })).toBeVisible();
       await admin.waitForLoadState('networkidle');
@@ -144,6 +159,23 @@ test('from a booking request to a paid bill', async ({ browser }) => {
       await patient.waitForLoadState('networkidle');
       await expectAccessible(patient);
     }
+  });
+
+  await test.step('signing out leads to the login page and closes the session', async () => {
+    await admin.goto('/app');
+    await admin.getByRole('button', { name: 'Se déconnecter' }).first().click();
+    await expect(admin).toHaveURL(/\/login$/);
+    await expect(admin.getByRole('heading', { name: 'Connexion' })).toBeVisible();
+    await admin.goto('/app/billing');
+    await expect(admin).toHaveURL(/\/login$/);
+    expect((await admin.request.get('/api/auth/me')).status()).toBe(401);
+
+    // On a phone the button sits in the menu.
+    await patient.setViewportSize({ width: 390, height: 844 });
+    await patient.goto('/app');
+    await patient.getByRole('button', { name: 'فتح القائمة' }).click();
+    await patient.getByRole('dialog').getByRole('button', { name: 'تسجيل الخروج' }).click();
+    await expect(patient).toHaveURL(/\/login$/);
   });
 
   await adminContext.close();

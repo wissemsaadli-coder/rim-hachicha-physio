@@ -57,6 +57,13 @@ All times are stored in UTC and shown in the clinic time zone (`Africa/Tunis` by
 - A new notification shows a pop-up and plays a short chime (generated in the browser, no audio file). On their account page everyone chooses: sound on or off, system alerts when the app is in the background, and which kinds of notifications they want at all.
 - When running several API instances behind a load balancer, add the Socket.IO Redis adapter and sticky sessions.
 
+## Dashboard and activity log
+
+- The overview page gives the team today's appointments, requests to review, how full this week and next week are, what is still owed (and overdue), sessions not billed yet, and monthly charts over 3, 6 or 12 months: revenue billed and received, attended appointments and no-shows, sessions with average pain relief, new patients, the largest balances and the conditions being treated.
+- Data comes from `GET /api/stats/overview`. Each section is only computed for people holding the permission that guards the same data elsewhere (`appointments.read`, `billing.read`, `patients.read`, `sessions.read`), so the dashboard never shows more than the other pages. It refreshes live.
+- Charts are plain HTML and CSS (no chart library). Each bar group is reachable by keyboard and named for screen readers, and every chart can switch to a table of its numbers.
+- The activity log (`/app/activity`, permission `audit.read`) lists who did what and when: sign-ins and lockouts, appointments, sessions, bills and payments, accounts, schedule and website changes. It filters by type, author, dates and patient; each patient and team member file links to their own history. Entries record the patient concerned so a patient's history includes actions done on their file.
+
 ## Project layout
 
 ```

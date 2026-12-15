@@ -25,6 +25,11 @@ function assertCanManageRole(actor: UserDocument, role: string, action: 'read' |
   if (actor.role !== 'admin') throw AppError.forbidden();
 }
 
+/** Lets the activity log be filtered by patient. */
+function patientOf(user: UserDocument) {
+  return user.role === 'client' ? { patient: user._id } : {};
+}
+
 export async function listUsers(actor: UserDocument, query: ListQuery) {
   assertCanManageRole(actor, query.role, 'read');
   const filter: Record<string, unknown> = { role: query.role };
@@ -68,7 +73,7 @@ export async function createUser(req: Request, actor: UserDocument, input: Creat
   });
   await user.setPassword(password ?? temporaryPassword!);
   await user.save();
-  await audit(req, { action: 'user.created', targetType: 'User', targetId: user._id, metadata: { role: user.role } });
+  await audit(req, { action: 'user.created', targetType: 'User', targetId: user._id, ...patientOf(user), metadata: { role: user.role } });
   if (user.role === 'client') realtime.patientsChanged();
   return { user, temporaryPassword };
 }
@@ -108,6 +113,7 @@ export async function updateUser(req: Request, actor: UserDocument, id: string, 
     action: deactivated ? 'user.deactivated' : 'user.updated',
     targetType: 'User',
     targetId: user._id,
+    ...patientOf(user),
     metadata: { fields: Object.keys(input), ...(permissionsChanged ? { permissions: user.permissions } : {}) },
   });
   return user;
@@ -124,6 +130,6 @@ export async function resetPassword(req: Request, actor: UserDocument, id: strin
   user.mustChangePassword = true;
   await user.save();
   await revokeAllSessions(user._id);
-  await audit(req, { action: 'user.password_reset', targetType: 'User', targetId: user._id });
+  await audit(req, { action: 'user.password_reset', targetType: 'User', targetId: user._id, ...patientOf(user) });
   return { temporaryPassword };
 }

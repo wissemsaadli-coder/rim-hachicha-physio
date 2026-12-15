@@ -88,6 +88,27 @@ describe('login', () => {
     expect(loginCall[1]!.credentials).toBe('include');
   });
 
+  it('signs out back to the login page, even when the server cannot be reached', async () => {
+    for (const logoutStatus of [204, 500]) {
+      let signedIn = true;
+      mockApi((url) => {
+        if (url.pathname === '/api/auth/logout') {
+          signedIn = false;
+          return { status: logoutStatus, body: {} };
+        }
+        if (url.pathname === '/api/auth/me') return signedIn ? { status: 200, body: { user: makeUser() } } : unauthenticated(url);
+        if (url.pathname === '/api/auth/refresh') return unauthenticated(url);
+        return undefined;
+      });
+      const { unmount } = renderApp('/app');
+      expect(await screen.findByRole('heading', { name: 'Bonjour Amine' })).toBeInTheDocument();
+      await userEvent.click(screen.getAllByRole('button', { name: fr.nav.logout })[0]!);
+      expect(await screen.findByRole('heading', { name: fr.auth.loginTitle })).toBeInTheDocument();
+      expect(screen.queryByText('Bonjour Amine')).not.toBeInTheDocument();
+      unmount();
+    }
+  });
+
   it('forces a password change for temporary passwords', async () => {
     mockApi((url) => (url.pathname === '/api/auth/me' ? { status: 200, body: { user: makeUser({ mustChangePassword: true }) } } : undefined));
     renderApp('/app');
