@@ -161,6 +161,23 @@ test('from a booking request to a paid bill', async ({ browser }) => {
     }
   });
 
+  await test.step('signing out leads to the login page and closes the session', async () => {
+    await admin.goto('/app');
+    await admin.getByRole('button', { name: 'Se déconnecter' }).first().click();
+    await expect(admin).toHaveURL(/\/login$/);
+    await expect(admin.getByRole('heading', { name: 'Connexion' })).toBeVisible();
+    await admin.goto('/app/billing');
+    await expect(admin).toHaveURL(/\/login$/);
+    expect((await admin.request.get('/api/auth/me')).status()).toBe(401);
+
+    // On a phone the button sits in the menu.
+    await patient.setViewportSize({ width: 390, height: 844 });
+    await patient.goto('/app');
+    await patient.getByRole('button', { name: 'فتح القائمة' }).click();
+    await patient.getByRole('dialog').getByRole('button', { name: 'تسجيل الخروج' }).click();
+    await expect(patient).toHaveURL(/\/login$/);
+  });
+
   await adminContext.close();
   await patientContext.close();
 });
