@@ -3,15 +3,16 @@
   "private": true,
   "version": "0.1.0",
   "description": "Physiotherapy clinic platform for Rim Hachicha (MERN)",
-  "workspaces": ["server", "client"],
+  "workspaces": ["server", "client", "e2e"],
   "engines": { "node": ">=20" },
   "scripts": {
     "dev": "npm run dev --workspace server & npm run dev --workspace client",
-    "build": "npm run build --workspaces",
-    "test": "npm run test --workspaces",
-    "lint": "npm run lint --workspaces",
-    "typecheck": "npm run typecheck --workspaces",
+    "build": "npm run build -w server -w client",
+    "test": "npm run test -w server -w client",
+    "lint": "npm run lint -w server -w client",
+    "typecheck": "npm run typecheck -w server -w client --if-present",
     "seed:admin": "npm run seed:admin --workspace server",
-    "seed:content": "npm run seed:content --workspace server"
+    "seed:content": "npm run seed:content --workspace server",
+    "e2e": "npm test -w e2e"
   }
 }
