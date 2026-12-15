@@ -8,6 +8,7 @@ interface AuditEntry {
   actor?: Types.ObjectId | string;
   targetType?: string;
   targetId?: Types.ObjectId | string;
+  patient?: Types.ObjectId | string;
   metadata?: Record<string, unknown>;
 }
 

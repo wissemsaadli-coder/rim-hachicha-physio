@@ -17,12 +17,12 @@ export const SOCKET_PATH = '/api/socket';
 
 /** What each server event makes stale. Events carry ids only; data is refetched through the API. */
 const STALE: Record<string, QueryKey[]> = {
-  'appointments:changed': [['appointments'], ['notifications']],
+  'appointments:changed': [['appointments'], ['notifications'], ['stats']],
   'slots:changed': [['schedule', 'slots']],
-  'treatment:changed': [['treatment'], ['invoices', 'unbilled']],
-  'invoices:changed': [['invoices'], ['treatment']],
-  'patients:changed': [['users']],
-  'settings:changed': [['settings'], ['content', 'clinic']],
+  'treatment:changed': [['treatment'], ['invoices', 'unbilled'], ['stats']],
+  'invoices:changed': [['invoices'], ['treatment'], ['stats']],
+  'patients:changed': [['users'], ['stats']],
+  'settings:changed': [['settings'], ['content', 'clinic'], ['stats']],
 };
 
 export function RealtimeProvider({ children }: { children: ReactNode }) {

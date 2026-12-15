@@ -195,7 +195,7 @@ billingRouter.post('/', requirePermission('billing.write'), validate({ body: cre
     await TreatmentSession.updateMany({ invoice: invoiceId }, { $unset: { invoice: 1 } });
     throw err;
   }
-  await audit(req, { action: 'invoice.created', targetType: 'Invoice', targetId: invoice._id, metadata: { number: invoice.number, total: invoice.total } });
+  await audit(req, { action: 'invoice.created', targetType: 'Invoice', targetId: invoice._id, patient: invoice.patient, metadata: { number: invoice.number, total: invoice.total } });
   realtime.invoicesChanged(invoice.patient);
   res.status(201).json({ invoice });
 });
@@ -226,7 +226,7 @@ billingRouter.patch(
     if (body.dueDate !== undefined) inv.set('dueDate', body.dueDate ?? undefined);
     if (body.notes !== undefined) inv.notes = body.notes;
     await inv.save();
-    await audit(req, { action: 'invoice.updated', targetType: 'Invoice', targetId: inv._id });
+    await audit(req, { action: 'invoice.updated', targetType: 'Invoice', targetId: inv._id, patient: inv.patient });
     realtime.invoicesChanged(inv.patient);
     res.json({ invoice: inv });
   },
@@ -251,7 +251,7 @@ billingRouter.post(
     if (body.amount > inv.balance) throw AppError.badRequest('PAYMENT_EXCEEDS_BALANCE', { balance: inv.balance });
     inv.payments.push({ ...body, date: body.date ?? (await clinicToday()), recordedBy: req.user!._id } as never);
     await inv.save();
-    await audit(req, { action: 'invoice.payment_added', targetType: 'Invoice', targetId: inv._id, metadata: { amount: body.amount, method: body.method } });
+    await audit(req, { action: 'invoice.payment_added', targetType: 'Invoice', targetId: inv._id, patient: inv.patient, metadata: { amount: body.amount, method: body.method } });
     realtime.invoicesChanged(inv.patient);
     res.status(201).json({ invoice: inv });
   },
@@ -270,7 +270,7 @@ billingRouter.delete(
     if (!payment) throw AppError.notFound('PAYMENT_NOT_FOUND');
     inv.payments = inv.payments.filter((p) => String(p._id) !== params.paymentId);
     await inv.save();
-    await audit(req, { action: 'invoice.payment_removed', targetType: 'Invoice', targetId: inv._id, metadata: { amount: payment.amount } });
+    await audit(req, { action: 'invoice.payment_removed', targetType: 'Invoice', targetId: inv._id, patient: inv.patient, metadata: { amount: payment.amount } });
     realtime.invoicesChanged(inv.patient);
     res.json({ invoice: inv });
   },
@@ -292,7 +292,7 @@ billingRouter.post(
     await inv.save();
     // Its sessions can be billed again.
     await TreatmentSession.updateMany({ invoice: inv._id }, { $unset: { invoice: 1 } });
-    await audit(req, { action: 'invoice.cancelled', targetType: 'Invoice', targetId: inv._id });
+    await audit(req, { action: 'invoice.cancelled', targetType: 'Invoice', targetId: inv._id, patient: inv.patient });
     realtime.invoicesChanged(inv.patient);
     res.json({ invoice: inv });
   },

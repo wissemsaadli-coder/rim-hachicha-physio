@@ -1,4 +1,4 @@
-import { ArrowLeft, KeyRound, Pencil, Power } from 'lucide-react';
+import { ArrowLeft, KeyRound, Pencil, Power, History } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
@@ -79,6 +79,15 @@ export function UserDetailPage({ role }: { role: 'client' | 'staff' }) {
             <Badge tone={user.isActive ? 'green' : 'red'}>{user.isActive ? t('common.active') : t('common.inactive')}</Badge>
           </div>
         </div>
+        {can('audit.read') && (
+          <Link
+            to={user.role === 'client' ? `/app/activity?patient=${user.id}` : `/app/activity?actor=${user.id}`}
+            className="inline-flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-brand-700 hover:bg-brand-50"
+          >
+            <History className="size-4" aria-hidden />
+            {t('activity.viewHistory')}
+          </Link>
+        )}
         {canWrite && (
           <div className="flex flex-wrap gap-2">
             <Button variant="secondary" onClick={() => setEditOpen(true)}>

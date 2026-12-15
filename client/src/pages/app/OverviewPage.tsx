@@ -1,34 +1,19 @@
-import { CalendarDays, Flag, Inbox, Receipt, UserCog, Users } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { CalendarDays, Flag } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useAuth } from '../../auth/AuthContext';
 import { Card, PageHeader } from '../../components/ui/Card';
-import { useUsers } from '../../features/users/api';
-import { useMyAppointments, usePendingRequests } from '../../features/appointments/api';
+import { useMyAppointments } from '../../features/appointments/api';
+import type { Months } from '../../features/stats/api';
+import { ClinicDashboard } from '../../features/stats/ClinicDashboard';
 import { StatusBadge } from '../../features/appointments/StatusBadge';
 import { useSettings } from '../../features/schedule/api';
 import { fmtDateTime } from '../../lib/datetime';
-import { useInvoices, useMyInvoices } from '../../features/billing/api';
+import { useMyInvoices } from '../../features/billing/api';
 import { useMyTreatment } from '../../features/treatment/api';
 import { Progress } from '../../features/treatment/PlanView';
 import { formatMoney } from '../../lib/money';
-
-function StatCard({ label, value, to, icon: Icon }: { label: string; value?: ReactNode; to: string; icon: typeof Users }) {
-  return (
-    <Link to={to} className="block rounded-2xl focus-visible:outline-2">
-      <Card className="flex items-center gap-4 p-5 transition hover:shadow-md">
-        <span className="flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-          <Icon className="size-6" aria-hidden />
-        </span>
-        <div>
-          <p className="text-sm text-slate-500">{label}</p>
-          <p className="text-2xl font-bold text-slate-900">{value ?? '…'}</p>
-        </div>
-      </Card>
-    </Link>
-  );
-}
 
 function ClientOverview() {
   const { t } = useTranslation();
@@ -111,48 +96,16 @@ function BalanceCard() {
   );
 }
 
-function StaffOverview() {
-  const { t } = useTranslation();
-  const { can, user } = useAuth();
-  const clients = useUsers({ role: 'client', limit: 1 });
-  const isAdmin = user?.role === 'admin';
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {can('patients.read') && <StatCard label={t('dashboard.clientsCard')} value={clients.data?.total} to="/app/clients" icon={Users} />}
-      {can('appointments.read') && <PendingStat />}
-      {can('billing.read') && <BalanceStat />}
-      {isAdmin && <TeamStat />}
-    </div>
-  );
-}
-
-function PendingStat() {
-  const { t } = useTranslation();
-  const { data } = usePendingRequests();
-  return <StatCard label={t('dashboard.pendingCard')} value={data?.length} to="/app/agenda" icon={Inbox} />;
-}
-
-function BalanceStat() {
-  const { t, i18n } = useTranslation();
-  const { data } = useInvoices({ limit: 1 });
-  return <StatCard label={t('billing.totalBalance')} value={data && formatMoney(data.totals.balance, i18n.language)} to="/app/billing" icon={Receipt} />;
-}
-
-function TeamStat() {
-  const { t } = useTranslation();
-  const team = useUsers({ role: 'staff', limit: 1 });
-  return <StatCard label={t('dashboard.teamCard')} value={team.data?.total} to="/app/team" icon={UserCog} />;
-}
-
 export function OverviewPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const [months, setMonths] = useState<Months>(6);
   if (!user) return null;
   const isClient = user.role === 'client';
   return (
     <>
       <PageHeader title={t('dashboard.welcome', { name: user.firstName })} description={isClient ? t('dashboard.clientIntro') : t('dashboard.staffIntro')} />
-      {isClient ? <ClientOverview /> : <StaffOverview />}
+      {isClient ? <ClientOverview /> : <ClinicDashboard months={months} onMonthsChange={setMonths} />}
     </>
   );
 }

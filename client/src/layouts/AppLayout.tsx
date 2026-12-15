@@ -1,4 +1,4 @@
-import { Activity, CalendarDays, Newspaper, CalendarPlus, CalendarRange, Clock, Home, Receipt, LayoutDashboard, LogOut, Menu, UserCog, Users, UserRound, X, type LucideIcon } from 'lucide-react';
+import { Activity, CalendarDays, History, Newspaper, CalendarPlus, CalendarRange, Clock, Home, Receipt, LayoutDashboard, LogOut, Menu, UserCog, Users, UserRound, X, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet, useNavigate } from 'react-router';
@@ -52,6 +52,7 @@ function AppShell() {
     { to: '/app/schedule', label: t('nav.schedule'), icon: Clock, permission: 'schedule.read' },
     { to: '/app/content', label: t('nav.content'), icon: Newspaper, permission: 'content.write' },
     { to: '/app/team', label: t('nav.team'), icon: UserCog, roles: ['admin'] },
+    { to: '/app/activity', label: t('nav.activity'), icon: History, permission: 'audit.read' },
     { to: '/app/account', label: t('nav.account'), icon: UserRound },
   ];
   const visible = items.filter(

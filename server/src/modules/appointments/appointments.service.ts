@@ -75,7 +75,7 @@ export async function requestAppointment(req: Request, patient: UserDocument, in
     patientName: patientSummary(patient),
     start: appt.start,
   });
-  await audit(req, { action: 'appointment.requested', targetType: 'Appointment', targetId: appt._id });
+  await audit(req, { action: 'appointment.requested', targetType: 'Appointment', targetId: appt._id, patient: appt.patient });
   realtime.appointmentsChanged(appt.patient);
   return appt;
 }
@@ -116,7 +116,7 @@ export async function bookAppointment(
   });
   await saveWithSeat(appt, capacity);
   await notify([patient._id], 'appointment.booked', appt._id, { start: appt.start });
-  await audit(req, { action: 'appointment.booked', targetType: 'Appointment', targetId: appt._id });
+  await audit(req, { action: 'appointment.booked', targetType: 'Appointment', targetId: appt._id, patient: appt.patient });
   realtime.appointmentsChanged(appt.patient);
   return appt;
 }
@@ -139,7 +139,7 @@ export async function decide(req: Request, actor: UserDocument, id: string, deci
     start: appt.start,
     ...(reason ? { reason } : {}),
   });
-  await audit(req, { action: `appointment.${decision === 'approve' ? 'approved' : 'declined'}`, targetType: 'Appointment', targetId: appt._id });
+  await audit(req, { action: `appointment.${decision === 'approve' ? 'approved' : 'declined'}`, targetType: 'Appointment', targetId: appt._id, patient: appt.patient });
   realtime.appointmentsChanged(appt.patient);
   return appt;
 }
@@ -172,7 +172,7 @@ export async function cancel(req: Request, actor: UserDocument, id: string, reas
   } else {
     await notify([appt.patient], 'appointment.cancelled_by_clinic', appt._id, { start: appt.start, ...(reason ? { reason } : {}) });
   }
-  await audit(req, { action: 'appointment.cancelled', targetType: 'Appointment', targetId: appt._id });
+  await audit(req, { action: 'appointment.cancelled', targetType: 'Appointment', targetId: appt._id, patient: appt.patient });
   realtime.appointmentsChanged(appt.patient);
   return appt;
 }
@@ -183,7 +183,7 @@ export async function setOutcome(req: Request, id: string, status: Extract<Appoi
   if (appt.start.getTime() > Date.now()) throw AppError.conflict('NOT_STARTED_YET');
   appt.status = status;
   await appt.save();
-  await audit(req, { action: `appointment.${status}`, targetType: 'Appointment', targetId: appt._id });
+  await audit(req, { action: `appointment.${status}`, targetType: 'Appointment', targetId: appt._id, patient: appt.patient });
   realtime.appointmentsChanged(appt.patient);
   return appt;
 }
