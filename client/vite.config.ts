@@ -7,7 +7,8 @@ export default defineConfig({
   server: {
     port: 5173,
     // Same-origin API in development so the secure cookies just work.
-    proxy: { '/api': { target: process.env.API_PROXY_TARGET ?? 'http://localhost:4000', changeOrigin: true } },
+    // ws: the live-updates socket lives under /api too.
+    proxy: { '/api': { target: process.env.API_PROXY_TARGET ?? 'http://localhost:4000', changeOrigin: true, ws: true } },
   },
   build: { sourcemap: true },
   test: {

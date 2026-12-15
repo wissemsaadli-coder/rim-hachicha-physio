@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import type { Appointment, AppointmentStatus } from '../../lib/types';
+import { useFallbackPolling } from '../realtime/context';
 
 export const appointmentKeys = {
   all: ['appointments'] as const,
@@ -32,7 +33,7 @@ export function useAppointments(from: string, to: string, enabled = true) {
     queryFn: () =>
       api.get<{ items: Appointment[] }>('/appointments', { from, to, status: 'requested,confirmed,completed,no_show' }).then((r) => r.items),
     enabled,
-    refetchInterval: 60_000,
+    refetchInterval: useFallbackPolling(),
   });
 }
 
@@ -41,7 +42,7 @@ export function usePendingRequests(enabled = true) {
     queryKey: appointmentKeys.pending,
     queryFn: () => api.get<{ items: Appointment[] }>('/appointments/pending').then((r) => r.items),
     enabled,
-    refetchInterval: 60_000,
+    refetchInterval: useFallbackPolling(),
   });
 }
 

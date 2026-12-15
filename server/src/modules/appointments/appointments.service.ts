@@ -9,6 +9,7 @@ import { AppError } from '../../utils/AppError.js';
 import { audit } from '../../utils/audit.js';
 import { appointmentManagers, notify } from '../notifications/notifications.service.js';
 import { assertRange, findSlot } from '../schedule/schedule.service.js';
+import { realtime } from '../../realtime/realtime.js';
 
 const HOUR = 3600 * 1000;
 
@@ -75,6 +76,7 @@ export async function requestAppointment(req: Request, patient: UserDocument, in
     start: appt.start,
   });
   await audit(req, { action: 'appointment.requested', targetType: 'Appointment', targetId: appt._id });
+  realtime.appointmentsChanged(appt.patient);
   return appt;
 }
 
@@ -115,6 +117,7 @@ export async function bookAppointment(
   await saveWithSeat(appt, capacity);
   await notify([patient._id], 'appointment.booked', appt._id, { start: appt.start });
   await audit(req, { action: 'appointment.booked', targetType: 'Appointment', targetId: appt._id });
+  realtime.appointmentsChanged(appt.patient);
   return appt;
 }
 
@@ -137,6 +140,7 @@ export async function decide(req: Request, actor: UserDocument, id: string, deci
     ...(reason ? { reason } : {}),
   });
   await audit(req, { action: `appointment.${decision === 'approve' ? 'approved' : 'declined'}`, targetType: 'Appointment', targetId: appt._id });
+  realtime.appointmentsChanged(appt.patient);
   return appt;
 }
 
@@ -169,6 +173,7 @@ export async function cancel(req: Request, actor: UserDocument, id: string, reas
     await notify([appt.patient], 'appointment.cancelled_by_clinic', appt._id, { start: appt.start, ...(reason ? { reason } : {}) });
   }
   await audit(req, { action: 'appointment.cancelled', targetType: 'Appointment', targetId: appt._id });
+  realtime.appointmentsChanged(appt.patient);
   return appt;
 }
 
@@ -179,6 +184,7 @@ export async function setOutcome(req: Request, id: string, status: Extract<Appoi
   appt.status = status;
   await appt.save();
   await audit(req, { action: `appointment.${status}`, targetType: 'Appointment', targetId: appt._id });
+  realtime.appointmentsChanged(appt.patient);
   return appt;
 }
 
@@ -186,6 +192,7 @@ export async function updateStaffNote(id: string, staffNote: string) {
   const appt = await load(id);
   appt.staffNote = staffNote || undefined;
   await appt.save();
+  realtime.appointmentsChanged(appt.patient);
   return appt;
 }
 

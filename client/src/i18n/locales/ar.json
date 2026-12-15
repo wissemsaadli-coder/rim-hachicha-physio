@@ -439,7 +439,30 @@
     "appointment.declined": "تعذّر قبول طلبك ليوم {{when}}.",
     "appointment.cancelled_by_patient": "ألغى {{name}} الموعد المحدد يوم {{when}}.",
     "appointment.cancelled_by_clinic": "ألغت العيادة موعدك يوم {{when}}.",
-    "appointment.booked": "تم حجز موعد لك يوم {{when}}."
+    "appointment.booked": "تم حجز موعد لك يوم {{when}}.",
+    "view": "عرض",
+    "settings": {
+      "title": "الإشعارات",
+      "intro": "اختر طريقة إعلامك بالمستجدات.",
+      "live": "التحديثات المباشرة مفعّلة",
+      "reconnecting": "جارٍ الاتصال بالتحديثات المباشرة…",
+      "sound": "تشغيل صوت عند وصول إشعار",
+      "soundHelp": "صوت خفيف، فقط عندما يكون التطبيق مفتوحًا.",
+      "testSound": "استمع إلى الصوت",
+      "desktop": "تنبيهات النظام عندما يكون التطبيق في الخلفية",
+      "desktopHelp": "سيطلب منك المتصفح الإذن.",
+      "desktopUnsupported": "غير متاح في هذا المتصفح.",
+      "desktopBlocked": "التنبيهات محظورة لهذا الموقع. اسمح بها في إعدادات المتصفح ثم أعد تحميل الصفحة.",
+      "receive": "تلقي هذه الإشعارات",
+      "types": {
+        "appointment.requested": "طلب موعد جديد",
+        "appointment.cancelled_by_patient": "إلغاء من طرف مريض",
+        "appointment.approved": "تأكيد الموعد",
+        "appointment.declined": "رفض الطلب",
+        "appointment.booked": "موعد حجزه العيادة",
+        "appointment.cancelled_by_clinic": "موعد ألغته العيادة"
+      }
+    }
   },
   "treatment": {
     "planStatus": {

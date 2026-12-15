@@ -5,6 +5,7 @@ import { authenticate, requirePermission } from '../../middleware/auth.js';
 import { getValidated, validate } from '../../middleware/validate.js';
 import { ClinicSettings, getClinicSettings } from '../../models/ClinicSettings.js';
 import { audit } from '../../utils/audit.js';
+import { realtime } from '../../realtime/realtime.js';
 
 export const settingsRouter = Router();
 
@@ -49,6 +50,7 @@ settingsRouter.put(
     await getClinicSettings();
     const settings = await ClinicSettings.findOneAndUpdate({ key: 'clinic' }, { $set: body }, { returnDocument: 'after', runValidators: true }).orFail();
     await audit(req, { action: 'settings.updated', metadata: body });
+    realtime.settingsChanged();
     res.json({ settings });
   },
 );
@@ -64,6 +66,7 @@ settingsRouter.put(
     await getClinicSettings();
     const settings = await ClinicSettings.findOneAndUpdate({ key: 'clinic' }, { $set: body }, { returnDocument: 'after', runValidators: true }).orFail();
     await audit(req, { action: 'settings.clinic_updated', metadata: { fields: Object.keys(body) } });
+    realtime.settingsChanged();
     res.json({ settings });
   },
 );

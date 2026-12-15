@@ -10,6 +10,8 @@ import { api } from '../lib/api';
 import { cn } from '../lib/cn';
 import { fullName, initials } from '../lib/format';
 import type { Permission, Role, User } from '../lib/types';
+import { Toaster } from '../features/notifications/Toaster';
+import { RealtimeProvider } from '../features/realtime/RealtimeProvider';
 
 interface NavItem {
   to: string;
@@ -20,7 +22,17 @@ interface NavItem {
   permission?: Permission;
 }
 
+/** The signed-in area, with live updates and notification pop-ups. */
 export function AppLayout() {
+  return (
+    <RealtimeProvider>
+      <AppShell />
+      <Toaster />
+    </RealtimeProvider>
+  );
+}
+
+function AppShell() {
   const { t } = useTranslation();
   const { user, logout, can, setUser } = useAuth();
   const navigate = useNavigate();

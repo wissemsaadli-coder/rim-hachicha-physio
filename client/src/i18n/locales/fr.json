@@ -432,7 +432,30 @@
     "appointment.declined": "Votre demande pour le {{when}} n'a pas pu être acceptée.",
     "appointment.cancelled_by_patient": "{{name}} a annulé le rendez-vous du {{when}}.",
     "appointment.cancelled_by_clinic": "Le cabinet a annulé votre rendez-vous du {{when}}.",
-    "appointment.booked": "Un rendez-vous a été réservé pour vous le {{when}}."
+    "appointment.booked": "Un rendez-vous a été réservé pour vous le {{when}}.",
+    "view": "Voir",
+    "settings": {
+      "title": "Notifications",
+      "intro": "Choisissez comment être prévenu des nouveautés.",
+      "live": "Mises à jour en direct activées",
+      "reconnecting": "Connexion aux mises à jour en direct…",
+      "sound": "Jouer un son à l’arrivée d’une notification",
+      "soundHelp": "Un son discret, seulement quand l’application est ouverte.",
+      "testSound": "Écouter le son",
+      "desktop": "Alertes du système quand l’application est en arrière-plan",
+      "desktopHelp": "Votre navigateur vous demandera l’autorisation.",
+      "desktopUnsupported": "Non disponible sur ce navigateur.",
+      "desktopBlocked": "Les alertes sont bloquées pour ce site. Autorisez-les dans les réglages du navigateur, puis rechargez la page.",
+      "receive": "Recevoir ces notifications",
+      "types": {
+        "appointment.requested": "Nouvelle demande de rendez-vous",
+        "appointment.cancelled_by_patient": "Annulation par un patient",
+        "appointment.approved": "Rendez-vous confirmé",
+        "appointment.declined": "Demande refusée",
+        "appointment.booked": "Rendez-vous réservé par le cabinet",
+        "appointment.cancelled_by_clinic": "Rendez-vous annulé par le cabinet"
+      }
+    }
   },
   "treatment": {
     "planStatus": {

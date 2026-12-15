@@ -8,6 +8,7 @@ import { AppError } from '../../utils/AppError.js';
 import { audit } from '../../utils/audit.js';
 import { objectId } from '../../utils/validation.js';
 import { slotsWithAvailability } from './schedule.service.js';
+import { realtime } from '../../realtime/realtime.js';
 
 export const scheduleRouter = Router();
 scheduleRouter.use(authenticate);
@@ -63,6 +64,7 @@ scheduleRouter.post('/rules', requirePermission('schedule.write'), validate({ bo
   const { $set } = splitNulls(body);
   const rule = await AvailabilityRule.create({ ...$set, createdBy: req.user!._id });
   await audit(req, { action: 'schedule.rule_created', targetType: 'AvailabilityRule', targetId: rule._id });
+  realtime.scheduleChanged();
   res.status(201).json({ rule });
 });
 
@@ -80,6 +82,7 @@ scheduleRouter.patch(
     if (merged.endTime && merged.endTime <= merged.startTime) throw AppError.badRequest('END_BEFORE_START');
     const rule = await AvailabilityRule.findByIdAndUpdate(params.id, { $set, $unset }, { returnDocument: 'after', runValidators: true });
     await audit(req, { action: 'schedule.rule_updated', targetType: 'AvailabilityRule', targetId: params.id });
+    realtime.scheduleChanged();
     res.json({ rule });
   },
 );
@@ -89,6 +92,7 @@ scheduleRouter.delete('/rules/:id', requirePermission('schedule.write'), validat
   const rule = await AvailabilityRule.findByIdAndDelete(params.id);
   if (!rule) throw AppError.notFound('RULE_NOT_FOUND');
   await audit(req, { action: 'schedule.rule_deleted', targetType: 'AvailabilityRule', targetId: params.id });
+  realtime.scheduleChanged();
   res.status(204).end();
 });
 
@@ -129,6 +133,7 @@ scheduleRouter.post('/exceptions', requirePermission('schedule.write'), validate
   const { body } = getValidated<{ body: typeof exceptionSchema }>(req);
   const exception = await ScheduleException.create({ ...body, dateTo: body.dateTo ?? body.dateFrom, createdBy: req.user!._id });
   await audit(req, { action: 'schedule.exception_created', targetType: 'ScheduleException', targetId: exception._id, metadata: { kind: body.kind } });
+  realtime.scheduleChanged();
   res.status(201).json({ exception });
 });
 
@@ -137,6 +142,7 @@ scheduleRouter.delete('/exceptions/:id', requirePermission('schedule.write'), va
   const ex = await ScheduleException.findByIdAndDelete(params.id);
   if (!ex) throw AppError.notFound('EXCEPTION_NOT_FOUND');
   await audit(req, { action: 'schedule.exception_deleted', targetType: 'ScheduleException', targetId: params.id });
+  realtime.scheduleChanged();
   res.status(204).end();
 });
 

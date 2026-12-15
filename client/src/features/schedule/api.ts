@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import type { AvailabilityRule, ClinicSettings, ScheduleException, Slot } from '../../lib/types';
+import { useFallbackPolling } from '../realtime/context';
 
 export const scheduleKeys = {
   settings: ['settings'] as const,
@@ -95,6 +96,6 @@ export function useSlots(from: string, to: string) {
   return useQuery({
     queryKey: scheduleKeys.slots(from, to),
     queryFn: () => api.get<{ timezone: string; slots: Slot[] }>('/schedule/slots', { from, to }),
-    refetchInterval: 60_000,
+    refetchInterval: useFallbackPolling(),
   });
 }

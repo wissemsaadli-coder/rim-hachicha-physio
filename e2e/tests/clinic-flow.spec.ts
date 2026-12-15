@@ -41,6 +41,9 @@ test('from a booking request to a paid bill', async ({ browser }) => {
   await test.step('the patient signs in, changes the temporary password and requests a slot', async () => {
     await login(patient, PATIENT.email, tempPassword);
     await changePassword(patient, tempPassword, PATIENT.password);
+    // Rim keeps the agenda open: the request must appear there without reloading.
+    await admin.goto('/app/agenda');
+    await expect(admin.getByRole('heading', { level: 1, name: 'Agenda' })).toBeVisible();
     await patient.goto('/app/book');
     await expect(patient.getByRole('heading', { level: 1 })).toBeVisible();
     // Next week, so every slot is in the future whatever time the test runs.
@@ -54,17 +57,20 @@ test('from a booking request to a paid bill', async ({ browser }) => {
     await expectAccessible(patient);
   });
 
-  await test.step('Rim accepts the request from the agenda', async () => {
-    await admin.goto('/app/agenda');
+  await test.step('the request reaches Rim live, with a pop-up', async () => {
+    await expect(admin.getByRole('status').getByText(`${PATIENT.firstName} ${PATIENT.lastName} a demandé un rendez-vous`, { exact: false })).toBeVisible();
+    await expect(admin.getByRole('button', { name: 'Notifications (1 non lue)' }).first()).toBeAttached();
+  });
+
+  await test.step('Rim accepts the request and the patient sees it confirmed live', async () => {
+    await patient.goto('/app/appointments');
+    await expect(patient.getByText('En attente').first()).toBeVisible();
     const request = admin.getByRole('listitem').filter({ hasText: `${PATIENT.firstName} ${PATIENT.lastName}` });
     await expect(request).toBeVisible();
     await request.getByRole('button', { name: 'Accepter' }).click();
     await expect(request).toHaveCount(0);
-  });
-
-  await test.step('the patient sees the confirmed appointment', async () => {
-    await patient.goto('/app/appointments');
     await expect(patient.getByText('Confirmé').first()).toBeVisible();
+    await expect(patient.getByRole('status').getByText(/est confirmé/)).toBeVisible();
   });
 
   await test.step('Rim records today’s session in the patient file', async () => {

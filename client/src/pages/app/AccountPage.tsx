@@ -5,6 +5,7 @@ import { ChangePasswordForm } from '../../components/ChangePasswordForm';
 import { Alert } from '../../components/ui/Alert';
 import { Card, CardHeader, PageHeader } from '../../components/ui/Card';
 import { SelectField } from '../../components/ui/Field';
+import { NotificationSettingsCard } from '../../features/notifications/NotificationSettingsCard';
 import { api } from '../../lib/api';
 import { fullName } from '../../lib/format';
 import type { Language, User } from '../../lib/types';
@@ -73,6 +74,7 @@ export function AccountPage() {
             <ChangePasswordForm onSuccess={() => setDone(true)} />
           </div>
         </Card>
+        <NotificationSettingsCard />
       </div>
     </>
   );
