@@ -48,7 +48,7 @@ export function setSessionExpiredHandler(handler: () => void) {
 let refreshing: Promise<boolean> | null = null;
 
 /** Only one refresh at a time, even when several requests fail together. */
-function refreshSession(): Promise<boolean> {
+export function refreshSession(): Promise<boolean> {
   refreshing ??= fetch(`${API_URL}/auth/refresh`, {
     method: 'POST',
     credentials: 'include',
@@ -117,3 +117,46 @@ export const api = {
   put: <T>(path: string, body?: unknown) => apiRequest<T>(path, { method: 'PUT', body }),
   delete: <T>(path: string) => apiRequest<T>(path, { method: 'DELETE' }),
 };
+
+/**
+ * Sends one file as multipart form data, reporting progress (0 to 1).
+ * XMLHttpRequest is used because fetch cannot report upload progress.
+ */
+export function uploadFile<T>(path: string, file: File, onProgress?: (ratio: number) => void, retry = true): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', buildUrl(path));
+    xhr.withCredentials = true;
+    xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+    xhr.setRequestHeader('Accept', 'application/json');
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress?.(e.loaded / e.total);
+    };
+    xhr.onerror = () => reject(new ApiError(0, 'NETWORK_ERROR'));
+    xhr.onload = async () => {
+      if (xhr.status === 401 && retry) {
+        if (await refreshSession()) {
+          uploadFile<T>(path, file, onProgress, false).then(resolve, reject);
+          return;
+        }
+        onSessionExpired?.();
+      }
+      let data: { error?: { code?: string; details?: unknown } } | null = null;
+      try {
+        data = JSON.parse(xhr.responseText);
+      } catch {
+        /* empty body */
+      }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(data as T);
+      else reject(new ApiError(xhr.status, data?.error?.code ?? 'INTERNAL_ERROR', data?.error?.details));
+    };
+    const form = new FormData();
+    form.append('file', file, file.name);
+    xhr.send(form);
+  });
+}
+
+/** Media URLs from the API are root-relative; this works when the API lives on another origin too. */
+export function mediaUrl(path: string): string {
+  return /^https?:\/\//.test(path) ? path : `${API_URL.replace(/\/api\/?$/, '')}${path}`;
+}

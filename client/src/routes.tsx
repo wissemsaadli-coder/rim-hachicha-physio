@@ -6,6 +6,9 @@ import { PublicLayout } from './layouts/PublicLayout';
 import { HomePage } from './pages/public/HomePage';
 import { NotFoundPage } from './pages/public/NotFoundPage';
 
+const ConditionsPage = lazy(() => import('./pages/public/ConditionsPage').then((m) => ({ default: m.ConditionsPage })));
+const ContentPageView = lazy(() => import('./pages/public/ContentPageView').then((m) => ({ default: m.ContentPageView })));
+
 // The signed-in area is loaded on demand so the public site stays light.
 const AppLayout = lazy(() => import('./layouts/AppLayout').then((m) => ({ default: m.AppLayout })));
 const OverviewPage = lazy(() => import('./pages/app/OverviewPage').then((m) => ({ default: m.OverviewPage })));
@@ -21,6 +24,9 @@ const MyBillsPage = lazy(() => import('./pages/app/MyBillsPage').then((m) => ({ 
 const MyInvoicePage = lazy(() => import('./pages/app/MyInvoicePage').then((m) => ({ default: m.MyInvoicePage })));
 const BillingPage = lazy(() => import('./pages/app/BillingPage').then((m) => ({ default: m.BillingPage })));
 const InvoicePage = lazy(() => import('./pages/app/InvoicePage').then((m) => ({ default: m.InvoicePage })));
+const ContentListPage = lazy(() => import('./pages/app/ContentListPage').then((m) => ({ default: m.ContentListPage })));
+const ContentEditorPage = lazy(() => import('./pages/app/ContentEditorPage').then((m) => ({ default: m.ContentEditorPage })));
+const MediaPage = lazy(() => import('./pages/app/MediaPage').then((m) => ({ default: m.MediaPage })));
 const LoginPage = lazy(() => import('./pages/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
 const ChangePasswordPage = lazy(() => import('./pages/auth/ChangePasswordPage').then((m) => ({ default: m.ChangePasswordPage })));
 
@@ -30,6 +36,9 @@ export function AppRoutes() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="conditions" element={<ConditionsPage />} />
+          <Route path="conditions/:slug" element={<ContentPageView kind="condition" />} />
+          <Route path="services/:slug" element={<ContentPageView kind="service" />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
         <Route
@@ -58,6 +67,14 @@ export function AppRoutes() {
               <Route path="treatment" element={<MyTreatmentPage />} />
               <Route path="bills" element={<MyBillsPage />} />
               <Route path="bills/:id" element={<MyInvoicePage />} />
+            </Route>
+            <Route path="content" element={<RequirePermission permission="content.write" />}>
+              <Route index element={<ContentListPage />} />
+              <Route path="new" element={<ContentEditorPage />} />
+              <Route path=":id" element={<ContentEditorPage />} />
+            </Route>
+            <Route path="media" element={<RequirePermission permission="content.write" />}>
+              <Route index element={<MediaPage />} />
             </Route>
             <Route path="billing" element={<RequirePermission permission="billing.read" />}>
               <Route index element={<BillingPage />} />
