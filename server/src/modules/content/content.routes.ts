@@ -226,7 +226,7 @@ const altSchema = z.object({ alt: localized(250) }).strict();
 
 mediaAdminRouter.patch('/:id', validate({ params: idParams, body: altSchema }), async (req, res) => {
   const { params, body } = getValidated<{ params: typeof idParams; body: typeof altSchema }>(req);
-  const media = await Media.findByIdAndUpdate(params.id, { $set: { alt: body.alt } }, { new: true, runValidators: true });
+  const media = await Media.findByIdAndUpdate(params.id, { $set: { alt: body.alt } }, { returnDocument: 'after', runValidators: true });
   if (!media) throw AppError.notFound('MEDIA_NOT_FOUND');
   res.json({ media });
 });

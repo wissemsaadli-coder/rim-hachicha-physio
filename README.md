@@ -70,6 +70,17 @@ npm run dev                       # API on :4000, web app on http://localhost:51
 ```
 
 Mongoose creates the collections and indexes automatically on first use.
+
+### Demo data
+
+To try every screen with a realistic clinic, point `MONGODB_URI` at an empty database and run:
+
+```bash
+npm run seed:demo                # refuses if the database already has patients
+npm run seed:demo -- --reset     # wipes the database first (refused when NODE_ENV=production)
+```
+
+It creates Rim, a secretary and an assistant physiotherapist with different permissions, 18 patients (French, Arabic and English interfaces, one deactivated), working hours with a closure, a reduced slot and an extra evening slot, treatment plans for ACL, ankle sprain, low back pain, shoulder, knee replacement, neck pain, stroke, tennis elbow and wrist fracture, about five months of appointments and session notes, pending booking requests, a full slot, missed and cancelled appointments, bills (paid, partly paid, unpaid and one cancelled) with payments, notifications and the website pages. Dates follow today's date, so the agenda always has a past and a future. Every demo account uses the password `Demo-Pass-2026`, and the accounts to try are printed at the end. If an admin already exists (from `seed:admin`) it is kept with its own password.
 The admin is asked to change the seeded password at first sign-in.
 
 ### Useful scripts

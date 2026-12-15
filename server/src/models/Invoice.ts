@@ -134,6 +134,6 @@ const Counter = model('Counter', counterSchema);
 
 /** Sequential, gap-free per year under normal operation: 2027-0001, 2027-0002... */
 export async function nextInvoiceNumber(year: number): Promise<string> {
-  const c = await Counter.findOneAndUpdate({ _id: `invoice-${year}` }, { $inc: { seq: 1 } }, { upsert: true, new: true });
+  const c = await Counter.findOneAndUpdate({ _id: `invoice-${year}` }, { $inc: { seq: 1 } }, { upsert: true, returnDocument: 'after' });
   return `${year}-${String(c!.seq).padStart(4, '0')}`;
 }

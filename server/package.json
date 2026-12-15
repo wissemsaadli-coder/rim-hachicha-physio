@@ -13,7 +13,8 @@
     "lint": "eslint src tests",
     "typecheck": "tsc --noEmit",
     "seed:admin": "tsx src/scripts/seedAdmin.ts",
-    "seed:content": "tsx src/scripts/seedContent.ts"
+    "seed:content": "tsx src/scripts/seedContent.ts",
+    "seed:demo": "tsx src/scripts/seedDemo.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
