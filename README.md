@@ -46,8 +46,8 @@ All times are stored in UTC and shown in the clinic time zone (`Africa/Tunis` by
 - Each page has a title, a summary and a body in French (required), Arabic and English; visitors see French where a translation is missing. The body uses a light markup (paragraphs, `## headings`, `- lists`, `**bold**`), never HTML, so a page can never inject scripts.
 - Pages have a cover image, a gallery with captions, and videos: either a file uploaded to the clinic, or a YouTube or Vimeo link. Embedded players only load when the visitor clicks (privacy-friendly `youtube-nocookie` and Vimeo `dnt`).
 - A page stays a draft until it is published; drafts can be previewed in each language.
-- **Media library**: images (JPEG, PNG, WebP, GIF, up to 8 MB) and videos (MP4, WebM, up to 80 MB) are stored in MongoDB GridFS, so the database is the only thing to back up. The real file type is checked from its first bytes, not its name, and a file still used by a page cannot be deleted. Each image has alternative text for screen readers in the three languages.
-- `npm run seed:content` adds starter pages (4 services, 5 conditions, in the three languages) as published drafts to review. It never overwrites a page that already exists.
+- **Media library**: images (JPEG, PNG, WebP, AVIF, up to 8 MB) and videos (MP4, MOV, WebM, up to 80 MB) are stored in MongoDB GridFS, so the database is the only thing to back up. The real file type is checked from its first bytes, not its name, and a file still used by a page cannot be deleted. Each image has alternative text for screen readers in the three languages.
+- `npm run seed:content` adds starter pages (4 services, 5 conditions, in the three languages), published so the site is not empty on day one, for Rim to review and adapt. It never overwrites a page that already exists.
 
 ## Project layout
 
