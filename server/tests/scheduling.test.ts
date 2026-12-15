@@ -57,6 +57,11 @@ describe('weekly rules and exceptions', () => {
     expect((await admin.agent.post('/api/schedule/rules').send({ weekdays: [1], startTime: '25:00' })).status).toBe(400);
     const bad = await admin.agent.post('/api/schedule/rules').send({ weekdays: [1], startTime: '14:00', endTime: '13:00' });
     expect(bad.body.error.details[0].code).toBe('END_BEFORE_START');
+    // Built-in zod messages become stable codes the client can translate.
+    const missing = await admin.agent.post('/api/schedule/rules').send({ weekdays: [1] });
+    expect(missing.body.error.details).toEqual([{ location: 'body', path: 'startTime', code: 'REQUIRED' }]);
+    const tooBig = await admin.agent.post('/api/schedule/rules').send({ weekdays: [1], startTime: '14:00', capacity: 99 });
+    expect(tooBig.body.error.details).toEqual([{ location: 'body', path: 'capacity', code: 'INVALID' }]);
   });
 
   it('lets staff with schedule.write manage rules, not others', async () => {

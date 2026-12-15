@@ -114,14 +114,13 @@ const invoiceSchema = new Schema<IInvoice>(
 );
 
 /** Totals and status are always derived from items and payments, never trusted from input. */
-invoiceSchema.pre('validate', function (next) {
+invoiceSchema.pre('validate', function () {
   this.total = this.items.reduce((sum, i) => sum + i.quantity * i.unitPrice, 0);
   this.paid = this.payments.reduce((sum, p) => sum + p.amount, 0);
   this.balance = this.total - this.paid;
   if (this.status !== 'cancelled') {
     this.status = this.paid === 0 ? 'unpaid' : this.paid >= this.total ? 'paid' : 'partially_paid';
   }
-  next();
 });
 
 invoiceSchema.index({ patient: 1, issueDate: -1 });

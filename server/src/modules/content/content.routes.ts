@@ -17,11 +17,10 @@ import { deleteStored, parseVideoUrl, receiveUpload, sendStored } from './media.
 export const publicContentRouter = Router();
 
 const MEDIA_FIELDS = 'kind mimeType alt';
-const populateMedia = (q: ReturnType<typeof ContentPage.find> | ReturnType<typeof ContentPage.findOne>) =>
-  q.populate('coverImage', MEDIA_FIELDS).populate('gallery.media', MEDIA_FIELDS).populate('videos.media', MEDIA_FIELDS);
+const MEDIA_POPULATE = ['coverImage', 'gallery.media', 'videos.media'].map((path) => ({ path, select: MEDIA_FIELDS }));
 
 function publicPage(p: ContentPageDocument, full: boolean) {
-  const json = p.toJSON() as Record<string, unknown> & { text: Record<string, Record<string, unknown> | undefined> };
+  const json = p.toJSON() as unknown as Record<string, unknown> & { text: Record<string, Record<string, unknown> | undefined> };
   delete json.updatedBy;
   delete json.published;
   delete json.createdAt;
@@ -49,7 +48,7 @@ const slugParams = z.object({ slug: z.string().regex(SLUG_RE).max(80) });
 
 publicContentRouter.get('/pages/:slug', validate({ params: slugParams }), async (req, res) => {
   const { params } = getValidated<{ params: typeof slugParams }>(req);
-  const page = await populateMedia(ContentPage.findOne({ slug: params.slug, published: true }));
+  const page = await ContentPage.findOne({ slug: params.slug, published: true }).populate(MEDIA_POPULATE);
   if (!page) throw AppError.notFound('PAGE_NOT_FOUND');
   res.set('Cache-Control', 'public, max-age=60');
   res.json({ page: publicPage(page as ContentPageDocument, true) });
@@ -168,7 +167,7 @@ contentAdminRouter.get('/pages', async (_req, res) => {
 
 contentAdminRouter.get('/pages/:id', validate({ params: idParams }), async (req, res) => {
   const { params } = getValidated<{ params: typeof idParams }>(req);
-  const page = await populateMedia(ContentPage.findById(params.id));
+  const page = await ContentPage.findById(params.id).populate(MEDIA_POPULATE);
   if (!page) throw AppError.notFound('PAGE_NOT_FOUND');
   res.json({ page });
 });

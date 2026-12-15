@@ -22,12 +22,12 @@ const text = (max: number) => z.string().trim().max(max);
 
 /** Plan without internal notes, with session progress. */
 export function planForPatient(plan: TreatmentPlanDocument, sessionsDone: number) {
-  const { privateNotes: _p, createdBy: _c, updatedBy: _u, ...rest } = plan.toJSON() as Record<string, unknown>;
+  const { privateNotes: _p, createdBy: _c, updatedBy: _u, ...rest } = plan.toJSON() as unknown as Record<string, unknown>;
   return { ...rest, sessionsDone };
 }
 
 export function sessionForPatient(s: TreatmentSessionDocument) {
-  const { privateNotes: _p, createdBy: _c, ...rest } = s.toJSON() as Record<string, unknown>;
+  const { privateNotes: _p, createdBy: _c, ...rest } = s.toJSON() as unknown as Record<string, unknown>;
   return rest;
 }
 

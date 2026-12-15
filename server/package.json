@@ -27,10 +27,10 @@
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
     "luxon": "^3.7.2",
-    "mongoose": "^8.24.14",
+    "mongoose": "^9.13.5",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

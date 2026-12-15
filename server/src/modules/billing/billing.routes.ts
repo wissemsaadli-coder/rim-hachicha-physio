@@ -33,7 +33,7 @@ async function issuer() {
 
 /** Patients see their bills without who recorded what. */
 function invoiceForPatient(inv: InvoiceDocument) {
-  const json = inv.toJSON() as Record<string, unknown> & { payments: Record<string, unknown>[] };
+  const json = inv.toJSON() as unknown as Record<string, unknown> & { payments: Record<string, unknown>[] };
   delete json.createdBy;
   json.payments = json.payments.map(({ recordedBy: _r, ...p }) => p);
   return json;

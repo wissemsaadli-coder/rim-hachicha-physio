@@ -28,12 +28,12 @@ export function validate(schemas: Schemas) {
     for (const key of ['body', 'query', 'params'] as const) {
       const schema = schemas[key];
       if (!schema) continue;
-      const result = schema.safeParse(req[key] ?? {});
+      const result = schema.safeParse(req[key] ?? {}, { reportInput: true });
       if (result.success) {
         out[key] = result.data;
       } else {
         for (const issue of result.error.issues) {
-          issues.push({ location: key, path: issue.path.join('.'), code: issue.message });
+          issues.push({ location: key, path: issue.path.join('.'), code: issueCode(issue) });
         }
       }
     }
@@ -41,6 +41,19 @@ export function validate(schemas: Schemas) {
     req.validated = out;
     next();
   };
+}
+
+const CODE_RE = /^[A-Z][A-Z0-9_]*$/;
+
+/**
+ * Our schemas give their own codes as messages (e.g. INVALID_EMAIL). Zod's
+ * built-in messages are English sentences, so those become stable codes the
+ * client can translate.
+ */
+function issueCode(issue: z.core.$ZodIssue): string {
+  if (CODE_RE.test(issue.message)) return issue.message;
+  if (issue.code === 'invalid_type' && issue.input === undefined) return 'REQUIRED';
+  return 'INVALID';
 }
 
 export function getValidated<S extends Schemas>(req: Request) {

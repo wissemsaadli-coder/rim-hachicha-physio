@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Appointment } from '../src/models/Appointment.js';
+import { Appointment, type AppointmentStatus } from '../src/models/Appointment.js';
 import { signedIn } from './helpers.js';
 
 async function setup() {
@@ -25,7 +25,7 @@ const planBody = (patientId: string, extra: Record<string, unknown> = {}) => ({
   ...extra,
 });
 
-async function confirmedAppointment(patientId: string, createdBy: string, status = 'confirmed') {
+async function confirmedAppointment(patientId: string, createdBy: string, status: AppointmentStatus = 'confirmed') {
   return Appointment.create({
     patient: patientId,
     start: new Date('2026-12-10T13:00:00Z'),

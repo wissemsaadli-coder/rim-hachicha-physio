@@ -1,8 +1,8 @@
 import type { Request } from 'express';
 import { DateTime } from 'luxon';
-import { Types } from 'mongoose';
+import { Types, type QueryFilter } from 'mongoose';
 import { hasPermission } from '../../config/permissions.js';
-import { Appointment, type AppointmentDocument, type AppointmentStatus } from '../../models/Appointment.js';
+import { Appointment, type AppointmentDocument, type AppointmentStatus, type IAppointment } from '../../models/Appointment.js';
 import { getClinicSettings } from '../../models/ClinicSettings.js';
 import { User, type UserDocument } from '../../models/User.js';
 import { AppError } from '../../utils/AppError.js';
@@ -42,7 +42,7 @@ function patientSummary(p: Pick<UserDocument, 'firstName' | 'lastName'>) {
 
 /** What a patient may see of their own appointment (no internal note). */
 export function toPatientView(a: AppointmentDocument) {
-  const { staffNote: _s, createdBy: _c, decidedBy: _d, cancelledBy, ...rest } = a.toJSON() as Record<string, unknown>;
+  const { staffNote: _s, createdBy: _c, decidedBy: _d, cancelledBy, ...rest } = a.toJSON() as unknown as Record<string, unknown>;
   return { ...rest, cancelledByPatient: cancelledBy ? String(cancelledBy) === String(a.patient) : undefined };
 }
 
@@ -212,7 +212,7 @@ export async function listPending() {
 
 export async function listForPatient(patientId: Types.ObjectId, scope: 'upcoming' | 'past') {
   const now = new Date();
-  const filter =
+  const filter: QueryFilter<IAppointment> =
     scope === 'upcoming'
       ? { patient: patientId, start: { $gte: now }, status: { $in: ['requested', 'confirmed'] } }
       : { patient: patientId, $or: [{ start: { $lt: now } }, { status: { $in: ['declined', 'cancelled'] } }] };

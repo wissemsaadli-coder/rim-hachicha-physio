@@ -11,7 +11,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.63.0",
     "@types/node": "^26.6.12",
-    "mongoose": "^8.24.14",
+    "mongoose": "^9.13.5",
     "typescript": "^6.0.3"
   }
 }
