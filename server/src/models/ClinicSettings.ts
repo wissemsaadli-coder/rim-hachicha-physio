@@ -16,6 +16,15 @@ export interface IClinicSettings {
   minCancelNoticeHours: number;
   /** Open (future, not yet decided) requests a patient may have at once. */
   maxPendingRequestsPerPatient: number;
+  /** Default price of a session in millimes (35 TND = 35000). */
+  defaultSessionPrice: number;
+  /** Shown on bills. */
+  clinicName: string;
+  clinicAddress?: string;
+  clinicPhone?: string;
+  clinicEmail?: string;
+  /** Matricule fiscal. */
+  taxId?: string;
   updatedAt: Date;
 }
 
@@ -29,6 +38,12 @@ const clinicSettingsSchema = new Schema<IClinicSettings>(
     minBookingNoticeHours: { type: Number, default: 2, min: 0, max: 168 },
     minCancelNoticeHours: { type: Number, default: 24, min: 0, max: 168 },
     maxPendingRequestsPerPatient: { type: Number, default: 3, min: 1, max: 20 },
+    defaultSessionPrice: { type: Number, default: 0, min: 0, max: 10_000_000 },
+    clinicName: { type: String, default: 'Cabinet de kinésithérapie Rim Hachicha', trim: true, maxlength: 150 },
+    clinicAddress: { type: String, trim: true, maxlength: 300 },
+    clinicPhone: { type: String, trim: true, maxlength: 30 },
+    clinicEmail: { type: String, trim: true, maxlength: 254 },
+    taxId: { type: String, trim: true, maxlength: 50 },
   },
   {
     timestamps: { createdAt: false, updatedAt: true },

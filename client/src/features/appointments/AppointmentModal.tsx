@@ -11,6 +11,8 @@ import { errorMessage } from '../../lib/errors';
 import type { Appointment, PatientRef } from '../../lib/types';
 import { useAppointmentAction, useUpdateStaffNote } from './api';
 import { StatusBadge } from './StatusBadge';
+import { SessionFormModal } from '../treatment/SessionFormModal';
+import { useSettings } from '../schedule/api';
 
 export function patientOf(a: Appointment): PatientRef | null {
   return typeof a.patient === 'object' ? a.patient : null;
@@ -24,12 +26,15 @@ export function AppointmentModal({ appointment, onClose, timezone }: { appointme
   const [reason, setReason] = useState('');
   const [note, setNote] = useState('');
   const [mode, setMode] = useState<'view' | 'decline' | 'cancel'>('view');
+  const [recording, setRecording] = useState(false);
+  const { data: settings } = useSettings();
 
   useEffect(() => {
     if (!appointment) return;
     setReason('');
     setNote(appointment.staffNote ?? '');
     setMode('view');
+    setRecording(false);
     action.reset();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [appointment?.id]);
@@ -47,6 +52,22 @@ export function AppointmentModal({ appointment, onClose, timezone }: { appointme
       /* shown */
     }
   };
+
+  const patientId = p?.id ?? p?._id;
+  const canRecord = can('sessions.write') && Boolean(patientId) && ['confirmed', 'completed'].includes(a.status) && started;
+
+  if (recording && patientId) {
+    return (
+      <SessionFormModal
+        open
+        onClose={onClose}
+        patientId={patientId}
+        timezone={timezone}
+        defaultDuration={settings?.sessionDurationMinutes ?? 60}
+        appointment={a}
+      />
+    );
+  }
 
   return (
     <Modal
@@ -66,9 +87,10 @@ export function AppointmentModal({ appointment, onClose, timezone }: { appointme
             {['confirmed', 'completed', 'no_show'].includes(a.status) && started && (
               <>
                 <Button variant="secondary" onClick={() => run('outcome', 'no_show')} disabled={a.status === 'no_show'}>{t('agenda.markNoShow')}</Button>
-                <Button onClick={() => run('outcome', 'completed')} disabled={a.status === 'completed'}>{t('agenda.markCompleted')}</Button>
+                <Button variant={canRecord ? 'secondary' : 'primary'} onClick={() => run('outcome', 'completed')} disabled={a.status === 'completed'}>{t('agenda.markCompleted')}</Button>
               </>
             )}
+            {canRecord && <Button onClick={() => setRecording(true)}>{t('treatment.recordSession')}</Button>}
           </div>
         ) : canWrite ? (
           <>

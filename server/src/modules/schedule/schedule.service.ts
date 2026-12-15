@@ -9,11 +9,11 @@ import { generateSlots, type Slot } from './slots.js';
 
 export const MAX_RANGE_DAYS = 62;
 
-export function assertRange(from: string, to: string) {
+export function assertRange(from: string, to: string, maxDays = MAX_RANGE_DAYS) {
   const a = DateTime.fromISO(from);
   const b = DateTime.fromISO(to);
   if (!a.isValid || !b.isValid || b < a) throw AppError.badRequest('INVALID_RANGE');
-  if (b.diff(a, 'days').days > MAX_RANGE_DAYS) throw AppError.badRequest('RANGE_TOO_LARGE');
+  if (b.diff(a, 'days').days > maxDays) throw AppError.badRequest('RANGE_TOO_LARGE');
 }
 
 /** Slots defined by the schedule for a local date range, without bookings. */

@@ -42,3 +42,27 @@
     }
   }
 }
+
+/* Printing a bill: only the document is printed, without the app around it. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    box-shadow: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

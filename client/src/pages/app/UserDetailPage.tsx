@@ -9,6 +9,7 @@ import { Button } from '../../components/ui/Button';
 import { Card, CardHeader } from '../../components/ui/Card';
 import { Modal } from '../../components/ui/Modal';
 import { PageLoader } from '../../components/ui/Spinner';
+import { PatientFile } from '../../features/treatment/PatientFile';
 import { TempPasswordModal } from '../../features/users/TempPasswordModal';
 import { UserFormModal } from '../../features/users/UserFormModal';
 import { useResetPassword, useUpdateUser, useUser } from '../../features/users/api';
@@ -101,7 +102,7 @@ export function UserDetailPage({ role }: { role: 'client' | 'staff' }) {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        <Card className={user.role === 'client' ? 'lg:col-span-3' : 'lg:col-span-2'}>
           <CardHeader title={t('users.details')} />
           <dl className="divide-y divide-slate-100 px-5 sm:px-6">
             <Row label={t('users.phone')}>
@@ -136,10 +137,9 @@ export function UserDetailPage({ role }: { role: 'client' | 'staff' }) {
             </ul>
           </Card>
         )}
-        {user.role === 'client' && (
-          <Card className="p-5 text-sm text-slate-500">{t('dashboard.upcomingFeatures')}</Card>
-        )}
       </div>
+
+      {user.role === 'client' && <PatientFile patient={user} />}
 
       <UserFormModal open={editOpen} onClose={() => setEditOpen(false)} role={role} user={user} onSubmit={(input) => update.mutateAsync(input)} />
 

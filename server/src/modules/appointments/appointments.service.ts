@@ -189,8 +189,11 @@ export async function updateStaffNote(id: string, staffNote: string) {
   return appt;
 }
 
+const PATIENT_HISTORY_MAX_DAYS = 3 * 366;
+
 export async function listForStaff(query: { from: string; to: string; status?: AppointmentStatus[]; patientId?: string }) {
-  assertRange(query.from, query.to);
+  // One patient's history may span years; the whole agenda is kept to two months.
+  assertRange(query.from, query.to, query.patientId ? PATIENT_HISTORY_MAX_DAYS : undefined);
   const settings = await getClinicSettings();
   const from = DateTime.fromISO(query.from, { zone: settings.timezone }).startOf('day').toJSDate();
   const to = DateTime.fromISO(query.to, { zone: settings.timezone }).endOf('day').toJSDate();

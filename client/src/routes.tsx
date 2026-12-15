@@ -16,6 +16,11 @@ const AgendaPage = lazy(() => import('./pages/app/AgendaPage').then((m) => ({ de
 const SchedulePage = lazy(() => import('./pages/app/SchedulePage').then((m) => ({ default: m.SchedulePage })));
 const BookPage = lazy(() => import('./pages/app/BookPage').then((m) => ({ default: m.BookPage })));
 const MyAppointmentsPage = lazy(() => import('./pages/app/MyAppointmentsPage').then((m) => ({ default: m.MyAppointmentsPage })));
+const MyTreatmentPage = lazy(() => import('./pages/app/MyTreatmentPage').then((m) => ({ default: m.MyTreatmentPage })));
+const MyBillsPage = lazy(() => import('./pages/app/MyBillsPage').then((m) => ({ default: m.MyBillsPage })));
+const MyInvoicePage = lazy(() => import('./pages/app/MyInvoicePage').then((m) => ({ default: m.MyInvoicePage })));
+const BillingPage = lazy(() => import('./pages/app/BillingPage').then((m) => ({ default: m.BillingPage })));
+const InvoicePage = lazy(() => import('./pages/app/InvoicePage').then((m) => ({ default: m.InvoicePage })));
 const LoginPage = lazy(() => import('./pages/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
 const ChangePasswordPage = lazy(() => import('./pages/auth/ChangePasswordPage').then((m) => ({ default: m.ChangePasswordPage })));
 
@@ -50,6 +55,13 @@ export function AppRoutes() {
             <Route element={<RequireRole roles={['client']} />}>
               <Route path="appointments" element={<MyAppointmentsPage />} />
               <Route path="book" element={<BookPage />} />
+              <Route path="treatment" element={<MyTreatmentPage />} />
+              <Route path="bills" element={<MyBillsPage />} />
+              <Route path="bills/:id" element={<MyInvoicePage />} />
+            </Route>
+            <Route path="billing" element={<RequirePermission permission="billing.read" />}>
+              <Route index element={<BillingPage />} />
+              <Route path=":id" element={<InvoicePage />} />
             </Route>
             <Route path="agenda" element={<RequirePermission permission="appointments.read" />}>
               <Route index element={<AgendaPage />} />
