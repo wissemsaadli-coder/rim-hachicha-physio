@@ -11,6 +11,7 @@ import { AppError } from '../../utils/AppError.js';
 import { audit } from '../../utils/audit.js';
 import { objectId, paginationSchema } from '../../utils/validation.js';
 import { requirePatient } from '../patients.js';
+import { realtime } from '../../realtime/realtime.js';
 
 export const billingRouter = Router();
 billingRouter.use(authenticate);
@@ -195,6 +196,7 @@ billingRouter.post('/', requirePermission('billing.write'), validate({ body: cre
     throw err;
   }
   await audit(req, { action: 'invoice.created', targetType: 'Invoice', targetId: invoice._id, metadata: { number: invoice.number, total: invoice.total } });
+  realtime.invoicesChanged(invoice.patient);
   res.status(201).json({ invoice });
 });
 
@@ -225,6 +227,7 @@ billingRouter.patch(
     if (body.notes !== undefined) inv.notes = body.notes;
     await inv.save();
     await audit(req, { action: 'invoice.updated', targetType: 'Invoice', targetId: inv._id });
+    realtime.invoicesChanged(inv.patient);
     res.json({ invoice: inv });
   },
 );
@@ -249,6 +252,7 @@ billingRouter.post(
     inv.payments.push({ ...body, date: body.date ?? (await clinicToday()), recordedBy: req.user!._id } as never);
     await inv.save();
     await audit(req, { action: 'invoice.payment_added', targetType: 'Invoice', targetId: inv._id, metadata: { amount: body.amount, method: body.method } });
+    realtime.invoicesChanged(inv.patient);
     res.status(201).json({ invoice: inv });
   },
 );
@@ -267,6 +271,7 @@ billingRouter.delete(
     inv.payments = inv.payments.filter((p) => String(p._id) !== params.paymentId);
     await inv.save();
     await audit(req, { action: 'invoice.payment_removed', targetType: 'Invoice', targetId: inv._id, metadata: { amount: payment.amount } });
+    realtime.invoicesChanged(inv.patient);
     res.json({ invoice: inv });
   },
 );
@@ -288,6 +293,7 @@ billingRouter.post(
     // Its sessions can be billed again.
     await TreatmentSession.updateMany({ invoice: inv._id }, { $unset: { invoice: 1 } });
     await audit(req, { action: 'invoice.cancelled', targetType: 'Invoice', targetId: inv._id });
+    realtime.invoicesChanged(inv.patient);
     res.json({ invoice: inv });
   },
 );

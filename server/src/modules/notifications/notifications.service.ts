@@ -2,6 +2,7 @@ import type { Types } from 'mongoose';
 import { logger } from '../../config/logger.js';
 import { Notification, type NotificationType } from '../../models/Notification.js';
 import { User } from '../../models/User.js';
+import { realtime } from '../../realtime/realtime.js';
 
 /** Active admins and staff who manage appointments. */
 export async function appointmentManagers(): Promise<Types.ObjectId[]> {
@@ -24,7 +25,13 @@ export async function notify(
 ): Promise<void> {
   if (recipients.length === 0) return;
   try {
-    await Notification.insertMany(recipients.map((recipient) => ({ recipient, type, appointment: appointmentId, data })));
+    // People who turned this kind of notification off get nothing.
+    const muted = await User.find({ _id: { $in: recipients }, 'notificationSettings.mutedTypes': type }).select('_id').lean();
+    const mutedIds = new Set(muted.map((u) => String(u._id)));
+    const wanted = recipients.filter((r) => !mutedIds.has(String(r)));
+    if (wanted.length === 0) return;
+    const docs = await Notification.insertMany(wanted.map((recipient) => ({ recipient, type, appointment: appointmentId, data })));
+    for (const doc of docs) realtime.toUser(doc.recipient, 'notification:new', { notification: doc.toJSON() });
   } catch (err) {
     logger.error({ err, type }, 'Failed to create notifications');
   }

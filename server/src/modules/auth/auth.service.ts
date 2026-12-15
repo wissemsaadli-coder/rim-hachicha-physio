@@ -3,6 +3,7 @@ import type { Request } from 'express';
 import type { Types } from 'mongoose';
 import { env } from '../../config/env.js';
 import { RefreshToken } from '../../models/RefreshToken.js';
+import { realtime } from '../../realtime/realtime.js';
 import {
   DUMMY_PASSWORD_HASH,
   LOCK_DURATION_MS,
@@ -145,6 +146,7 @@ export async function logout(presented: string | undefined): Promise<void> {
 export async function revokeAllSessions(userId: Types.ObjectId | string): Promise<void> {
   await RefreshToken.updateMany({ user: userId, revokedAt: null }, { revokedAt: new Date() });
   await User.updateOne({ _id: userId }, { $inc: { tokenVersion: 1 } });
+  realtime.disconnectUser(userId);
 }
 
 export async function changePassword(

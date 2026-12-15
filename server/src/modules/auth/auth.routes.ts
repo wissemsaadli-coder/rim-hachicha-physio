@@ -46,6 +46,12 @@ authRouter.patch('/me', authenticate, validate({ body: updateMeSchema }), async 
   const { body } = getValidated<{ body: typeof updateMeSchema }>(req);
   const user = req.user!;
   if (body.preferredLanguage) user.preferredLanguage = body.preferredLanguage;
+  const ns = body.notificationSettings;
+  if (ns) {
+    if (ns.sound !== undefined) user.set('notificationSettings.sound', ns.sound);
+    if (ns.desktop !== undefined) user.set('notificationSettings.desktop', ns.desktop);
+    if (ns.mutedTypes) user.set('notificationSettings.mutedTypes', [...new Set(ns.mutedTypes)]);
+  }
   await user.save();
   res.json({ user: serializeSessionUser(user) });
 });

@@ -432,7 +432,30 @@
     "appointment.declined": "Your request for {{when}} could not be accepted.",
     "appointment.cancelled_by_patient": "{{name}} cancelled the appointment on {{when}}.",
     "appointment.cancelled_by_clinic": "The practice cancelled your appointment on {{when}}.",
-    "appointment.booked": "An appointment was booked for you on {{when}}."
+    "appointment.booked": "An appointment was booked for you on {{when}}.",
+    "view": "View",
+    "settings": {
+      "title": "Notifications",
+      "intro": "Choose how you hear about what’s new.",
+      "live": "Live updates are on",
+      "reconnecting": "Connecting to live updates…",
+      "sound": "Play a sound when a notification arrives",
+      "soundHelp": "A soft sound, only while the app is open.",
+      "testSound": "Play the sound",
+      "desktop": "System alerts when the app is in the background",
+      "desktopHelp": "Your browser will ask for permission.",
+      "desktopUnsupported": "Not available in this browser.",
+      "desktopBlocked": "Alerts are blocked for this site. Allow them in your browser settings, then reload the page.",
+      "receive": "Receive these notifications",
+      "types": {
+        "appointment.requested": "New appointment request",
+        "appointment.cancelled_by_patient": "Cancellation by a patient",
+        "appointment.approved": "Appointment confirmed",
+        "appointment.declined": "Request declined",
+        "appointment.booked": "Appointment booked by the practice",
+        "appointment.cancelled_by_clinic": "Appointment cancelled by the practice"
+      }
+    }
   },
   "treatment": {
     "planStatus": {

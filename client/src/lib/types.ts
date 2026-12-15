@@ -31,8 +31,15 @@ export interface User {
   lastLoginAt?: string;
   dateOfBirth?: string;
   gender?: 'female' | 'male';
+  notificationSettings?: NotificationSettings;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface NotificationSettings {
+  sound: boolean;
+  desktop: boolean;
+  mutedTypes: NotificationType[];
 }
 
 export interface Paginated<T> {

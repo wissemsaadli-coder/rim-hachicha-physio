@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { NOTIFICATION_TYPES } from '../../models/Notification.js';
 import { languageSchema, passwordSchema } from '../../utils/validation.js';
 
 export const loginSchema = z
@@ -21,5 +22,13 @@ export const changePasswordSchema = z
 export const updateMeSchema = z
   .object({
     preferredLanguage: languageSchema.optional(),
+    notificationSettings: z
+      .object({
+        sound: z.boolean().optional(),
+        desktop: z.boolean().optional(),
+        mutedTypes: z.array(z.enum(NOTIFICATION_TYPES)).max(NOTIFICATION_TYPES.length).optional(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();

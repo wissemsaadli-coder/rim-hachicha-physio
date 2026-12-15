@@ -8,6 +8,7 @@ import { escapeRegex } from '../../utils/validation.js';
 import { revokeAllSessions } from '../auth/auth.service.js';
 import type { z } from 'zod';
 import type { createUserSchema, listUsersQuerySchema, updateUserSchema } from './users.schemas.js';
+import { realtime } from '../../realtime/realtime.js';
 
 type CreateInput = z.infer<typeof createUserSchema>;
 type UpdateInput = z.infer<typeof updateUserSchema>;
@@ -68,6 +69,7 @@ export async function createUser(req: Request, actor: UserDocument, input: Creat
   await user.setPassword(password ?? temporaryPassword!);
   await user.save();
   await audit(req, { action: 'user.created', targetType: 'User', targetId: user._id, metadata: { role: user.role } });
+  if (user.role === 'client') realtime.patientsChanged();
   return { user, temporaryPassword };
 }
 
@@ -99,6 +101,9 @@ export async function updateUser(req: Request, actor: UserDocument, id: string, 
   await user.save();
 
   if (deactivated) await revokeAllSessions(user._id);
+  // New permissions mean new rooms: the browser reconnects and joins the right ones.
+  else if (permissionsChanged) realtime.disconnectUser(user._id);
+  if (user.role === 'client') realtime.patientsChanged();
   await audit(req, {
     action: deactivated ? 'user.deactivated' : 'user.updated',
     targetType: 'User',

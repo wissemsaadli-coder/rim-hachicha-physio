@@ -49,6 +49,14 @@ All times are stored in UTC and shown in the clinic time zone (`Africa/Tunis` by
 - **Media library**: images (JPEG, PNG, WebP, AVIF, up to 8 MB) and videos (MP4, MOV, WebM, up to 80 MB) are stored in MongoDB GridFS, so the database is the only thing to back up. The real file type is checked from its first bytes, not its name, and a file still used by a page cannot be deleted. Each image has alternative text for screen readers in the three languages.
 - `npm run seed:content` adds starter pages (4 services, 5 conditions, in the three languages), published so the site is not empty on day one, for Rim to review and adapt. It never overwrites a page that already exists.
 
+## Live updates and notifications
+
+- Screens update by themselves: a new booking request appears in the agenda, a patient sees their appointment confirmed, free seats change in the booking calendar, sessions and bills refresh, all without reloading. This uses Socket.IO at `/api/socket`.
+- Each socket signs in with the same `httpOnly` cookie as the API, accepts only the allowed origins, and joins private rooms for its user and its permissions. Events only say *what* changed (ids); browsers then reload it through the API, which checks permissions as usual. Patients are only told that seats changed, never who booked.
+- Sockets close when the access token expires, when sessions are revoked (password change, deactivation) or when permissions change; the browser renews its session and reconnects, then refreshes what is on screen in case it missed something. If the socket cannot connect, screens fall back to refreshing every minute.
+- A new notification shows a pop-up and plays a short chime (generated in the browser, no audio file). On their account page everyone chooses: sound on or off, system alerts when the app is in the background, and which kinds of notifications they want at all.
+- When running several API instances behind a load balancer, add the Socket.IO Redis adapter and sticky sessions.
+
 ## Project layout
 
 ```

@@ -13,9 +13,11 @@ export interface AccessTokenPayload {
   role: Role;
   /** Must match the user's current tokenVersion, otherwise the token is stale. */
   tv: number;
+  /** Expiry, seconds since epoch (set by jwt). */
+  exp?: number;
 }
 
-export function signAccessToken(payload: AccessTokenPayload): string {
+export function signAccessToken(payload: Omit<AccessTokenPayload, 'exp'>): string {
   return jwt.sign(payload, env.JWT_ACCESS_SECRET, {
     expiresIn: env.ACCESS_TOKEN_TTL_SECONDS,
     issuer: JWT_ISSUER,
@@ -32,7 +34,7 @@ export function verifyAccessToken(token: string): AccessTokenPayload | null {
       algorithms: ['HS256'],
     });
     if (typeof decoded !== 'object' || typeof decoded.sub !== 'string') return null;
-    return { sub: decoded.sub, role: decoded.role as Role, tv: Number(decoded.tv) };
+    return { sub: decoded.sub, role: decoded.role as Role, tv: Number(decoded.tv), exp: decoded.exp };
   } catch {
     return null;
   }

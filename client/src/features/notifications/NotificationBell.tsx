@@ -2,20 +2,17 @@ import { Bell, CheckCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import { useAuth } from '../../auth/AuthContext';
 import { cn } from '../../lib/cn';
-import { fmtDateTime } from '../../lib/datetime';
 import { formatDateTime } from '../../lib/format';
 import type { AppNotification } from '../../lib/types';
-import { useSettings } from '../schedule/api';
 import { useMarkRead, useNotifications } from './api';
+import { useDescribeNotification } from './describe';
 
 export function NotificationBell() {
   const { t, i18n } = useTranslation();
-  const { user } = useAuth();
   const navigate = useNavigate();
+  const describe = useDescribeNotification();
   const { data } = useNotifications();
-  const { data: settings } = useSettings();
   const markRead = useMarkRead();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -35,17 +32,12 @@ export function NotificationBell() {
     };
   }, [open]);
 
-  const tz = settings?.timezone ?? 'Africa/Tunis';
-  const message = (n: AppNotification) =>
-    t(`notifications.${n.type}`, {
-      name: n.data.patientName ?? '',
-      when: n.data.start ? fmtDateTime(n.data.start, tz, i18n.language) : '',
-    });
+  const message = (n: AppNotification) => describe(n).text;
 
   const openNotification = (n: AppNotification) => {
     if (!n.readAt) markRead.mutate(n.id);
     setOpen(false);
-    navigate(user?.role === 'client' ? '/app/appointments' : '/app/agenda');
+    navigate(describe(n).link);
   };
 
   return (

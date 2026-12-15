@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import { Schema, model, type HydratedDocument, type Model, type Types } from 'mongoose';
 import { PERMISSIONS, ROLES, type Permission, type Role } from '../config/permissions.js';
+import { NOTIFICATION_TYPES, type NotificationType } from './Notification.js';
 
 export const LANGUAGES = ['fr', 'ar', 'en'] as const;
 export type Language = (typeof LANGUAGES)[number];
@@ -8,6 +9,16 @@ export type Language = (typeof LANGUAGES)[number];
 const BCRYPT_ROUNDS = 12;
 export const MAX_FAILED_LOGINS = 5;
 export const LOCK_DURATION_MS = 15 * 60 * 1000;
+
+/** How a person wants to be told about things, chosen on their account page. */
+export interface NotificationSettings {
+  /** Play a short sound when a notification arrives. */
+  sound: boolean;
+  /** Show a system notification when the app is in the background. */
+  desktop: boolean;
+  /** Kinds of notification the person does not want at all. */
+  mutedTypes: NotificationType[];
+}
 
 export interface IUser {
   _id: Types.ObjectId;
@@ -29,6 +40,7 @@ export interface IUser {
   tokenVersion: number;
   dateOfBirth?: Date;
   gender?: 'female' | 'male';
+  notificationSettings: NotificationSettings;
   createdBy?: Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
@@ -62,6 +74,17 @@ const userSchema = new Schema<IUser, UserModel, IUserMethods>(
     tokenVersion: { type: Number, default: 0, select: false },
     dateOfBirth: { type: Date },
     gender: { type: String, enum: ['female', 'male'] },
+    notificationSettings: {
+      type: new Schema<NotificationSettings>(
+        {
+          sound: { type: Boolean, default: true },
+          desktop: { type: Boolean, default: false },
+          mutedTypes: { type: [{ type: String, enum: NOTIFICATION_TYPES }], default: [] },
+        },
+        { _id: false },
+      ),
+      default: () => ({}),
+    },
     createdBy: { type: Schema.Types.ObjectId, ref: 'User' },
   },
   {

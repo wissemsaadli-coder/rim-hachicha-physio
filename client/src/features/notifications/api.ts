@@ -1,12 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import type { AppNotification } from '../../lib/types';
+import { useFallbackPolling } from '../realtime/context';
 
 export function useNotifications() {
   return useQuery({
     queryKey: ['notifications'],
     queryFn: () => api.get<{ items: AppNotification[]; unread: number }>('/notifications', { limit: 20 }),
-    refetchInterval: 60_000,
+    refetchInterval: useFallbackPolling(),
     refetchIntervalInBackground: false,
   });
 }
