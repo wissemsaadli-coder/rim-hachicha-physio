@@ -135,7 +135,7 @@ export function AgendaPage() {
                   <h3 className={cn('mb-2 text-center text-sm', date === today ? 'font-bold text-brand-700' : 'font-medium text-slate-700')}>
                     <span className="capitalize">{weekday}</span> <span className="text-slate-500">{label}</span>
                   </h3>
-                  {empty && <p className="text-center text-xs text-slate-400">{t('agenda.closed')}</p>}
+                  {empty && <p className="text-center text-xs text-slate-500">{t('agenda.closed')}</p>}
                   <ul className="space-y-2">
                     {g.slots.map((s) => {
                       const appts = g.appts.get(s.start) ?? [];

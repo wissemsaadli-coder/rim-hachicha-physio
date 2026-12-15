@@ -423,7 +423,8 @@
   },
   "notifications": {
     "title": "Notifications",
-    "titleWithCount": "Notifications ({{count}} unread)",
+    "titleWithCount_one": "Notifications ({{count}} unread)",
+    "titleWithCount_other": "Notifications ({{count}} unread)",
     "markAllRead": "Mark all as read",
     "empty": "No notifications.",
     "appointment.requested": "{{name}} requested an appointment on {{when}}.",

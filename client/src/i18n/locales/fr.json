@@ -423,7 +423,8 @@
   },
   "notifications": {
     "title": "Notifications",
-    "titleWithCount": "Notifications ({{count}} non lues)",
+    "titleWithCount_one": "Notifications ({{count}} non lue)",
+    "titleWithCount_other": "Notifications ({{count}} non lues)",
     "markAllRead": "Tout marquer comme lu",
     "empty": "Aucune notification.",
     "appointment.requested": "{{name}} a demandé un rendez-vous le {{when}}.",

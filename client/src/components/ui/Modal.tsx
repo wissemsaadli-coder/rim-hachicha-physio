@@ -57,7 +57,7 @@ export function Modal({ open, onClose, title, children, footer, size = 'md' }: M
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
               aria-label={t('common.close')}
             >
               <X className="size-5" />

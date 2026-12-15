@@ -54,13 +54,14 @@ export function NotificationBell() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         className="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-        aria-label={unread ? t('notifications.titleWithCount', { count: unread }) : t('notifications.title')}
         aria-expanded={open}
         aria-haspopup="true"
       >
-        <Bell className="size-5" />
+        <Bell className="size-5" aria-hidden />
+        {/* Name from content, not aria-label, so the visible badge never contradicts it. */}
+        <span className="sr-only">{unread ? t('notifications.titleWithCount', { count: unread }) : t('notifications.title')}</span>
         {unread > 0 && (
-          <span className="absolute -top-0.5 -end-0.5 flex min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-semibold text-white">
+          <span aria-hidden className="absolute -top-0.5 -end-0.5 flex min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-semibold text-white">
             {unread > 9 ? '9+' : unread}
           </span>
         )}
@@ -89,7 +90,7 @@ export function NotificationBell() {
                   <span className="min-w-0">
                     <span className="block text-sm text-slate-800">{message(n)}</span>
                     {n.data.reason && <span className="mt-0.5 block text-xs text-slate-500">« {n.data.reason} »</span>}
-                    <span className="mt-0.5 block text-xs text-slate-400">{formatDateTime(n.createdAt, i18n.language)}</span>
+                    <span className="mt-0.5 block text-xs text-slate-500">{formatDateTime(n.createdAt, i18n.language)}</span>
                   </span>
                 </button>
               </li>

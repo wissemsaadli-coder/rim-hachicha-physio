@@ -59,7 +59,7 @@ export function UsersPage({ role }: { role: 'client' | 'staff' }) {
                 setPage(1);
               }}
               placeholder={t('users.searchPlaceholder')}
-              className="h-10 w-full rounded-lg border-0 ps-9 pe-3 text-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-brand-600"
+              className="h-10 w-full rounded-lg border-0 ps-9 pe-3 text-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-500 focus:ring-2 focus:ring-brand-600"
             />
           </label>
           <label className="flex items-center gap-2 text-sm text-slate-600">

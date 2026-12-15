@@ -53,8 +53,8 @@ describe('patient booking', () => {
 
     renderApp('/app/book');
     const user = userEvent.setup();
-    const freeBtn = await screen.findByRole('button', { name: /14:00, 2 places/ }, { timeout: 5000 });
-    expect(screen.getByRole('button', { name: /16:00, Complet/ })).toBeDisabled();
+    const freeBtn = await screen.findByRole('button', { name: /14:00,\s*2 places/ }, { timeout: 5000 });
+    expect(screen.getByRole('button', { name: /16:00,\s*Complet/ })).toBeDisabled();
 
     await user.click(freeBtn);
     const dialog = await screen.findByRole('dialog');

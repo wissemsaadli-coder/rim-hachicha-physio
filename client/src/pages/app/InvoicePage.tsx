@@ -103,14 +103,14 @@ export function InvoicePage() {
                         {p.reference && ` · ${p.reference}`}
                       </p>
                       {typeof p.recordedBy === 'object' && p.recordedBy && (
-                        <p className="text-xs text-slate-400">{t('billing.recordedBy', { name: fullName(p.recordedBy) })}</p>
+                        <p className="text-xs text-slate-500">{t('billing.recordedBy', { name: fullName(p.recordedBy) })}</p>
                       )}
                     </div>
                     {canWrite && open && (
                       <button
                         type="button"
                         onClick={() => setRemoving(p)}
-                        className="rounded-md p-2 text-slate-400 hover:bg-red-50 hover:text-red-700"
+                        className="rounded-md p-2 text-slate-500 hover:bg-red-50 hover:text-red-700"
                         aria-label={t('billing.removePayment')}
                       >
                         <Trash2 className="size-4" />
