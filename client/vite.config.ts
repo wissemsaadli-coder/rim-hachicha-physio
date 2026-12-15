@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     port: 5173,
     // Same-origin API in development so the secure cookies just work.
-    proxy: { '/api': { target: 'http://localhost:4000', changeOrigin: true } },
+    proxy: { '/api': { target: process.env.API_PROXY_TARGET ?? 'http://localhost:4000', changeOrigin: true } },
   },
   build: { sourcemap: true },
   test: {

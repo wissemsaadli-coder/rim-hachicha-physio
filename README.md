@@ -7,12 +7,12 @@ Built with the MERN stack (MongoDB, Express, React, Node.js) and TypeScript, in 
 
 | Area | Who | Status |
 | --- | --- | --- |
-| Public website: services, rehab pages per injury (ACL…), images and videos | Everyone | Home page done, content pages in step 4 |
+| Public website: services, rehab pages per condition (ACL…), images and videos | Everyone | Done |
 | Patient space: booking requests, appointments | Patients (`client`) | Done |
 | Patient space: treatment plan, steps and next step, sessions, bills | Patients (`client`) | Done |
 | Management: patients, agenda, recurring working hours, booking requests | Admin and staff | Done |
 | Management: patient file (plans, sessions, appointments, bills), billing and payments | Admin and staff | Done |
-| Management: website content | Admin | Step 4 |
+| Management: website pages, images and videos | Admin (and staff given `content.write`) | Done |
 
 ### Roles and permissions
 
@@ -40,11 +40,21 @@ All times are stored in UTC and shown in the clinic time zone (`Africa/Tunis` by
 - **Bills** are in Tunisian dinars, stored as integer millimes so totals are exact. Numbers are sequential per year (`2027-0001`). Totals and status are computed by the server, never taken from input. Unbilled sessions can be added in one click at the default session price. A session can be on only one bill, even when two bills are created at the same moment.
 - Payments (cash, card, cheque, transfer) can be partial; overpaying is refused. Once a bill has payments its amounts are frozen; a bill without payments can be cancelled, which frees its sessions. Bills print cleanly (or save as PDF) with the practice details set in the billing settings.
 
+## Public website and content
+
+- **Pages** are of two kinds: *services* (shown on the home page) and *conditions* (the injuries and problems treated, e.g. ACL, ankle sprain, low back pain), each at its own address such as `/conditions/ligament-croise-anterieur`.
+- Each page has a title, a summary and a body in French (required), Arabic and English; visitors see French where a translation is missing. The body uses a light markup (paragraphs, `## headings`, `- lists`, `**bold**`), never HTML, so a page can never inject scripts.
+- Pages have a cover image, a gallery with captions, and videos: either a file uploaded to the clinic, or a YouTube or Vimeo link. Embedded players only load when the visitor clicks (privacy-friendly `youtube-nocookie` and Vimeo `dnt`).
+- A page stays a draft until it is published; drafts can be previewed in each language.
+- **Media library**: images (JPEG, PNG, WebP, AVIF, up to 8 MB) and videos (MP4, MOV, WebM, up to 80 MB) are stored in MongoDB GridFS, so the database is the only thing to back up. The real file type is checked from its first bytes, not its name, and a file still used by a page cannot be deleted. Each image has alternative text for screen readers in the three languages.
+- `npm run seed:content` adds starter pages (4 services, 5 conditions, in the three languages), published so the site is not empty on day one, for Rim to review and adapt. It never overwrites a page that already exists.
+
 ## Project layout
 
 ```
 server/   Express + Mongoose REST API (TypeScript)
 client/   React + Vite + Tailwind single-page app (TypeScript)
+e2e/      Playwright end-to-end tests of both together
 ```
 
 ## Getting started
@@ -55,10 +65,22 @@ Requirements: Node.js 20+ and a MongoDB database (MongoDB Atlas or local).
 npm install                       # installs both workspaces
 cp server/.env.example server/.env   # then set MONGODB_URI and the two JWT secrets
 npm run seed:admin                # creates the first admin from SEED_ADMIN_* variables
+npm run seed:content              # optional: starter service and condition pages
 npm run dev                       # API on :4000, web app on http://localhost:5173
 ```
 
 Mongoose creates the collections and indexes automatically on first use.
+
+### Demo data
+
+To try every screen with a realistic clinic, point `MONGODB_URI` at an empty database and run:
+
+```bash
+npm run seed:demo                # refuses if the database already has patients
+npm run seed:demo -- --reset     # wipes the database first (refused when NODE_ENV=production)
+```
+
+It creates Rim, a secretary and an assistant physiotherapist with different permissions, 18 patients (French, Arabic and English interfaces, one deactivated), working hours with a closure, a reduced slot and an extra evening slot, treatment plans for ACL, ankle sprain, low back pain, shoulder, knee replacement, neck pain, stroke, tennis elbow and wrist fracture, about five months of appointments and session notes, pending booking requests, a full slot, missed and cancelled appointments, bills (paid, partly paid, unpaid and one cancelled) with payments, notifications and the website pages. Dates follow today's date, so the agenda always has a past and a future. Every demo account uses the password `Demo-Pass-2026`, and the accounts to try are printed at the end. If an admin already exists (from `seed:admin`) it is kept with its own password.
 The admin is asked to change the seeded password at first sign-in.
 
 ### Useful scripts
@@ -66,8 +88,20 @@ The admin is asked to change the seeded password at first sign-in.
 | Command | What it does |
 | --- | --- |
 | `npm test` | API integration tests (in-memory MongoDB) and web app tests |
+| `npm run e2e` | End-to-end tests in a real browser (needs MongoDB on `localhost:27017`, see below) |
 | `npm run lint` / `npm run typecheck` | Static checks |
 | `npm run build` | Production build of both apps |
+
+### End-to-end tests
+
+`npm run e2e` starts the API on port 4100 with a throwaway `rim-physio-e2e` database (dropped at the start of every run) and the web app on port 5273, then drives Chromium through:
+
+- the public site in French and Arabic, on desktop and mobile;
+- the full clinic path: first admin sign-in with forced password change, patient account creation, booking request, approval, session notes, bill and payment, and what the patient then sees;
+- that a patient cannot reach team pages or data;
+- [axe](https://github.com/dequelabs/axe-core) accessibility checks (WCAG 2.1 AA) on every screen visited, in both writing directions.
+
+Run `npx playwright install chromium` once in `e2e/` first. Set `E2E_MONGODB_URI` to use another database (its name must end in `-e2e`). The same tests run in CI against a MongoDB service.
 
 ## Security
 
@@ -78,6 +112,9 @@ The admin is asked to change the seeded password at first sign-in.
 - CSRF protection: SameSite cookies plus a required `X-Requested-With` header on every state-changing request, with a strict CORS allow-list.
 - Strict input validation with zod (unknown fields rejected), so query values are always plain strings and numbers (no NoSQL operator injection), escaped search regexes, 100 kB body limit.
 - Helmet security headers, no stack traces in responses, sensitive fields redacted from logs, and an audit log of security events (sign-ins, lockouts, account changes, password resets).
+- Uploads: type detected from the file's content (no SVG or HTML), size limits enforced while streaming, safe download names, and files served with `nosniff` and a `default-src 'none'` content security policy.
+- CI fails if a runtime dependency has a known high or critical vulnerability (`npm audit`).
+- When deploying the web app, serve it with a content security policy that allows `frame-src https://www.youtube-nocookie.com https://player.vimeo.com` for the video players.
 
 ## Internationalisation
 

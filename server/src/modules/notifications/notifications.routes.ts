@@ -38,7 +38,7 @@ notificationsRouter.post('/:id/read', validate({ params: idParams }), async (req
   const n = await Notification.findOneAndUpdate(
     { _id: params.id, recipient: req.user!._id },
     { $set: { readAt: new Date() } },
-    { new: true },
+    { returnDocument: 'after' },
   );
   if (!n) throw AppError.notFound('NOTIFICATION_NOT_FOUND');
   res.json({ notification: n });

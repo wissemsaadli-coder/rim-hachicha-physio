@@ -47,7 +47,7 @@ settingsRouter.put(
   async (req, res) => {
     const { body } = getValidated<{ body: typeof updateSettingsSchema }>(req);
     await getClinicSettings();
-    const settings = await ClinicSettings.findOneAndUpdate({ key: 'clinic' }, { $set: body }, { new: true, runValidators: true }).orFail();
+    const settings = await ClinicSettings.findOneAndUpdate({ key: 'clinic' }, { $set: body }, { returnDocument: 'after', runValidators: true }).orFail();
     await audit(req, { action: 'settings.updated', metadata: body });
     res.json({ settings });
   },
@@ -62,7 +62,7 @@ settingsRouter.put(
   async (req, res) => {
     const { body } = getValidated<{ body: typeof updateClinicSchema }>(req);
     await getClinicSettings();
-    const settings = await ClinicSettings.findOneAndUpdate({ key: 'clinic' }, { $set: body }, { new: true, runValidators: true }).orFail();
+    const settings = await ClinicSettings.findOneAndUpdate({ key: 'clinic' }, { $set: body }, { returnDocument: 'after', runValidators: true }).orFail();
     await audit(req, { action: 'settings.clinic_updated', metadata: { fields: Object.keys(body) } });
     res.json({ settings });
   },

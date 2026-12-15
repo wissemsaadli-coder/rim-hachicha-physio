@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { Request } from 'express';
+import type { Types } from 'mongoose';
 import { env } from '../../config/env.js';
 import { RefreshToken } from '../../models/RefreshToken.js';
 import {
@@ -141,7 +142,7 @@ export async function logout(presented: string | undefined): Promise<void> {
 }
 
 /** Invalidates every access and refresh token of a user. */
-export async function revokeAllSessions(userId: unknown): Promise<void> {
+export async function revokeAllSessions(userId: Types.ObjectId | string): Promise<void> {
   await RefreshToken.updateMany({ user: userId, revokedAt: null }, { revokedAt: new Date() });
   await User.updateOne({ _id: userId }, { $inc: { tokenVersion: 1 } });
 }

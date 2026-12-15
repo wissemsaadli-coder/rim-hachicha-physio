@@ -95,7 +95,7 @@ export function BookPage() {
                     <span className="capitalize">{weekday}</span> <span className="text-slate-500">{dayLabel}</span>
                   </h3>
                   {slots.length === 0 ? (
-                    <p className="py-2 text-center text-xs text-slate-400">{t('booking.noSlots')}</p>
+                    <p className="py-2 text-center text-xs text-slate-500">{t('booking.noSlots')}</p>
                   ) : (
                     <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-1">
                       {slots.map((s) => {
@@ -118,11 +118,9 @@ export function BookPage() {
                                     ? 'cursor-not-allowed bg-slate-50 text-slate-400 ring-slate-200'
                                     : 'bg-brand-50 text-brand-900 ring-brand-200 hover:bg-brand-100 hover:ring-brand-400',
                               )}
-                              aria-label={`${fmtTime(s.start, tz, i18n.language)}, ${
-                                mine ? t(`appointments.status.${mine.status}`) : full ? t('booking.full') : t('booking.seatsLeft', { count: s.available })
-                              }`}
                             >
                               <span className="block text-sm font-semibold">{fmtTime(s.start, tz, i18n.language)}</span>
+                              <span className="sr-only">, </span>
                               <span className="block text-[11px]">
                                 {mine ? t(`appointments.status.${mine.status}`) : full ? t('booking.full') : t('booking.seatsLeft', { count: s.available })}
                               </span>

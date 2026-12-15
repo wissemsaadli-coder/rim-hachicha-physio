@@ -114,14 +114,13 @@ const invoiceSchema = new Schema<IInvoice>(
 );
 
 /** Totals and status are always derived from items and payments, never trusted from input. */
-invoiceSchema.pre('validate', function (next) {
+invoiceSchema.pre('validate', function () {
   this.total = this.items.reduce((sum, i) => sum + i.quantity * i.unitPrice, 0);
   this.paid = this.payments.reduce((sum, p) => sum + p.amount, 0);
   this.balance = this.total - this.paid;
   if (this.status !== 'cancelled') {
     this.status = this.paid === 0 ? 'unpaid' : this.paid >= this.total ? 'paid' : 'partially_paid';
   }
-  next();
 });
 
 invoiceSchema.index({ patient: 1, issueDate: -1 });
@@ -135,6 +134,6 @@ const Counter = model('Counter', counterSchema);
 
 /** Sequential, gap-free per year under normal operation: 2027-0001, 2027-0002... */
 export async function nextInvoiceNumber(year: number): Promise<string> {
-  const c = await Counter.findOneAndUpdate({ _id: `invoice-${year}` }, { $inc: { seq: 1 } }, { upsert: true, new: true });
+  const c = await Counter.findOneAndUpdate({ _id: `invoice-${year}` }, { $inc: { seq: 1 } }, { upsert: true, returnDocument: 'after' });
   return `${year}-${String(c!.seq).padStart(4, '0')}`;
 }

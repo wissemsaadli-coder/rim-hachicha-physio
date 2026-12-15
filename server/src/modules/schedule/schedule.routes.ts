@@ -78,7 +78,7 @@ scheduleRouter.patch(
     const merged = { ...existing.toObject(), ...$set };
     for (const k of Object.keys($unset)) delete (merged as Record<string, unknown>)[k];
     if (merged.endTime && merged.endTime <= merged.startTime) throw AppError.badRequest('END_BEFORE_START');
-    const rule = await AvailabilityRule.findByIdAndUpdate(params.id, { $set, $unset }, { new: true, runValidators: true });
+    const rule = await AvailabilityRule.findByIdAndUpdate(params.id, { $set, $unset }, { returnDocument: 'after', runValidators: true });
     await audit(req, { action: 'schedule.rule_updated', targetType: 'AvailabilityRule', targetId: params.id });
     res.json({ rule });
   },

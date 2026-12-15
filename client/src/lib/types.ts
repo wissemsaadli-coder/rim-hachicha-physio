@@ -234,3 +234,57 @@ export interface Issuer {
   email?: string;
   taxId?: string;
 }
+
+export interface LocalizedText {
+  fr?: string;
+  ar?: string;
+  en?: string;
+}
+
+export interface MediaItem {
+  id: string;
+  url: string;
+  kind: 'image' | 'video';
+  mimeType: string;
+  size?: number;
+  filename?: string;
+  alt?: LocalizedText;
+  createdAt?: string;
+}
+
+export type PageKind = 'condition' | 'service';
+
+export interface PageText {
+  title: string;
+  summary?: string;
+  body?: string;
+}
+
+export interface PageVideo {
+  id: string;
+  provider: 'upload' | 'youtube' | 'vimeo';
+  externalId?: string;
+  media?: MediaItem;
+  title?: LocalizedText;
+}
+
+export interface ContentPage {
+  id: string;
+  kind: PageKind;
+  slug: string;
+  text: { fr: PageText; ar?: PageText; en?: PageText };
+  icon?: string;
+  coverImage?: MediaItem;
+  gallery?: { id: string; media: MediaItem; caption?: LocalizedText }[];
+  videos?: PageVideo[];
+  published?: boolean;
+  order: number;
+  updatedAt: string;
+}
+
+export interface ClinicInfo {
+  name: string;
+  address?: string;
+  phone?: string;
+  email?: string;
+}

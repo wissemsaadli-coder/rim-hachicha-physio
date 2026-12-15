@@ -65,6 +65,6 @@ export async function getClinicSettings() {
   return ClinicSettings.findOneAndUpdate(
     { key: 'clinic' },
     { $setOnInsert: { key: 'clinic' } },
-    { upsert: true, new: true, setDefaultsOnInsert: true },
+    { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true },
   ).orFail();
 }

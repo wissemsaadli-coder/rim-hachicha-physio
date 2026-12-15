@@ -1,7 +1,8 @@
 import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { useClinicInfo } from '../features/content/api';
 import { useAuth } from '../auth/AuthContext';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { Logo } from '../components/Logo';
@@ -13,10 +14,25 @@ export function PublicLayout() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
+  const { pathname, hash } = useLocation();
+  const { data: clinic } = useClinicInfo();
+
+  // Links such as "/#services" work from any page; other navigations start at the top.
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const id = decodeURIComponent(hash.slice(1));
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    return () => window.clearTimeout(t);
+  }, [pathname, hash]);
 
   const links = [
     { to: '/', label: t('nav.home'), end: true },
     { to: '/#services', label: t('nav.services') },
+    { to: '/conditions', label: t('nav.conditions') },
+    { to: '/#contact', label: t('nav.contact') },
   ];
 
   return (
@@ -29,7 +45,14 @@ export function PublicLayout() {
           <Logo />
           <nav aria-label={t('nav.mainNavigation')} className="hidden items-center gap-6 md:flex">
             {links.map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.end} className="text-sm font-medium text-slate-600 hover:text-brand-700">
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.end}
+                className={({ isActive }) =>
+                  cn('text-sm font-medium hover:text-brand-700', isActive && !l.to.includes('#') && !hash ? 'text-brand-700' : 'text-slate-600')
+                }
+              >
                 {l.label}
               </NavLink>
             ))}
@@ -78,13 +101,37 @@ export function PublicLayout() {
         <Outlet />
       </main>
       <footer className="border-t border-slate-100 bg-slate-50">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6">
-          <p>
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-slate-600 sm:px-6 md:grid-cols-3">
+          <div className="space-y-3">
+            <Logo />
+            {clinic?.address && <p className="whitespace-pre-line">{clinic.address}</p>}
+            {clinic?.phone && (
+              <p>
+                <a href={`tel:${clinic.phone.replace(/\s/g, '')}`} className="hover:text-brand-700">
+                  <bdi dir="ltr">{clinic.phone}</bdi>
+                </a>
+              </p>
+            )}
+          </div>
+          <nav aria-label={t('nav.footerNavigation')}>
+            <ul className="space-y-2">
+              {links.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="hover:text-brand-700">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link to="/login" className="hover:text-brand-700">
+                  {t('nav.patientArea')}
+                </Link>
+              </li>
+            </ul>
+          </nav>
+          <p className="text-slate-500 md:text-end">
             © {YEAR} {t('common.appName')} · {t('common.appTagline')}
           </p>
-          <Link to="/login" className="hover:text-brand-700">
-            {t('nav.patientArea')}
-          </Link>
         </div>
       </footer>
     </div>

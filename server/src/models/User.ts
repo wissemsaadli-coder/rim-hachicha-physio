@@ -86,12 +86,11 @@ userSchema.index({ email: 1 }, { unique: true, partialFilterExpression: { email:
 userSchema.index({ phone: 1 }, { unique: true, partialFilterExpression: { phone: { $type: 'string' } } });
 userSchema.index({ lastName: 1, firstName: 1 });
 
-userSchema.pre('validate', function (next) {
+userSchema.pre('validate', function () {
   if (!this.email && !this.phone) {
     this.invalidate('email', 'EMAIL_OR_PHONE_REQUIRED');
   }
   if (this.role !== 'staff') this.permissions = [];
-  next();
 });
 
 userSchema.methods.setPassword = async function (plain: string) {

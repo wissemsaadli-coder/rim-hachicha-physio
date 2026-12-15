@@ -64,10 +64,9 @@ const appointmentSchema = new Schema<IAppointment>(
   },
 );
 
-appointmentSchema.pre('validate', function (next) {
+appointmentSchema.pre('validate', function () {
   this.holdsSeat = SEAT_HOLDING_STATUSES.includes(this.status);
   if (this.end <= this.start) this.invalidate('end', 'END_BEFORE_START');
-  next();
 });
 
 appointmentSchema.index({ start: 1, holdsSeat: 1 });
