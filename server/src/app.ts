@@ -18,6 +18,7 @@ import { appointmentsRouter } from './modules/appointments/appointments.routes.j
 import { notificationsRouter } from './modules/notifications/notifications.routes.js';
 import { scheduleRouter } from './modules/schedule/schedule.routes.js';
 import { settingsRouter } from './modules/settings/settings.routes.js';
+import { contentAdminRouter, mediaAdminRouter, mediaFileRouter, publicContentRouter } from './modules/content/content.routes.js';
 
 export function createApp(): Express {
   const app = express();
@@ -50,7 +51,13 @@ export function createApp(): Express {
     res.json({ status: 'ok', db: mongoose.connection.readyState === 1 ? 'up' : 'down' });
   });
 
+  // Images and videos of the public site: read-only and cached, kept out of the API rate limit.
+  app.use('/api/media', mediaFileRouter);
+
   app.use('/api', apiLimiter, csrfGuard);
+  app.use('/api/content', publicContentRouter);
+  app.use('/api/admin/content', contentAdminRouter);
+  app.use('/api/media', mediaAdminRouter);
   app.use('/api/auth', authRouter);
   app.use('/api/users', usersRouter);
   app.use('/api/settings', settingsRouter);

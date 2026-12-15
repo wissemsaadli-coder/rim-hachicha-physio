@@ -11,6 +11,7 @@
     "test": "npm run test --workspaces",
     "lint": "npm run lint --workspaces",
     "typecheck": "npm run typecheck --workspaces",
-    "seed:admin": "npm run seed:admin --workspace server"
+    "seed:admin": "npm run seed:admin --workspace server",
+    "seed:content": "npm run seed:content --workspace server"
   }
 }
