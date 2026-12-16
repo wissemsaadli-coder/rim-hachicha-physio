@@ -22,7 +22,7 @@ const STALE: Record<string, QueryKey[]> = {
   'treatment:changed': [['treatment'], ['invoices', 'unbilled'], ['stats']],
   'invoices:changed': [['invoices'], ['treatment'], ['stats']],
   'patients:changed': [['users'], ['stats']],
-  'settings:changed': [['settings'], ['content', 'clinic'], ['stats']],
+  'settings:changed': [['settings'], ['content', 'clinic'], ['stats'], ['messaging']],
 };
 
 export function RealtimeProvider({ children }: { children: ReactNode }) {

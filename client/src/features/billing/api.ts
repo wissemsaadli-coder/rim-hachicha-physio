@@ -120,7 +120,7 @@ export function useUpdateClinicDetails() {
   return useMutation({
     mutationFn: (input: Partial<ClinicDetailsInput>) => api.put<{ settings: ClinicSettings }>('/settings/clinic', input),
     onSuccess: (r) => {
-      qc.setQueryData(['settings'], r.settings);
+      qc.setQueryData<ClinicSettings>(['settings'], (old) => ({ ...r.settings, messaging: old?.messaging }));
       void qc.invalidateQueries({ queryKey: invoiceKeys.all });
     },
   });

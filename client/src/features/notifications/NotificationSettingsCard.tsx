@@ -12,6 +12,7 @@ import { errorMessage } from '../../lib/errors';
 import { playChime } from '../../lib/sound';
 import type { NotificationSettings, NotificationType, User } from '../../lib/types';
 import { useRealtime } from '../realtime/context';
+import { useSettings } from '../schedule/api';
 import { notificationTypesFor } from './describe';
 
 const DEFAULTS: NotificationSettings = { sound: true, desktop: false, mutedTypes: [] };
@@ -28,10 +29,14 @@ export function NotificationSettingsCard() {
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [permission, setPermission] = useState(desktopSupport);
+  const { data: clinic } = useSettings();
   if (!user) return null;
 
   const settings = { ...DEFAULTS, ...user.notificationSettings };
   const types = notificationTypesFor(user.role, can('appointments.write'));
+  // Only channels the clinic has switched on, and only where this person can be reached.
+  const offerEmail = Boolean(clinic?.messaging?.email && user.email);
+  const offerWhatsapp = Boolean(clinic?.messaging?.whatsapp && user.role === 'client' && user.phone);
 
   const save = async (patch: Partial<NotificationSettings>) => {
     setError(null);
@@ -92,6 +97,32 @@ export function NotificationSettingsCard() {
           />
           {permission === 'denied' && <Alert variant="info">{t('notifications.settings.desktopBlocked')}</Alert>}
         </div>
+
+        {(offerEmail || offerWhatsapp) && (
+          <fieldset>
+            <legend className="mb-2 text-sm font-medium text-slate-900">{t('notifications.settings.outside')}</legend>
+            <div className="space-y-2">
+              {offerEmail && (
+                <Checkbox
+                  label={t('notifications.settings.email')}
+                  description={t(user.role === 'client' ? 'notifications.settings.emailHelpClient' : 'notifications.settings.emailHelpTeam', { email: `\u2066${user.email}\u2069` })}
+                  checked={settings.email !== false}
+                  disabled={saving}
+                  onChange={(e) => void save({ email: e.target.checked })}
+                />
+              )}
+              {offerWhatsapp && (
+                <Checkbox
+                  label={t('notifications.settings.whatsapp')}
+                  description={t('notifications.settings.whatsappHelp', { phone: `\u2066${user.phone}\u2069` })}
+                  checked={settings.whatsapp !== false}
+                  disabled={saving}
+                  onChange={(e) => void save({ whatsapp: e.target.checked })}
+                />
+              )}
+            </div>
+          </fieldset>
+        )}
 
         {types.length > 0 && (
           <fieldset>

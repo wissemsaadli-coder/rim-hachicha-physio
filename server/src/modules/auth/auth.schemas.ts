@@ -27,6 +27,8 @@ export const updateMeSchema = z
         sound: z.boolean().optional(),
         desktop: z.boolean().optional(),
         mutedTypes: z.array(z.enum(NOTIFICATION_TYPES)).max(NOTIFICATION_TYPES.length).optional(),
+        email: z.boolean().optional(),
+        whatsapp: z.boolean().optional(),
       })
       .strict()
       .optional(),

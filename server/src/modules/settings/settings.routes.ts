@@ -6,6 +6,8 @@ import { getValidated, validate } from '../../middleware/validate.js';
 import { ClinicSettings, getClinicSettings } from '../../models/ClinicSettings.js';
 import { audit } from '../../utils/audit.js';
 import { realtime } from '../../realtime/realtime.js';
+import { getMessagingSettings } from '../../models/MessagingSettings.js';
+import { readyChannels } from '../messaging/messaging.service.js';
 
 export const settingsRouter = Router();
 
@@ -37,7 +39,9 @@ const updateClinicSchema = z
   .strict();
 
 settingsRouter.get('/', authenticate, async (_req, res) => {
-  res.json({ settings: await getClinicSettings() });
+  const [settings, messaging] = await Promise.all([getClinicSettings(), getMessagingSettings(true)]);
+  // Which outside channels work, so the account page offers only those. Nothing else about them.
+  res.json({ settings, messaging: readyChannels(messaging) });
 });
 
 settingsRouter.put(

@@ -18,6 +18,10 @@ export interface NotificationSettings {
   desktop: boolean;
   /** Kinds of notification the person does not want at all. */
   mutedTypes: NotificationType[];
+  /** Also receive messages by email, when the clinic has set it up. */
+  email: boolean;
+  /** Also receive messages on WhatsApp (patients), when the clinic has set it up. */
+  whatsapp: boolean;
 }
 
 export interface IUser {
@@ -80,6 +84,8 @@ const userSchema = new Schema<IUser, UserModel, IUserMethods>(
           sound: { type: Boolean, default: true },
           desktop: { type: Boolean, default: false },
           mutedTypes: { type: [{ type: String, enum: NOTIFICATION_TYPES }], default: [] },
+          email: { type: Boolean, default: true },
+          whatsapp: { type: Boolean, default: true },
         },
         { _id: false },
       ),

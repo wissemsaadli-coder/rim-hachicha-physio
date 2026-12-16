@@ -111,7 +111,7 @@ describe('real-time updates', () => {
     await AvailabilityRule.create({ weekdays: [1, 2, 3, 4, 5, 6, 7], startTime: '15:00', isActive: true });
     const admin = await signIn({ role: 'admin' });
     const settings = await admin.agent.patch('/api/auth/me').send({ notificationSettings: { mutedTypes: ['appointment.requested'], sound: false } });
-    expect(settings.body.user.notificationSettings).toEqual({ sound: false, desktop: false, mutedTypes: ['appointment.requested'] });
+    expect(settings.body.user.notificationSettings).toEqual({ sound: false, desktop: false, mutedTypes: ['appointment.requested'], email: true, whatsapp: true });
     const events = record(await open(admin.cookie));
     const patient = await signIn();
     await patient.agent.post('/api/appointments/requests').send({ start: tomorrowAt('15:00') });

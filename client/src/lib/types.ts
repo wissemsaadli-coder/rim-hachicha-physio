@@ -40,6 +40,10 @@ export interface NotificationSettings {
   sound: boolean;
   desktop: boolean;
   mutedTypes: NotificationType[];
+  /** Messages by email, when the clinic has email switched on. */
+  email?: boolean;
+  /** Messages on WhatsApp, when the clinic has WhatsApp switched on. */
+  whatsapp?: boolean;
 }
 
 export interface Paginated<T> {
@@ -65,6 +69,8 @@ export interface ClinicSettings {
   clinicPhone?: string;
   clinicEmail?: string;
   taxId?: string;
+  /** Which outside channels the clinic currently sends on. */
+  messaging?: { email: boolean; whatsapp: boolean };
 }
 
 export interface AvailabilityRule {

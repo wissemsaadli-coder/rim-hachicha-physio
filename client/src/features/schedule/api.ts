@@ -13,7 +13,10 @@ export const scheduleKeys = {
 export function useSettings() {
   return useQuery({
     queryKey: scheduleKeys.settings,
-    queryFn: () => api.get<{ settings: ClinicSettings }>('/settings').then((r) => r.settings),
+    queryFn: () =>
+      api
+        .get<{ settings: ClinicSettings; messaging?: ClinicSettings['messaging'] }>('/settings')
+        .then((r) => ({ ...r.settings, messaging: r.messaging })),
     staleTime: 10 * 60 * 1000,
   });
 }
@@ -23,7 +26,8 @@ export function useUpdateSettings() {
   return useMutation({
     mutationFn: (input: Partial<ClinicSettings>) => api.put<{ settings: ClinicSettings }>('/settings', input),
     onSuccess: (r) => {
-      qc.setQueryData(scheduleKeys.settings, r.settings);
+      // The update response has no messaging status: keep the one already known.
+      qc.setQueryData<ClinicSettings>(scheduleKeys.settings, (old) => ({ ...r.settings, messaging: old?.messaging }));
       void qc.invalidateQueries({ queryKey: ['schedule'] });
     },
   });

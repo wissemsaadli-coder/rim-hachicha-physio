@@ -25,6 +25,8 @@ export const apiEnv = {
   CORS_ORIGINS: BASE_URL,
   CLINIC_TIMEZONE: 'Africa/Tunis',
   LOG_LEVEL: 'warn',
+  // Nothing leaves the test run: messages are queued but never sent.
+  MESSAGING_WORKER: 'false',
   SEED_ADMIN_EMAIL: ADMIN.email,
   SEED_ADMIN_PASSWORD: ADMIN.initialPassword,
 };

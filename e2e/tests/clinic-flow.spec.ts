@@ -128,6 +128,34 @@ test('from a booking request to a paid bill', async ({ browser }) => {
     }
   });
 
+  await test.step('Rim connects the clinic Gmail and the patient can choose email messages', async () => {
+    await admin.goto('/app');
+    await admin.getByRole('link', { name: 'Messages et rappels' }).first().click();
+    const gmail = admin.locator('div.rounded-2xl').filter({ has: admin.getByRole('heading', { name: 'E-mail (Gmail)' }) }).last();
+    await gmail.getByLabel('Adresse Gmail').fill('cabinet.e2e@gmail.com');
+    await gmail.getByLabel(/Mot de passe d'application/).fill('abcd efgh ijkl mnop');
+    await gmail.getByLabel(/^Envoyer les e-mails/).check();
+    await gmail.getByRole('button', { name: 'Enregistrer' }).click();
+    await expect(gmail.getByText('Réglages enregistrés.')).toBeVisible();
+    await expect(gmail.getByText('Activé', { exact: true })).toBeVisible();
+    // The password is kept on the server and never comes back.
+    await admin.reload();
+    await expect(gmail.getByLabel(/Mot de passe d'application/)).toHaveValue('');
+    const saved = await api<{ settings: { email: Record<string, unknown> } }>(admin.request, 'GET', '/messaging/settings');
+    expect(saved.settings.email).toEqual({ enabled: true, gmailAddress: 'cabinet.e2e@gmail.com', senderName: '', appPasswordSet: true });
+
+    await patient.goto('/app/account');
+    const byEmail = patient.getByLabel(/^Par e-mail/);
+    await expect(byEmail).toBeChecked();
+    // The box follows the saved value, so it changes once the server has answered.
+    await byEmail.click();
+    await expect(byEmail).not.toBeChecked();
+    await patient.reload();
+    await expect(patient.getByLabel(/^Par e-mail/)).not.toBeChecked();
+    // Only the admin manages the clinic's accounts.
+    expect((await patient.request.get('/api/messaging/settings')).status()).toBe(403);
+  });
+
   await test.step('the patient cannot reach team pages or other patients’ data', async () => {
     await patient.goto('/app/clients');
     await expect(patient).not.toHaveURL(/\/app\/clients/);
@@ -141,7 +169,7 @@ test('from a booking request to a paid bill', async ({ browser }) => {
   });
 
   await test.step('team screens pass the accessibility checks', async () => {
-    for (const path of ['/app', '/app/agenda', '/app/schedule', '/app/clients', `/app/clients/${patientId}`, '/app/billing', '/app/content', '/app/content/new', '/app/media', '/app/team', '/app/activity', '/app/account']) {
+    for (const path of ['/app', '/app/agenda', '/app/schedule', '/app/clients', `/app/clients/${patientId}`, '/app/billing', '/app/content', '/app/content/new', '/app/media', '/app/team', '/app/messages', '/app/activity', '/app/account']) {
       await admin.goto(path);
       await expect(admin.getByRole('heading', { level: 1 })).toBeVisible();
       await admin.waitForLoadState('networkidle');

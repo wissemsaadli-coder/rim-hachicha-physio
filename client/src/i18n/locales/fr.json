@@ -54,7 +54,8 @@
     "contact": "Contact",
     "content": "Site web",
     "footerNavigation": "Liens du site",
-    "activity": "Journal d'activité"
+    "activity": "Journal d'activité",
+    "messages": "Messages et rappels"
   },
   "roles": {
     "admin": "Administratrice",
@@ -120,7 +121,12 @@
     "INVALID_SLUG": "Lettres minuscules, chiffres et tirets uniquement",
     "IMAGE_REQUIRED": "Choisissez une image",
     "VIDEO_REQUIRED": "Choisissez une vidéo",
-    "URL_OR_FILE": "Indiquez un lien ou un fichier"
+    "URL_OR_FILE": "Indiquez un lien ou un fichier",
+    "INVALID_TEMPLATE_NAME": "Minuscules, chiffres et _ uniquement, comme dans WhatsApp Manager.",
+    "INVALID_LANGUAGE_CODE": "Code de langue WhatsApp, par ex. fr, ar ou en_US.",
+    "INVALID_PHONE_NUMBER_ID": "Chiffres uniquement : l'identifiant affiché par Meta, pas le numéro de téléphone.",
+    "INVALID_API_VERSION": "Format attendu : v26.0.",
+    "INVALID_COUNTRY_CODE": "Chiffres uniquement, par ex. 216."
   },
   "errors": {
     "GENERIC": "Une erreur est survenue. Veuillez réessayer.",
@@ -187,7 +193,20 @@
     "UPLOAD_FAILED": "L’envoi du fichier a échoué. Réessayez.",
     "MEDIA_IN_USE": "Ce fichier est utilisé sur une page : retirez-le d’abord de la page.",
     "MEDIA_NOT_FOUND": "Fichier introuvable.",
-    "PAGE_NOT_FOUND": "Page introuvable."
+    "PAGE_NOT_FOUND": "Page introuvable.",
+    "INVALID_EMAIL": "Saisissez une adresse e-mail valide.",
+    "INVALID_PHONE": "Ce numéro de téléphone n'est pas valide.",
+    "EMAIL_SETTINGS_INCOMPLETE": "Pour activer l'e-mail, renseignez l'adresse Gmail et le mot de passe d'application.",
+    "WHATSAPP_SETTINGS_INCOMPLETE": "Pour activer WhatsApp, renseignez l'identifiant du numéro et le jeton d'accès.",
+    "EMAIL_AUTH_FAILED": "Gmail a refusé la connexion. Vérifiez l'adresse et le mot de passe d'application.",
+    "EMAIL_SEND_FAILED": "Gmail n'a pas pu envoyer le message.",
+    "EMAIL_NOT_CONFIGURED": "Enregistrez d'abord l'adresse Gmail et le mot de passe d'application.",
+    "WHATSAPP_AUTH_FAILED": "Meta a refusé le jeton d'accès. Vérifiez le jeton et l'identifiant du numéro.",
+    "WHATSAPP_SEND_FAILED": "WhatsApp n'a pas pu envoyer le message.",
+    "WHATSAPP_NOT_CONFIGURED": "Enregistrez d'abord l'identifiant du numéro et le jeton d'accès.",
+    "WHATSAPP_TEMPLATE_MISSING": "Indiquez d'abord le modèle WhatsApp du rappel.",
+    "MESSAGE_NOT_RETRYABLE": "Ce message ne peut plus être renvoyé.",
+    "SEND_FAILED": "L'envoi a échoué."
   },
   "home": {
     "heroEyebrow": "Cabinet de kinésithérapie",
@@ -455,7 +474,13 @@
         "appointment.declined": "Demande refusée",
         "appointment.booked": "Rendez-vous réservé par le cabinet",
         "appointment.cancelled_by_clinic": "Rendez-vous annulé par le cabinet"
-      }
+      },
+      "outside": "Messages en dehors de l'application",
+      "email": "Par e-mail",
+      "emailHelpClient": "Confirmations, changements et rappels de rendez-vous à {{email}}.",
+      "emailHelpTeam": "Nouvelles demandes et annulations des patients à {{email}}.",
+      "whatsapp": "Sur WhatsApp",
+      "whatsappHelp": "Confirmations, changements et rappels de rendez-vous au {{phone}}."
     }
   },
   "treatment": {
@@ -847,7 +872,143 @@
       "content_page_updated": "Page « {{slug}} » modifiée",
       "content_page_deleted": "Page « {{slug}} » supprimée",
       "media_uploaded": "Image ou vidéo ajoutée",
-      "media_deleted": "Image ou vidéo supprimée"
+      "media_deleted": "Image ou vidéo supprimée",
+      "settings_messaging_updated": "Réglages des messages modifiés",
+      "settings_message_retried": "Message renvoyé"
+    }
+  },
+  "messaging": {
+    "title": "Messages et rappels",
+    "intro": "Les e-mails et messages WhatsApp envoyés aux patients et à l'équipe au nom du cabinet.",
+    "noneOn": "Aucun canal n'est activé : seules les notifications dans l'application sont envoyées.",
+    "appUrlHint": "Les liens des messages mènent à {{url}}. Une fois le site en ligne, indiquez son adresse publique (PUBLIC_APP_URL) sur le serveur.",
+    "statusOn": "Activé",
+    "statusOff": "Désactivé",
+    "saved": "Réglages enregistrés.",
+    "secretSaved": "Enregistré",
+    "secretRemoving": "Sera supprimé",
+    "secretKeep": "Laisser vide pour garder la valeur enregistrée",
+    "secretRemove": "Supprimer la valeur enregistrée",
+    "secretUndoRemove": "Garder la valeur enregistrée",
+    "channels": {
+      "email": "E-mail",
+      "whatsapp": "WhatsApp"
+    },
+    "languages": {
+      "fr": "Français",
+      "ar": "Arabe",
+      "en": "Anglais"
+    },
+    "events": {
+      "appointment_reminder": "Rappel avant la séance",
+      "appointment_approved": "Demande acceptée",
+      "appointment_declined": "Demande refusée",
+      "appointment_booked": "Rendez-vous réservé par le cabinet",
+      "appointment_cancelled_by_clinic": "Rendez-vous annulé par le cabinet",
+      "appointment_requested": "Nouvelle demande d'un patient",
+      "appointment_cancelled_by_patient": "Annulation par un patient",
+      "test": "Message de test"
+    },
+    "eventHelp": {
+      "appointment_reminder": "Envoyé au patient avant chaque séance confirmée.",
+      "appointment_approved": "Le patient apprend que sa demande est confirmée.",
+      "appointment_declined": "Le patient peut choisir un autre créneau.",
+      "appointment_booked": "Quand l'équipe réserve une séance pour le patient.",
+      "appointment_cancelled_by_clinic": "Le patient est prévenu sans délai.",
+      "appointment_requested": "E-mail à l'équipe qui valide les demandes.",
+      "appointment_cancelled_by_patient": "E-mail à l'équipe qui gère l'agenda."
+    },
+    "statuses": {
+      "queued": "En attente",
+      "sending": "En cours",
+      "sent": "Envoyé",
+      "failed": "Échec",
+      "skipped": "Annulé"
+    },
+    "email": {
+      "title": "E-mail (Gmail)",
+      "intro": "Les e-mails partent du compte Gmail du cabinet.",
+      "howTo": "Comment obtenir un mot de passe d'application Gmail",
+      "step1": "Connectez-vous au compte Gmail du cabinet et activez la validation en deux étapes (Compte Google > Sécurité).",
+      "step2": "Ouvrez la page <a>Mots de passe des applications</a> et créez-en un, par exemple « Site du cabinet ».",
+      "step3": "Copiez les 16 caractères affichés et collez-les ci-dessous (les espaces sont ignorés).",
+      "step4": "Enregistrez, envoyez un e-mail de test, puis activez l'envoi.",
+      "limits": "Gmail limite l'envoi à environ 500 e-mails par jour (2 000 avec Google Workspace). Si le mot de passe du compte change, Google supprime les mots de passe d'application : il faudra en créer un nouveau.",
+      "address": "Adresse Gmail",
+      "senderName": "Nom de l'expéditeur",
+      "senderNameHint": "Ce que voient les patients, par ex. « Cabinet Rim Hachicha ».",
+      "appPassword": "Mot de passe d'application",
+      "appPasswordHint": "Jamais réaffiché. Il est chiffré dans la base de données.",
+      "enable": "Envoyer les e-mails",
+      "enableHelp": "Patients et équipe reçoivent les messages choisis plus bas, sauf s'ils les ont désactivés dans leur compte."
+    },
+    "whatsapp": {
+      "title": "WhatsApp Business",
+      "intro": "Via l'API WhatsApp Cloud de Meta, depuis le numéro professionnel du cabinet.",
+      "howTo": "Comment configurer WhatsApp Business",
+      "step1": "Créez une application Meta de type « Business » et ajoutez-y WhatsApp (<a>guide de Meta</a>).",
+      "step2": "Ajoutez et vérifiez le numéro du cabinet, puis copiez son « Phone number ID ».",
+      "step3": "Dans Meta Business Suite, créez un utilisateur système avec les droits whatsapp_business_messaging et générez un jeton permanent.",
+      "step4": "Dans <a>WhatsApp Manager</a>, créez un modèle de catégorie « Utilité » par message ci-dessous, en Français, Arabe et Anglais, avec les variables nommées {{vars}}. Les textes proposés peuvent être copiés tels quels.",
+      "step5": "Une fois les modèles approuvés par Meta, saisissez leurs noms, enregistrez et envoyez un test.",
+      "rules": "WhatsApp n'autorise que des modèles approuvés pour écrire en premier à un patient. Seuls les patients qui ont un numéro de téléphone reçoivent ces messages ; l'équipe est prévenue par e-mail.",
+      "phoneNumberId": "Identifiant du numéro (Phone number ID)",
+      "phoneNumberIdHint": "Un nombre d'environ 15 chiffres, pas le numéro de téléphone.",
+      "countryCode": "Indicatif par défaut",
+      "countryCodeHint": "Ajouté aux numéros saisis sans indicatif.",
+      "apiVersion": "Version de l'API",
+      "apiVersionHint": "À changer seulement si Meta l'annonce.",
+      "accessToken": "Jeton d'accès permanent",
+      "accessTokenHint": "Jamais réaffiché. Il est chiffré dans la base de données.",
+      "templates": "Modèles de messages",
+      "templatesHelp": "Le nom exact de chaque modèle approuvé dans WhatsApp Manager. Un message sans modèle n'est pas envoyé sur WhatsApp.",
+      "showSuggested": "Voir le texte proposé",
+      "useSuggestedNames": "Remplir avec les noms proposés",
+      "languageCodes": "Langues des modèles",
+      "languageCodesHelp": "Le code de langue choisi dans WhatsApp Manager pour chaque version. Chaque patient reçoit la version de sa langue.",
+      "enable": "Envoyer les messages WhatsApp",
+      "enableHelp": "Les patients reçoivent les messages choisis plus bas, sauf s'ils les ont désactivés dans leur compte.",
+      "missingTemplates": "Pas de modèle pour : {{events}}. Ces messages ne partiront que par e-mail."
+    },
+    "reminders": {
+      "title": "Rappels et messages envoyés",
+      "intro": "Ce qui déclenche un message, sur tous les canaux activés.",
+      "enable": "Rappeler chaque séance confirmée",
+      "enableHelp": "Une seule fois par séance. Pas de rappel pour une séance réservée quelques heures avant.",
+      "when": "Envoyer le rappel",
+      "hoursBefore_one": "{{count}} heure avant",
+      "hoursBefore_other": "{{count}} heures avant",
+      "toPatients": "Aux patients",
+      "toTeam": "À l'équipe",
+      "toTeamHelp": "Par e-mail, aux personnes qui peuvent gérer les rendez-vous."
+    },
+    "test": {
+      "title": "Envoyer un test",
+      "help_email": "Envoie un vrai e-mail avec les réglages enregistrés.",
+      "help_whatsapp": "Envoie le modèle du rappel avec les réglages enregistrés. Le numéro doit avoir WhatsApp.",
+      "toEmail": "Adresse de test",
+      "toPhone": "Numéro de test",
+      "language": "Langue",
+      "send": "Envoyer",
+      "sent_email": "E-mail de test envoyé à {{to}}. Vérifiez la boîte de réception (et les spams).",
+      "sent_whatsapp": "Message de test envoyé au {{to}}.",
+      "needsSaved": "Enregistrez d'abord les identifiants pour pouvoir tester.",
+      "needsReminderTemplate": "Indiquez et enregistrez le modèle du rappel pour pouvoir tester.",
+      "unsaved": "Enregistrez vos modifications avant de tester."
+    },
+    "log": {
+      "title": "Historique d'envoi",
+      "intro": "Chaque message envoyé ou tenté. Les échecs temporaires sont réessayés automatiquement.",
+      "last30_sent": "Envoyés (30 jours)",
+      "last30_queued": "En attente",
+      "last30_failed": "Échecs (30 jours)",
+      "status": "Statut",
+      "channel": "Canal",
+      "empty": "Aucun message envoyé pour l'instant.",
+      "retry": "Renvoyer",
+      "attempts_one": "{{count}} tentative sur {{max}}",
+      "attempts_other": "{{count}} tentatives sur {{max}}",
+      "nextAttempt": "Nouvel essai à {{time}}"
     }
   }
 }

@@ -51,6 +51,8 @@ authRouter.patch('/me', authenticate, validate({ body: updateMeSchema }), async 
     if (ns.sound !== undefined) user.set('notificationSettings.sound', ns.sound);
     if (ns.desktop !== undefined) user.set('notificationSettings.desktop', ns.desktop);
     if (ns.mutedTypes) user.set('notificationSettings.mutedTypes', [...new Set(ns.mutedTypes)]);
+    if (ns.email !== undefined) user.set('notificationSettings.email', ns.email);
+    if (ns.whatsapp !== undefined) user.set('notificationSettings.whatsapp', ns.whatsapp);
   }
   await user.save();
   res.json({ user: serializeSessionUser(user) });
