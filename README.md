@@ -140,6 +140,8 @@ Run `npx playwright install chromium` once in `e2e/` first. Set `E2E_MONGODB_URI
 - Strict input validation with zod (unknown fields rejected), so query values are always plain strings and numbers (no NoSQL operator injection), escaped search regexes, 100 kB body limit.
 - Helmet security headers, no stack traces in responses, sensitive fields redacted from logs, and an audit log of security events (sign-ins, lockouts, account changes, password resets).
 - Uploads: type detected from the file's content (no SVG or HTML), size limits enforced while streaming, safe download names, and files served with `nosniff` and a `default-src 'none'` content security policy.
+- In production the API refuses to start with the example secrets from `.env.example`, a missing `MESSAGING_ENCRYPTION_KEY`, or one equal to a JWT secret. It warns when `TRUST_PROXY` is 0: behind a reverse proxy, set it to the number of proxies (usually 1), otherwise every visitor shares the proxy's address for rate limits.
+- A locked account (5 wrong passwords) only says it is locked to someone who gives the right password; anyone else gets the usual "wrong identifier or password", so lockouts never reveal which accounts exist.
 - Gmail and WhatsApp credentials are encrypted at rest with a key from `MESSAGING_ENCRYPTION_KEY` and never returned by the API.
 - CI fails if a runtime dependency has a known high or critical vulnerability (`npm audit`).
 - When deploying the web app, serve it with a content security policy that allows `frame-src https://www.youtube-nocookie.com https://player.vimeo.com` for the video players.

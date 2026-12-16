@@ -18,13 +18,13 @@ import { BarChart } from './BarChart';
 function Tile({ label, value, hint, to, icon: Icon, tone = 'brand' }: { label: string; value: ReactNode; hint?: ReactNode; to: string; icon: typeof Users; tone?: 'brand' | 'red' }) {
   return (
     <Link to={to} className="block rounded-2xl focus-visible:outline-2">
-      <Card className="flex h-full items-start gap-4 p-5 transition hover:shadow-md">
+      <Card className="flex h-full flex-col items-start gap-3 p-4 transition hover:shadow-md sm:flex-row sm:gap-4 sm:p-5">
         <span className={tone === 'red' ? 'flex size-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-700' : 'flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700'}>
           <Icon className="size-5" aria-hidden />
         </span>
         <div className="min-w-0">
           <p className="text-sm text-slate-500">{label}</p>
-          <p className="text-xl font-bold tabular-nums break-words text-slate-900 sm:text-2xl">{value}</p>
+          <p className="text-lg font-bold tabular-nums break-words text-slate-900 sm:text-2xl">{value}</p>
           {hint && <p className="mt-0.5 text-xs text-slate-500">{hint}</p>}
         </div>
       </Card>
@@ -149,7 +149,7 @@ export function ClinicDashboard({ months, onMonthsChange }: { months: Months; on
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 2xl:grid-cols-4">
         {appointments && (
           <>
             <Tile label={t('stats.todayTile')} value={appointments.today.length} to="/app/agenda" icon={CalendarCheck} />

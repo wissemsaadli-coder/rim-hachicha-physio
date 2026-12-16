@@ -51,11 +51,14 @@ export async function login(
     throw AppError.unauthorized('INVALID_CREDENTIALS');
   }
 
-  if (user.isLocked()) {
-    throw new AppError(423, 'ACCOUNT_LOCKED');
-  }
-
   const valid = await user.verifyPassword(password);
+  // A locked account says so only to someone who knows its password: to anyone
+  // else it answers like an unknown account, so a lockout never confirms that
+  // an account exists. Wrong attempts while locked do not extend the lock.
+  if (user.isLocked()) {
+    if (valid) throw new AppError(423, 'ACCOUNT_LOCKED');
+    throw AppError.unauthorized('INVALID_CREDENTIALS');
+  }
   if (!valid) {
     user.failedLoginAttempts = (user.failedLoginAttempts ?? 0) + 1;
     if (user.failedLoginAttempts >= MAX_FAILED_LOGINS) {
@@ -143,6 +146,13 @@ export async function logout(presented: string | undefined): Promise<void> {
 }
 
 /** Invalidates every access and refresh token of a user. */
+/** Whether the session behind this refresh token was started with "remember me". */
+export async function isRemembered(presented: string | undefined): Promise<boolean> {
+  if (!presented) return false;
+  const stored = await RefreshToken.findOne({ tokenHash: sha256(presented) }).select('rememberMe');
+  return Boolean(stored?.rememberMe);
+}
+
 export async function revokeAllSessions(userId: Types.ObjectId | string): Promise<void> {
   await RefreshToken.updateMany({ user: userId, revokedAt: null }, { revokedAt: new Date() });
   await User.updateOne({ _id: userId }, { $inc: { tokenVersion: 1 } });
@@ -154,6 +164,7 @@ export async function changePassword(
   user: UserDocument,
   currentPassword: string,
   newPassword: string,
+  rememberMe = false,
 ): Promise<IssuedTokens> {
   const withHash = await User.findById(user._id).select('+passwordHash +tokenVersion');
   if (!withHash) throw AppError.unauthorized();
@@ -166,7 +177,7 @@ export async function changePassword(
   await revokeAllSessions(withHash._id);
   await audit(req, { action: 'auth.password_changed', actor: withHash._id });
 
-  // Keep the current device signed in with fresh tokens.
+  // Keep the current device signed in with fresh tokens, remembered as before.
   const fresh = await User.findById(withHash._id).select('+tokenVersion');
-  return issueTokens(req, fresh!, false, randomUUID());
+  return issueTokens(req, fresh!, rememberMe, randomUUID());
 }

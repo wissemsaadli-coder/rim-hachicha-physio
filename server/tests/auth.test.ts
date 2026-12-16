@@ -50,6 +50,17 @@ describe('POST /api/auth/login', () => {
     expect(res.body.error.code).toBe('ACCOUNT_LOCKED');
   });
 
+  it('does not reveal a locked account to someone without its password', async () => {
+    await createUser({ email: 'locked@example.com' });
+    for (let i = 0; i < 5; i++) {
+      await agent().post('/api/auth/login').send({ identifier: 'locked@example.com', password: 'wrong-pass-1' });
+    }
+    const locked = await agent().post('/api/auth/login').send({ identifier: 'locked@example.com', password: 'wrong-pass-1' });
+    const unknown = await agent().post('/api/auth/login').send({ identifier: 'nobody@example.com', password: 'wrong-pass-1' });
+    expect(locked.status).toBe(401);
+    expect(locked.body).toEqual(unknown.body);
+  });
+
   it('refuses deactivated accounts', async () => {
     await createUser({ email: 'off@example.com', isActive: false });
     const res = await agent().post('/api/auth/login').send({ identifier: 'off@example.com', password: PASSWORD });
@@ -180,6 +191,22 @@ describe('password change', () => {
     expect((await laptop.get('/api/auth/me')).status).toBe(200);
     expect((await phone.get('/api/auth/me')).status).toBe(401);
     expect((await phone.post('/api/auth/refresh')).status).toBe(401);
+  });
+
+  it('keeps "remember me" after a password change', async () => {
+    await createUser({ email: 'remember@example.com' });
+    const remembered = agent();
+    await remembered.post('/api/auth/login').send({ identifier: 'remember@example.com', password: PASSWORD, rememberMe: true });
+    const res = await remembered.post('/api/auth/change-password').send({ currentPassword: PASSWORD, newPassword: 'Brand-new-pass-42' });
+    expect(res.status).toBe(204);
+    const refresh = (res.headers['set-cookie'] as unknown as string[]).find((c) => c.startsWith('refresh_token='))!;
+    expect(refresh).toMatch(/Expires=/);
+
+    const session = agent();
+    await session.post('/api/auth/login').send({ identifier: 'remember@example.com', password: 'Brand-new-pass-42' });
+    const again = await session.post('/api/auth/change-password').send({ currentPassword: 'Brand-new-pass-42', newPassword: 'Another-pass-43' });
+    const sessionCookie = (again.headers['set-cookie'] as unknown as string[]).find((c) => c.startsWith('refresh_token='))!;
+    expect(sessionCookie).not.toMatch(/Expires=/);
   });
 });
 

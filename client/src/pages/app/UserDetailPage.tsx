@@ -15,6 +15,7 @@ import { UserFormModal } from '../../features/users/UserFormModal';
 import { useResetPassword, useUpdateUser, useUser } from '../../features/users/api';
 import { errorMessage } from '../../lib/errors';
 import { formatDate, formatDateTime, fullName, initials } from '../../lib/format';
+import { useDocumentTitle } from '../../lib/useDocumentTitle';
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -39,6 +40,7 @@ export function UserDetailPage({ role }: { role: 'client' | 'staff' }) {
 
   const backTo = role === 'client' ? '/app/clients' : '/app/team';
   const canWrite = role === 'client' ? can('patients.write') : me?.role === 'admin';
+  useDocumentTitle(user ? fullName(user) : undefined);
 
   if (isLoading) return <PageLoader />;
   if (isError || !user) return <Alert variant="error">{errorMessage(t, error)}</Alert>;

@@ -44,10 +44,26 @@ function loadEnv(): Env {
   if (parsed.data.JWT_ACCESS_SECRET === parsed.data.JWT_REFRESH_SECRET) {
     throw new Error('JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be different');
   }
-  if (parsed.data.NODE_ENV === 'production' && !parsed.data.MESSAGING_ENCRYPTION_KEY) {
-    throw new Error('MESSAGING_ENCRYPTION_KEY is required in production');
-  }
+  const problems = productionProblems(parsed.data);
+  if (problems.length) throw new Error(`Invalid production configuration:\n${problems.map((p) => `  - ${p}`).join('\n')}`);
   return parsed.data;
+}
+
+/** The example values from .env.example, which must never protect real data. */
+const PLACEHOLDER = /change-me|changeme|example|secret-here/i;
+
+/** What a production server must not start with. Empty outside production. */
+export function productionProblems(e: Env): string[] {
+  if (e.NODE_ENV !== 'production') return [];
+  const problems: string[] = [];
+  if (!e.MESSAGING_ENCRYPTION_KEY) problems.push('MESSAGING_ENCRYPTION_KEY is required in production');
+  for (const key of ['JWT_ACCESS_SECRET', 'JWT_REFRESH_SECRET', 'MESSAGING_ENCRYPTION_KEY'] as const) {
+    if (e[key] && PLACEHOLDER.test(e[key])) problems.push(`${key} still holds the example value: generate a new random one`);
+  }
+  if (e.MESSAGING_ENCRYPTION_KEY && [e.JWT_ACCESS_SECRET, e.JWT_REFRESH_SECRET].includes(e.MESSAGING_ENCRYPTION_KEY)) {
+    problems.push('MESSAGING_ENCRYPTION_KEY must differ from the JWT secrets');
+  }
+  return problems;
 }
 
 export const env = loadEnv();

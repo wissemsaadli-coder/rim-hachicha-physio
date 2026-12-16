@@ -56,6 +56,8 @@ const treatmentSessionSchema = new Schema<ITreatmentSession>(
 );
 
 treatmentSessionSchema.index({ patient: 1, date: -1 });
+// Dashboard counts sessions per month across all patients.
+treatmentSessionSchema.index({ date: -1 });
 treatmentSessionSchema.index({ plan: 1, date: 1 });
 // One session record per appointment.
 treatmentSessionSchema.index({ appointment: 1 }, { unique: true, partialFilterExpression: { appointment: { $type: 'objectId' } } });

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Logo } from '../../components/Logo';
 import { formatDay, fullName } from '../../lib/format';
+import { useDocumentTitle } from '../../lib/useDocumentTitle';
 import { formatMoney } from '../../lib/money';
 import type { Invoice, Issuer, PatientRef } from '../../lib/types';
 import { InvoiceStatusBadge } from './InvoiceStatusBadge';
@@ -17,6 +18,7 @@ export function InvoiceDocument({ invoice, issuer, patient }: Props) {
   const lang = i18n.language;
   const money = (m: number) => formatMoney(m, lang);
   const cancelled = invoice.status === 'cancelled';
+  useDocumentTitle(t('billing.invoiceNumber', { number: invoice.number }));
 
   return (
     <article className="print-area rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-10" aria-label={t('billing.invoiceNumber', { number: invoice.number })}>

@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
-import i18n from '../i18n';
+import i18n, { i18nReady } from '../i18n';
 import { fakeIo, sockets } from './fakeSocket';
 
 // No real socket in tests; see fakeSocket.ts.
@@ -17,6 +17,7 @@ HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
 };
 
 beforeEach(async () => {
+  await i18nReady;
   sockets.length = 0;
   localStorage.clear();
   await i18n.changeLanguage('fr');

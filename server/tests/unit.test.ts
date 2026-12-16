@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { productionProblems, type Env } from '../src/config/env.js';
 import { effectivePermissions, hasPermission } from '../src/config/permissions.js';
 import { generateTemporaryPassword } from '../src/utils/crypto.js';
 import { escapeRegex, passwordSchema, phoneSchema } from '../src/utils/validation.js';
@@ -33,5 +34,30 @@ describe('validation helpers', () => {
       expect(passwordSchema.safeParse(pw).success).toBe(true);
       expect(pw).not.toMatch(/[0O1lI]/);
     }
+  });
+});
+
+describe('production configuration', () => {
+  const base = {
+    NODE_ENV: 'production',
+    JWT_ACCESS_SECRET: 'Qm9vT0xxkT1Zr5c2a8p0f3w9yUeJ7sLhGvNdBtRiYoPa',
+    JWT_REFRESH_SECRET: 'Zt4Lm8Qp2Vx6Nc1Rb5Hy9Kd3Fs7Gw0JaEuTiOoPlMnBv',
+    MESSAGING_ENCRYPTION_KEY: 'Xr3Ty7Ui1Op5As9Df2Gh6Jk0Lz4Xc8Vb3Nm7Qw1Er5T',
+  } as Env;
+
+  it('accepts real random secrets', () => {
+    expect(productionProblems(base)).toEqual([]);
+  });
+
+  it('refuses the example secrets and a missing or reused encryption key', () => {
+    expect(productionProblems({ ...base, JWT_ACCESS_SECRET: 'change-me-to-a-long-random-string-at-least-32-chars' })).toEqual([
+      expect.stringContaining('JWT_ACCESS_SECRET still holds the example value'),
+    ]);
+    expect(productionProblems({ ...base, MESSAGING_ENCRYPTION_KEY: undefined })[0]).toMatch(/required in production/);
+    expect(productionProblems({ ...base, MESSAGING_ENCRYPTION_KEY: base.JWT_REFRESH_SECRET })[0]).toMatch(/must differ/);
+  });
+
+  it('checks nothing outside production', () => {
+    expect(productionProblems({ ...base, NODE_ENV: 'development', JWT_ACCESS_SECRET: 'change-me-please-change-me-please-123' })).toEqual([]);
   });
 });
