@@ -11,6 +11,8 @@ const SUMMARY = 'Renforcement du quadriceps, marche sans béquilles.';
  * side uses its own browser context, as two different people would.
  */
 test('from a booking request to a paid bill', async ({ browser }) => {
+  // One story across two browsers and a dozen screens: it needs more than the default minute on CI runners.
+  test.setTimeout(180_000);
   const adminContext = await browser.newContext();
   const admin = await adminContext.newPage();
   const patientContext = await browser.newContext();
