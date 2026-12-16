@@ -138,7 +138,7 @@ test('from a booking request to a paid bill', async ({ browser }) => {
     await gmail.getByLabel(/Mot de passe d'application/).fill('abcd efgh ijkl mnop');
     await gmail.getByLabel(/^Envoyer les e-mails/).check();
     await gmail.getByRole('button', { name: 'Enregistrer' }).click();
-    await expect(gmail.getByText('Réglages enregistrés.')).toBeVisible();
+    await expect(gmail.getByText('Réglages enregistrés.', { exact: true })).toBeVisible();
     await expect(gmail.getByText('Activé', { exact: true })).toBeVisible();
     // The password is kept on the server and never comes back.
     await admin.reload();
