@@ -64,6 +64,18 @@ All times are stored in UTC and shown in the clinic time zone (`Africa/Tunis` by
 - Charts are plain HTML and CSS (no chart library). Each bar group is reachable by keyboard and named for screen readers, and every chart can switch to a table of its numbers.
 - The activity log (`/app/activity`, permission `audit.read`) lists who did what and when: sign-ins and lockouts, appointments, sessions, bills and payments, accounts, schedule and website changes. It filters by type, author, dates and patient; each patient and team member file links to their own history. Entries record the patient concerned so a patient's history includes actions done on their file.
 
+## Email (Gmail) and WhatsApp messages
+
+The admin sets everything up on **Messages et rappels** (`/app/messages`); nothing about it lives in `.env`.
+
+- **What is sent.** Patients: a reminder before each confirmed session (24 h by default, 1 to 168 h), and a message when a request is accepted or declined, or when the clinic books or cancels for them. Team members who manage appointments: an email for each new request and each cancellation by a patient. Each event can be switched off, and each person can turn email or WhatsApp off on their account page (alongside the in-app notification choices, which also apply). Messages are written in the person's language (French, Arabic right to left, English).
+- **Gmail.** Turn on 2-Step Verification on the clinic's Google account, create an app password at <https://myaccount.google.com/apppasswords>, then enter the address and the 16-character password. Gmail allows about 500 messages a day (2,000 with Workspace). Changing the account password removes app passwords.
+- **WhatsApp.** Uses Meta's WhatsApp Cloud API: create a Business app with WhatsApp, verify the clinic's number and copy its *Phone number ID*, then create a system user token with `whatsapp_business_messaging`. Businesses may only start a conversation with an approved template, so create one *Utility* template per patient message in WhatsApp Manager, in `fr`, `ar` and `en`, with the named variables `{{patient_name}}`, `{{date}}`, `{{time}}` and `{{clinic_name}}`. The page shows a suggested text for each one, ready to copy, and the suggested names (`rappel_seance`, `rdv_confirme`, `rdv_refuse`, `rdv_reserve`, `rdv_annule`). Only patients with a phone number get WhatsApp messages; numbers without a country code get the default one (216).
+- **Testing.** Each channel has a *Send a test* button that uses the saved credentials, even before the channel is switched on, and shows Google's or Meta's own error when it fails.
+- **Delivery.** Messages go into a queue (`outboundmessages`) that a worker in the API process sends every 20 seconds. Temporary failures are retried after 1, 5, 30 and 120 minutes, five attempts in all; refused credentials or invalid numbers fail at once. Reminders for appointments cancelled in the meantime are dropped. The page lists every message with its status and error, and a failed one can be sent again. Records are kept for a year.
+- **Secrets.** The app password and the access token are encrypted (AES-256-GCM) before they are stored, are never sent back to the browser, and the activity log records only which settings changed. Set `MESSAGING_ENCRYPTION_KEY` (32+ random characters; required in production) and keep it: changing it makes the saved secrets unreadable, and they must be entered again.
+- **Environment.** `PUBLIC_APP_URL` is the site's public address used in links inside messages (defaults to the first `CORS_ORIGINS` entry). `MESSAGING_WORKER=false` stops sending from an instance (the end-to-end tests use it; with several API instances, run the worker on one).
+
 ## Project layout
 
 ```
@@ -128,6 +140,7 @@ Run `npx playwright install chromium` once in `e2e/` first. Set `E2E_MONGODB_URI
 - Strict input validation with zod (unknown fields rejected), so query values are always plain strings and numbers (no NoSQL operator injection), escaped search regexes, 100 kB body limit.
 - Helmet security headers, no stack traces in responses, sensitive fields redacted from logs, and an audit log of security events (sign-ins, lockouts, account changes, password resets).
 - Uploads: type detected from the file's content (no SVG or HTML), size limits enforced while streaming, safe download names, and files served with `nosniff` and a `default-src 'none'` content security policy.
+- Gmail and WhatsApp credentials are encrypted at rest with a key from `MESSAGING_ENCRYPTION_KEY` and never returned by the API.
 - CI fails if a runtime dependency has a known high or critical vulnerability (`npm audit`).
 - When deploying the web app, serve it with a content security policy that allows `frame-src https://www.youtube-nocookie.com https://player.vimeo.com` for the video players.
 

@@ -27,6 +27,7 @@ const InvoicePage = lazy(() => import('./pages/app/InvoicePage').then((m) => ({ 
 const ContentListPage = lazy(() => import('./pages/app/ContentListPage').then((m) => ({ default: m.ContentListPage })));
 const ContentEditorPage = lazy(() => import('./pages/app/ContentEditorPage').then((m) => ({ default: m.ContentEditorPage })));
 const MediaPage = lazy(() => import('./pages/app/MediaPage').then((m) => ({ default: m.MediaPage })));
+const MessagingPage = lazy(() => import('./pages/app/MessagingPage').then((m) => ({ default: m.MessagingPage })));
 const ActivityPage = lazy(() => import('./pages/app/ActivityPage').then((m) => ({ default: m.ActivityPage })));
 const LoginPage = lazy(() => import('./pages/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
 const ChangePasswordPage = lazy(() => import('./pages/auth/ChangePasswordPage').then((m) => ({ default: m.ChangePasswordPage })));
@@ -93,6 +94,9 @@ export function AppRoutes() {
             </Route>
             <Route path="activity" element={<RequirePermission permission="audit.read" />}>
               <Route index element={<ActivityPage />} />
+            </Route>
+            <Route path="messages" element={<RequireRole roles={['admin']} />}>
+              <Route index element={<MessagingPage />} />
             </Route>
             <Route path="team" element={<RequireRole roles={['admin']} />}>
               <Route index element={<UsersPage role="staff" />} />

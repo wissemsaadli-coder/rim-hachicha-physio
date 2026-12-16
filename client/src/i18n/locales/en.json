@@ -54,7 +54,8 @@
     "contact": "Contact",
     "content": "Website",
     "footerNavigation": "Site links",
-    "activity": "Activity log"
+    "activity": "Activity log",
+    "messages": "Messages & reminders"
   },
   "roles": {
     "admin": "Administrator",
@@ -120,7 +121,12 @@
     "INVALID_SLUG": "Lowercase letters, digits and dashes only",
     "IMAGE_REQUIRED": "Choose an image",
     "VIDEO_REQUIRED": "Choose a video",
-    "URL_OR_FILE": "Give a link or a file"
+    "URL_OR_FILE": "Give a link or a file",
+    "INVALID_TEMPLATE_NAME": "Lowercase letters, digits and _ only, as in WhatsApp Manager.",
+    "INVALID_LANGUAGE_CODE": "A WhatsApp language code, e.g. fr, ar or en_US.",
+    "INVALID_PHONE_NUMBER_ID": "Digits only: the ID Meta shows, not the phone number.",
+    "INVALID_API_VERSION": "Expected format: v26.0.",
+    "INVALID_COUNTRY_CODE": "Digits only, e.g. 216."
   },
   "errors": {
     "GENERIC": "Something went wrong. Please try again.",
@@ -187,7 +193,20 @@
     "UPLOAD_FAILED": "The upload failed. Please try again.",
     "MEDIA_IN_USE": "This file is used on a page: remove it from the page first.",
     "MEDIA_NOT_FOUND": "File not found.",
-    "PAGE_NOT_FOUND": "Page not found."
+    "PAGE_NOT_FOUND": "Page not found.",
+    "INVALID_EMAIL": "Enter a valid email address.",
+    "INVALID_PHONE": "This phone number is not valid.",
+    "EMAIL_SETTINGS_INCOMPLETE": "To turn email on, enter the Gmail address and the app password.",
+    "WHATSAPP_SETTINGS_INCOMPLETE": "To turn WhatsApp on, enter the phone number ID and the access token.",
+    "EMAIL_AUTH_FAILED": "Gmail refused to sign in. Check the address and the app password.",
+    "EMAIL_SEND_FAILED": "Gmail could not send the message.",
+    "EMAIL_NOT_CONFIGURED": "Save the Gmail address and the app password first.",
+    "WHATSAPP_AUTH_FAILED": "Meta refused the access token. Check the token and the phone number ID.",
+    "WHATSAPP_SEND_FAILED": "WhatsApp could not send the message.",
+    "WHATSAPP_NOT_CONFIGURED": "Save the phone number ID and the access token first.",
+    "WHATSAPP_TEMPLATE_MISSING": "Enter the WhatsApp template for the reminder first.",
+    "MESSAGE_NOT_RETRYABLE": "This message can no longer be sent again.",
+    "SEND_FAILED": "Sending failed."
   },
   "home": {
     "heroEyebrow": "Physiotherapy practice",
@@ -455,7 +474,13 @@
         "appointment.declined": "Request declined",
         "appointment.booked": "Appointment booked by the practice",
         "appointment.cancelled_by_clinic": "Appointment cancelled by the practice"
-      }
+      },
+      "outside": "Messages outside the app",
+      "email": "By email",
+      "emailHelpClient": "Appointment confirmations, changes and reminders to {{email}}.",
+      "emailHelpTeam": "New requests and cancellations from patients to {{email}}.",
+      "whatsapp": "On WhatsApp",
+      "whatsappHelp": "Appointment confirmations, changes and reminders to {{phone}}."
     }
   },
   "treatment": {
@@ -847,7 +872,143 @@
       "content_page_updated": "Page “{{slug}}” updated",
       "content_page_deleted": "Page “{{slug}}” deleted",
       "media_uploaded": "Image or video added",
-      "media_deleted": "Image or video deleted"
+      "media_deleted": "Image or video deleted",
+      "settings_messaging_updated": "Changed the message settings",
+      "settings_message_retried": "Sent a message again"
+    }
+  },
+  "messaging": {
+    "title": "Messages & reminders",
+    "intro": "The emails and WhatsApp messages sent to patients and the team in the clinic's name.",
+    "noneOn": "No channel is on: only in-app notifications are sent.",
+    "appUrlHint": "Links in messages lead to {{url}}. Once the site is online, set its public address (PUBLIC_APP_URL) on the server.",
+    "statusOn": "On",
+    "statusOff": "Off",
+    "saved": "Settings saved.",
+    "secretSaved": "Saved",
+    "secretRemoving": "Will be removed",
+    "secretKeep": "Leave empty to keep the saved value",
+    "secretRemove": "Remove the saved value",
+    "secretUndoRemove": "Keep the saved value",
+    "channels": {
+      "email": "Email",
+      "whatsapp": "WhatsApp"
+    },
+    "languages": {
+      "fr": "French",
+      "ar": "Arabic",
+      "en": "English"
+    },
+    "events": {
+      "appointment_reminder": "Reminder before the session",
+      "appointment_approved": "Request accepted",
+      "appointment_declined": "Request declined",
+      "appointment_booked": "Appointment booked by the clinic",
+      "appointment_cancelled_by_clinic": "Appointment cancelled by the clinic",
+      "appointment_requested": "New request from a patient",
+      "appointment_cancelled_by_patient": "Cancellation by a patient",
+      "test": "Test message"
+    },
+    "eventHelp": {
+      "appointment_reminder": "Sent to the patient before each confirmed session.",
+      "appointment_approved": "The patient learns the request is confirmed.",
+      "appointment_declined": "The patient can pick another time.",
+      "appointment_booked": "When the team books a session for the patient.",
+      "appointment_cancelled_by_clinic": "The patient is told straight away.",
+      "appointment_requested": "Email to the team members who approve requests.",
+      "appointment_cancelled_by_patient": "Email to the team members who manage the agenda."
+    },
+    "statuses": {
+      "queued": "Waiting",
+      "sending": "Sending",
+      "sent": "Sent",
+      "failed": "Failed",
+      "skipped": "Cancelled"
+    },
+    "email": {
+      "title": "Email (Gmail)",
+      "intro": "Emails are sent from the clinic's Gmail account.",
+      "howTo": "How to get a Gmail app password",
+      "step1": "Sign in to the clinic's Gmail account and turn on 2-Step Verification (Google Account > Security).",
+      "step2": "Open the <a>App passwords</a> page and create one, for example \"Clinic website\".",
+      "step3": "Copy the 16 characters shown and paste them below (spaces are ignored).",
+      "step4": "Save, send a test email, then turn sending on.",
+      "limits": "Gmail allows about 500 emails a day (2,000 with Google Workspace). If the account password changes, Google removes app passwords and a new one is needed.",
+      "address": "Gmail address",
+      "senderName": "Sender name",
+      "senderNameHint": "What patients see, e.g. \"Rim Hachicha Clinic\".",
+      "appPassword": "App password",
+      "appPasswordHint": "Never shown again. It is encrypted in the database.",
+      "enable": "Send emails",
+      "enableHelp": "Patients and the team receive the messages chosen below, unless they turned them off in their account."
+    },
+    "whatsapp": {
+      "title": "WhatsApp Business",
+      "intro": "Through Meta's WhatsApp Cloud API, from the clinic's business number.",
+      "howTo": "How to set up WhatsApp Business",
+      "step1": "Create a Meta app of type \"Business\" and add WhatsApp to it (<a>Meta's guide</a>).",
+      "step2": "Add and verify the clinic's number, then copy its \"Phone number ID\".",
+      "step3": "In Meta Business Suite, create a system user with the whatsapp_business_messaging permission and generate a permanent token.",
+      "step4": "In <a>WhatsApp Manager</a>, create one \"Utility\" template per message below, in French, Arabic and English, with the named variables {{vars}}. The suggested texts can be copied as they are.",
+      "step5": "Once Meta approves the templates, enter their names, save and send a test.",
+      "rules": "WhatsApp only allows approved templates when writing to a patient first. Only patients with a phone number receive these messages; the team is told by email.",
+      "phoneNumberId": "Phone number ID",
+      "phoneNumberIdHint": "A number of about 15 digits, not the phone number.",
+      "countryCode": "Default country code",
+      "countryCodeHint": "Added to numbers entered without one.",
+      "apiVersion": "API version",
+      "apiVersionHint": "Change it only when Meta announces it.",
+      "accessToken": "Permanent access token",
+      "accessTokenHint": "Never shown again. It is encrypted in the database.",
+      "templates": "Message templates",
+      "templatesHelp": "The exact name of each template approved in WhatsApp Manager. A message without a template is not sent on WhatsApp.",
+      "showSuggested": "Show the suggested text",
+      "useSuggestedNames": "Fill in the suggested names",
+      "languageCodes": "Template languages",
+      "languageCodesHelp": "The language code chosen in WhatsApp Manager for each version. Each patient gets the version in their language.",
+      "enable": "Send WhatsApp messages",
+      "enableHelp": "Patients receive the messages chosen below, unless they turned them off in their account.",
+      "missingTemplates": "No template for: {{events}}. These messages will only go out by email."
+    },
+    "reminders": {
+      "title": "Reminders and messages sent",
+      "intro": "What sends a message, on every channel that is on.",
+      "enable": "Remind each confirmed session",
+      "enableHelp": "Once per session. No reminder for a session booked only a few hours ahead.",
+      "when": "Send the reminder",
+      "hoursBefore_one": "{{count}} hour before",
+      "hoursBefore_other": "{{count}} hours before",
+      "toPatients": "To patients",
+      "toTeam": "To the team",
+      "toTeamHelp": "By email, to the people who can manage appointments."
+    },
+    "test": {
+      "title": "Send a test",
+      "help_email": "Sends a real email with the saved settings.",
+      "help_whatsapp": "Sends the reminder template with the saved settings. The number must have WhatsApp.",
+      "toEmail": "Test address",
+      "toPhone": "Test number",
+      "language": "Language",
+      "send": "Send",
+      "sent_email": "Test email sent to {{to}}. Check the inbox (and spam).",
+      "sent_whatsapp": "Test message sent to {{to}}.",
+      "needsSaved": "Save the credentials first to be able to test.",
+      "needsReminderTemplate": "Enter and save the reminder template to be able to test.",
+      "unsaved": "Save your changes before testing."
+    },
+    "log": {
+      "title": "Delivery history",
+      "intro": "Every message sent or attempted. Temporary failures are retried automatically.",
+      "last30_sent": "Sent (30 days)",
+      "last30_queued": "Waiting",
+      "last30_failed": "Failed (30 days)",
+      "status": "Status",
+      "channel": "Channel",
+      "empty": "No messages sent yet.",
+      "retry": "Send again",
+      "attempts_one": "{{count}} attempt of {{max}}",
+      "attempts_other": "{{count}} attempts of {{max}}",
+      "nextAttempt": "Next try at {{time}}"
     }
   }
 }

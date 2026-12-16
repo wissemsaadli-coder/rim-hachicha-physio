@@ -3,6 +3,7 @@ import { logger } from '../../config/logger.js';
 import { Notification, type NotificationType } from '../../models/Notification.js';
 import { User } from '../../models/User.js';
 import { realtime } from '../../realtime/realtime.js';
+import { enqueueEvent } from '../messaging/messaging.service.js';
 
 /** Active admins and staff who manage appointments. */
 export async function appointmentManagers(): Promise<Types.ObjectId[]> {
@@ -32,6 +33,17 @@ export async function notify(
     if (wanted.length === 0) return;
     const docs = await Notification.insertMany(wanted.map((recipient) => ({ recipient, type, appointment: appointmentId, data })));
     for (const doc of docs) realtime.toUser(doc.recipient, 'notification:new', { notification: doc.toJSON() });
+    // The same news by email and WhatsApp, for those who want it and when the clinic has set it up.
+    if (data.start instanceof Date) {
+      await enqueueEvent({
+        event: type,
+        recipients: wanted,
+        appointmentId,
+        start: data.start,
+        patientName: typeof data.patientName === 'string' ? data.patientName : undefined,
+        reason: typeof data.reason === 'string' ? data.reason : undefined,
+      });
+    }
   } catch (err) {
     logger.error({ err, type }, 'Failed to create notifications');
   }

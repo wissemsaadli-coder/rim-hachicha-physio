@@ -19,8 +19,17 @@ const envSchema = z.object({
         .map((s) => s.trim())
         .filter(Boolean),
     ),
+  /** Address of the web app, used for links in emails. Defaults to the first CORS origin. */
+  PUBLIC_APP_URL: z.string().url().optional(),
   CLINIC_TIMEZONE: z.string().default('Africa/Tunis'),
   TRUST_PROXY: z.coerce.number().int().min(0).default(0),
+  /**
+   * Encrypts the Gmail app password and WhatsApp token stored in the database.
+   * Required in production; elsewhere a key is derived from JWT_REFRESH_SECRET.
+   */
+  MESSAGING_ENCRYPTION_KEY: z.string().min(32, 'MESSAGING_ENCRYPTION_KEY must be at least 32 characters').optional(),
+  /** Set to "false" to stop the background sender (e.g. on extra API instances). */
+  MESSAGING_WORKER: z.enum(['true', 'false']).default('true'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).optional(),
 });
 
@@ -34,6 +43,9 @@ function loadEnv(): Env {
   }
   if (parsed.data.JWT_ACCESS_SECRET === parsed.data.JWT_REFRESH_SECRET) {
     throw new Error('JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be different');
+  }
+  if (parsed.data.NODE_ENV === 'production' && !parsed.data.MESSAGING_ENCRYPTION_KEY) {
+    throw new Error('MESSAGING_ENCRYPTION_KEY is required in production');
   }
   return parsed.data;
 }

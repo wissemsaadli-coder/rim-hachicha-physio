@@ -14,6 +14,7 @@ import { authRouter } from './modules/auth/auth.routes.js';
 import { usersRouter } from './modules/users/users.routes.js';
 import { statsRouter } from './modules/stats/stats.routes.js';
 import { auditRouter } from './modules/audit/audit.routes.js';
+import { messagingRouter } from './modules/messaging/messaging.routes.js';
 import { billingRouter } from './modules/billing/billing.routes.js';
 import { treatmentRouter } from './modules/treatment/treatment.routes.js';
 import { appointmentsRouter } from './modules/appointments/appointments.routes.js';
@@ -70,6 +71,7 @@ export function createApp(): Express {
   app.use('/api/invoices', billingRouter);
   app.use('/api/stats', statsRouter);
   app.use('/api/audit', auditRouter);
+  app.use('/api/messaging', messagingRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
