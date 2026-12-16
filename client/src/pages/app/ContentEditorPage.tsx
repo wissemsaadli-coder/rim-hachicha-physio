@@ -17,6 +17,7 @@ import { RichText } from '../../features/content/RichText';
 import { slugify } from '../../features/content/localize';
 import { ApiError } from '../../lib/api';
 import { cn } from '../../lib/cn';
+import { useDocumentTitle } from '../../lib/useDocumentTitle';
 import { errorMessage, fieldMessage } from '../../lib/errors';
 import type { ContentPage, LocalizedText, MediaItem, PageKind } from '../../lib/types';
 
@@ -91,6 +92,7 @@ export function ContentEditorPage() {
   const kindParam: PageKind = params.get('kind') === 'service' ? 'service' : 'condition';
   const { t } = useTranslation();
   const { data: page, isLoading, isError, error } = useAdminPage(id);
+  useDocumentTitle(page ? page.text.fr?.title || t('content.untitled') : t('content.title'));
   if (id && isLoading) return <PageLoader />;
   if (id && (isError || !page)) return <Alert variant="error">{errorMessage(t, error)}</Alert>;
   return <Editor key={page?.id ?? 'new'} page={page} kind={kindParam} />;

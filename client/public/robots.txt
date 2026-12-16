@@ -1,0 +1,5 @@
+# The public site is open to search engines; the patient and team area is not.
+User-agent: *
+Disallow: /app
+Disallow: /login
+Disallow: /change-password

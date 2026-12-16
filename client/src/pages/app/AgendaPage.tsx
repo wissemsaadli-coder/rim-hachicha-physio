@@ -39,13 +39,13 @@ function PendingRequests({ tz, onOpen }: { tz: string; onOpen: (a: Appointment) 
           const p = patientOf(a);
           return (
             <li key={a.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
-              <button type="button" onClick={() => onOpen(a)} className="min-w-0 flex-1 text-start">
+              <button type="button" onClick={() => onOpen(a)} className="min-w-0 flex-1 basis-full text-start sm:basis-0">
                 <p className="font-medium text-slate-900">{p ? `${p.firstName} ${p.lastName}` : '—'}</p>
                 <p className="text-sm text-slate-500 first-letter:uppercase">{fmtDateTime(a.start, tz, i18n.language)}</p>
                 {a.patientNote && <p className="mt-0.5 truncate text-xs text-slate-500">« {a.patientNote} »</p>}
               </button>
               {can('appointments.write') && (
-                <div className="flex gap-2">
+                <div className="ms-auto flex gap-2">
                   <Button size="sm" variant="secondary" onClick={() => onOpen(a)} aria-label={t('agenda.decline')}>
                     <X className="size-4" aria-hidden />
                     <span className="hidden sm:inline">{t('agenda.decline')}</span>
@@ -152,7 +152,7 @@ export function AgendaPage() {
                               const p = patientOf(a);
                               return (
                                 <li key={a.id}>
-                                  <button type="button" onClick={() => setOpenAppt(a)} className="flex w-full items-center gap-1.5 rounded px-1 py-0.5 text-start text-xs hover:bg-slate-50">
+                                  <button type="button" onClick={() => setOpenAppt(a)} className="flex min-h-8 w-full items-center gap-1.5 rounded px-1 py-1 text-start text-sm hover:bg-slate-50 sm:min-h-0 sm:py-0.5 sm:text-xs">
                                     <span className={cn('size-2 shrink-0 rounded-full', statusDot[a.status])} aria-hidden />
                                     <span className="truncate">{p ? `${p.firstName} ${p.lastName}` : '—'}</span>
                                     <span className="sr-only">({t(`appointments.status.${a.status}`)})</span>
@@ -162,7 +162,7 @@ export function AgendaPage() {
                             })}
                           </ul>
                           {canWrite && s.available > 0 && (
-                            <button type="button" onClick={() => setBookSlot(s)} className="mt-1 flex w-full items-center justify-center gap-1 rounded py-0.5 text-xs font-medium text-brand-700 hover:bg-brand-50">
+                            <button type="button" onClick={() => setBookSlot(s)} className="mt-1 flex min-h-8 w-full items-center justify-center gap-1 rounded py-1 text-sm font-medium text-brand-700 hover:bg-brand-50 sm:min-h-0 sm:py-0.5 sm:text-xs">
                               <Plus className="size-3" aria-hidden />
                               {t('agenda.add')}
                             </button>

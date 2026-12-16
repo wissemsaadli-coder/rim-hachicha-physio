@@ -69,6 +69,8 @@ describe('admin messages page', () => {
 
     const card = (await screen.findByRole('heading', { name: 'E-mail (Gmail)' })).closest('div.rounded-2xl') as HTMLElement;
     expect(within(card).getByText('Désactivé')).toBeInTheDocument();
+    // Each screen names itself in the browser tab.
+    expect(document.title).toBe('Messages et rappels · Rim Hachicha');
     expect(screen.getByText(/Aucun canal n'est activé/)).toBeInTheDocument();
     // Nothing to test until credentials are saved.
     expect(within(card).getByRole('button', { name: 'Envoyer' })).toBeDisabled();

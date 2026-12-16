@@ -65,8 +65,9 @@ authRouter.post(
   validate({ body: changePasswordSchema }),
   async (req, res) => {
     const { body } = getValidated<{ body: typeof changePasswordSchema }>(req);
-    const tokens = await authService.changePassword(req, req.user!, body.currentPassword, body.newPassword);
-    setAuthCookies(res, tokens.accessToken, tokens.refreshToken, tokens.refreshExpires, false);
+    const remembered = await authService.isRemembered(req.cookies?.[REFRESH_COOKIE]);
+    const tokens = await authService.changePassword(req, req.user!, body.currentPassword, body.newPassword, remembered);
+    setAuthCookies(res, tokens.accessToken, tokens.refreshToken, tokens.refreshExpires, tokens.rememberMe);
     res.status(204).end();
   },
 );
