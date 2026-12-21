@@ -12,6 +12,8 @@ export interface MessageVars {
   timezone: string;
   clinicName: string;
   clinicPhone?: string;
+  /** Main colour of the clinic's site. */
+  color: string;
   /** For the team: the patient concerned. */
   patientName?: string;
   reason?: string;
@@ -177,10 +179,10 @@ export function buildEmail(event: MessageEvent | 'test', lang: Lang, vars: Messa
 <html lang="${lang}" dir="${dir}">
 <body style="margin:0;padding:24px;background:#f8fafc;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:12px;border:1px solid #e2e8f0">
-    <tr><td style="padding:20px 24px;border-bottom:1px solid #e2e8f0;font-weight:bold;color:#0f766e">${escapeHtml(vars.clinicName)}</td></tr>
+    <tr><td style="padding:20px 24px;border-bottom:1px solid #e2e8f0;font-weight:bold;color:${vars.color}">${escapeHtml(vars.clinicName)}</td></tr>
     <tr><td style="padding:24px;font-size:15px;line-height:1.6" dir="${dir}">
       ${copy.lines.map((l) => `<p style="margin:0 0 12px">${escapeHtml(l)}</p>`).join('\n      ')}
-      <p style="margin:20px 0 0"><a href="${escapeHtml(vars.link)}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:bold">${escapeHtml(copy.button)}</a></p>
+      <p style="margin:20px 0 0"><a href="${escapeHtml(vars.link)}" style="display:inline-block;background:${vars.color};color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:bold">${escapeHtml(copy.button)}</a></p>
     </td></tr>
     <tr><td style="padding:16px 24px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b">${escapeHtml(footer)}</td></tr>
   </table>

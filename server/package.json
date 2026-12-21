@@ -1,5 +1,5 @@
 {
-  "name": "@rim/server",
+  "name": "@physio/server",
   "version": "0.1.0",
   "description": "REST API for the clinic platform",
   "main": "dist/index.js",

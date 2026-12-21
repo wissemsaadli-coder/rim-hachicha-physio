@@ -26,7 +26,7 @@ export interface IMessagingSettings {
   key: 'messaging';
   email: {
     enabled: boolean;
-    /** The Gmail or Google Workspace address that sends, e.g. cabinet.rim@gmail.com. */
+    /** The Gmail or Google Workspace address that sends, e.g. cabinet.exemple@gmail.com. */
     gmailAddress?: string;
     senderName?: string;
     /** 16-character Google app password, encrypted (see utils/secretBox). */

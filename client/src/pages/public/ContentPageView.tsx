@@ -7,6 +7,7 @@ import { Modal } from '../../components/ui/Modal';
 import { PageLoader } from '../../components/ui/Spinner';
 import { PageCard } from '../../components/public/PageCard';
 import { VideoEmbed } from '../../components/public/VideoEmbed';
+import { useBookingLink } from '../../features/clinic/brand';
 import { useClinicInfo, usePublicPage, usePublicPages } from '../../features/content/api';
 import { pageIcon } from '../../features/content/icons';
 import { localized, pageText } from '../../features/content/localize';
@@ -24,6 +25,7 @@ export function ContentPageView({ kind }: { kind: PageKind }) {
   const { data: page, isLoading, isError } = usePublicPage(slug);
   const { data: others } = usePublicPages(kind);
   const { data: clinic } = useClinicInfo();
+  const booking = useBookingLink();
   const [zoomed, setZoomed] = useState<{ media: MediaItem; caption: string } | null>(null);
   const text = page ? pageText(page, i18n.language) : null;
   useDocumentTitle(text?.title, text?.summary);
@@ -107,9 +109,9 @@ export function ContentPageView({ kind }: { kind: PageKind }) {
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-2xl bg-brand-700 p-6 text-white shadow-sm">
             <p className="text-lg font-semibold">{t('site.bookTitle')}</p>
-            <p className="mt-1 text-sm text-brand-100">{t('site.bookText')}</p>
+            <p className="mt-1 text-sm text-brand-100">{t(clinic?.allowSignup && !user ? 'site.bookTextSignup' : 'site.bookText')}</p>
             <Link
-              to={user ? (user.role === 'client' ? '/app/book' : '/app/agenda') : '/login'}
+              {...booking}
               className="mt-4 inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 font-medium text-brand-800 hover:bg-brand-50"
             >
               <CalendarCheck className="size-4" aria-hidden />

@@ -20,7 +20,7 @@ test('from a booking request to a paid bill', async ({ browser }) => {
   let patientId = '';
   let tempPassword = '';
 
-  await test.step('Rim signs in for the first time and must choose a new password', async () => {
+  await test.step('the physio signs in for the first time and must choose a new password', async () => {
     await login(admin, ADMIN.email, ADMIN.initialPassword);
     await changePassword(admin, ADMIN.initialPassword, ADMIN.password);
     await expectAccessible(admin);
@@ -43,7 +43,7 @@ test('from a booking request to a paid bill', async ({ browser }) => {
   await test.step('the patient signs in, changes the temporary password and requests a slot', async () => {
     await login(patient, PATIENT.email, tempPassword);
     await changePassword(patient, tempPassword, PATIENT.password);
-    // Rim keeps the agenda open: the request must appear there without reloading.
+    // The physio keeps the agenda open: the request must appear there without reloading.
     await admin.goto('/app/agenda');
     await expect(admin.getByRole('heading', { level: 1, name: 'Agenda' })).toBeVisible();
     await patient.goto('/app/book');
@@ -59,12 +59,12 @@ test('from a booking request to a paid bill', async ({ browser }) => {
     await expectAccessible(patient);
   });
 
-  await test.step('the request reaches Rim live, with a pop-up', async () => {
+  await test.step('the request reaches the physio live, with a pop-up', async () => {
     await expect(admin.getByRole('status').getByText(`${PATIENT.firstName} ${PATIENT.lastName} a demandé un rendez-vous`, { exact: false })).toBeVisible();
     await expect(admin.getByRole('button', { name: 'Notifications (1 non lue)' }).first()).toBeAttached();
   });
 
-  await test.step('Rim accepts the request and the patient sees it confirmed live', async () => {
+  await test.step('the physio accepts the request and the patient sees it confirmed live', async () => {
     await patient.goto('/app/appointments');
     await expect(patient.getByText('En attente').first()).toBeVisible();
     const request = admin.getByRole('listitem').filter({ hasText: `${PATIENT.firstName} ${PATIENT.lastName}` });
@@ -75,7 +75,7 @@ test('from a booking request to a paid bill', async ({ browser }) => {
     await expect(patient.getByRole('status').getByText(/est confirmé/)).toBeVisible();
   });
 
-  await test.step('Rim records today’s session in the patient file', async () => {
+  await test.step('the physio records today’s session in the patient file', async () => {
     await admin.goto(`/app/clients/${patientId}`);
     await expect(admin.getByRole('heading', { name: `${PATIENT.firstName} ${PATIENT.lastName}` })).toBeVisible();
     await admin.getByRole('tab', { name: 'Séances' }).click();
@@ -87,7 +87,7 @@ test('from a booking request to a paid bill', async ({ browser }) => {
     await expect(admin.getByText(SUMMARY)).toBeVisible();
   });
 
-  await test.step('Rim bills the session and records the payment', async () => {
+  await test.step('the physio bills the session and records the payment', async () => {
     await admin.getByRole('tab', { name: 'Facturation' }).click();
     await admin.getByRole('button', { name: 'Nouvelle facture' }).click();
     const dialog = admin.getByRole('dialog');
@@ -130,7 +130,7 @@ test('from a booking request to a paid bill', async ({ browser }) => {
     }
   });
 
-  await test.step('Rim connects the clinic Gmail and the patient can choose email messages', async () => {
+  await test.step('the physio connects the clinic Gmail and the patient can choose email messages', async () => {
     await admin.goto('/app');
     await admin.getByRole('link', { name: 'Messages et rappels' }).first().click();
     const gmail = admin.locator('div.rounded-2xl').filter({ has: admin.getByRole('heading', { name: 'E-mail (Gmail)' }) }).last();
@@ -171,7 +171,7 @@ test('from a booking request to a paid bill', async ({ browser }) => {
   });
 
   await test.step('team screens pass the accessibility checks', async () => {
-    for (const path of ['/app', '/app/agenda', '/app/schedule', '/app/clients', `/app/clients/${patientId}`, '/app/billing', '/app/content', '/app/content/new', '/app/media', '/app/team', '/app/messages', '/app/activity', '/app/account']) {
+    for (const path of ['/app', '/app/agenda', '/app/schedule', '/app/clients', `/app/clients/${patientId}`, '/app/billing', '/app/content', '/app/content/new', '/app/media', '/app/clinic', '/app/team', '/app/messages', '/app/activity', '/app/account']) {
       await admin.goto(path);
       await expect(admin.getByRole('heading', { level: 1 })).toBeVisible();
       await admin.waitForLoadState('networkidle');

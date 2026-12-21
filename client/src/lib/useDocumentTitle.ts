@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useClinicBrand } from '../features/clinic/brand';
 
 /** Sets the browser tab title and the meta description for search engines and link previews. */
 export function useDocumentTitle(title?: string, description?: string) {
-  const { t } = useTranslation();
-  const app = t('common.appName');
+  const { name, tagline } = useClinicBrand();
   useEffect(() => {
-    document.title = title ? `${title} · ${app}` : `${app} · ${t('common.appTagline')}`;
+    document.title = title ? `${title} · ${name}` : [name, tagline].filter(Boolean).join(' · ');
     if (description !== undefined) {
       let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
       if (!meta) {
@@ -16,5 +15,5 @@ export function useDocumentTitle(title?: string, description?: string) {
       }
       meta.content = description;
     }
-  }, [title, description, app, t]);
+  }, [title, description, name, tagline]);
 }

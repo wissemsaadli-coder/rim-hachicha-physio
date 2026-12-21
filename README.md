@@ -1,6 +1,6 @@
-# Rim Hachicha · Physiotherapy platform
+# Physiotherapy · clinic platform
 
-Website and practice management platform for the physiotherapy practice of Rim Hachicha.
+Website and practice management platform for physiotherapy clinics. Each clinic gets its own installation and database, and makes it its own from the admin screens: name, contact details, logo, colour, hours, prices and pages. No code change is needed.
 Built with the MERN stack (MongoDB, Express, React, Node.js) and TypeScript, in French, Arabic (right-to-left) and English.
 
 ## What it does
@@ -8,6 +8,7 @@ Built with the MERN stack (MongoDB, Express, React, Node.js) and TypeScript, in 
 | Area | Who | Status |
 | --- | --- | --- |
 | Public website: services, rehab pages per condition (ACL…), images and videos | Everyone | Done |
+| Patient sign-up on the website, then booking in the calendar | Visitors (the clinic can turn it off) | Done |
 | Patient space: booking requests, appointments | Patients (`client`) | Done |
 | Patient space: treatment plan, steps and next step, sessions, bills | Patients (`client`) | Done |
 | Management: patients, agenda, recurring working hours, booking requests | Admin and staff | Done |
@@ -16,11 +17,24 @@ Built with the MERN stack (MongoDB, Express, React, Node.js) and TypeScript, in 
 
 ### Roles and permissions
 
-- **admin** (Rim): can do everything, and is the only one who manages staff accounts.
+- **admin** (the physiotherapist): can do everything, and is the only one who manages staff accounts.
 - **staff**: get a set of permissions chosen by the admin (see `server/src/config/permissions.ts`), e.g. create patients, manage the calendar, view bills.
 - **client** (patient): only ever sees their own data.
 
-Staff create patient accounts. The patient receives a temporary password and must choose their own at first sign-in. Patients sign in with their phone number or email.
+Patients open their own account on the website (`/register`), or staff create it for them. With an account made by staff, the patient receives a temporary password and must choose their own at first sign-in. Patients sign in with their phone number or email.
+
+### Patient sign-up
+
+A visitor gives a name, a phone number, an optional email and a password, and lands on the booking calendar. What they send is a request like any other: the clinic accepts or declines it. The patient list marks these accounts as "signed up online". Phone numbers are not verified, so check who you are dealing with before adding medical notes to such an account. New accounts are limited to 10 per hour and per address. The admin can turn sign-up off on the `My practice` page; only the clinic then creates accounts.
+
+## Setting up a new clinic
+
+1. Create an empty database and a server with its own `server/.env` (new secrets, `DEMO_MODE` left out).
+2. Set `SEED_ADMIN_*` to the physiotherapist's name and email, then run `npm run seed:admin`, and `npm run seed:content` for starter pages.
+3. The physiotherapist signs in, chooses a password and opens **My practice** (`/app/clinic`) to set the name (also in Arabic), contact details, logo and colour.
+4. They set the working hours, then the session price and tax number (in the billing settings), and Gmail or WhatsApp if wanted.
+
+Amounts are in Tunisian dinars. The time zone is `CLINIC_TIMEZONE`.
 
 ## Scheduling
 
@@ -47,7 +61,7 @@ All times are stored in UTC and shown in the clinic time zone (`Africa/Tunis` by
 - Pages have a cover image, a gallery with captions, and videos: either a file uploaded to the clinic, or a YouTube or Vimeo link. Embedded players only load when the visitor clicks (privacy-friendly `youtube-nocookie` and Vimeo `dnt`).
 - A page stays a draft until it is published; drafts can be previewed in each language.
 - **Media library**: images (JPEG, PNG, WebP, AVIF, up to 8 MB) and videos (MP4, MOV, WebM, up to 80 MB) are stored in MongoDB GridFS, so the database is the only thing to back up. The real file type is checked from its first bytes, not its name, and a file still used by a page cannot be deleted. Each image has alternative text for screen readers in the three languages.
-- `npm run seed:content` adds starter pages (4 services, 5 conditions, in the three languages), published so the site is not empty on day one, for Rim to review and adapt. It never overwrites a page that already exists.
+- `npm run seed:content` adds starter pages (4 services, 5 conditions, in the three languages), published so the site is not empty on day one, for the clinic to review and adapt. It never overwrites a page that already exists.
 
 ## Live updates and notifications
 
@@ -104,11 +118,18 @@ To try every screen with a realistic clinic, point `MONGODB_URI` at an empty dat
 
 ```bash
 npm run seed:demo                # refuses if the database already has patients
-npm run seed:demo -- --reset     # wipes the database first (refused when NODE_ENV=production)
+npm run seed:demo -- --reset     # wipes the database first
 ```
 
-It creates Rim, a secretary and an assistant physiotherapist with different permissions, 18 patients (French, Arabic and English interfaces, one deactivated), working hours with a closure, a reduced slot and an extra evening slot, treatment plans for ACL, ankle sprain, low back pain, shoulder, knee replacement, neck pain, stroke, tennis elbow and wrist fracture, about five months of appointments and session notes, pending booking requests, a full slot, missed and cancelled appointments, bills (paid, partly paid, unpaid and one cancelled) with payments, notifications and the website pages. Dates follow today's date, so the agenda always has a past and a future. Every demo account uses the password `Demo-Pass-2026`, and the accounts to try are printed at the end. If an admin already exists (from `seed:admin`) it is kept with its own password.
-The admin is asked to change the seeded password at first sign-in.
+It creates a fictional clinic ("Cabinet Démo") with a physiotherapist, a secretary and an assistant physiotherapist with different permissions, 18 patients (French, Arabic and English interfaces, one deactivated), working hours with a closure, a reduced slot and an extra evening slot, treatment plans for ACL, ankle sprain, low back pain, shoulder, knee replacement, neck pain, stroke, tennis elbow and wrist fracture, about five months of appointments and session notes, pending booking requests, a full slot, missed and cancelled appointments, bills (paid, partly paid, unpaid and one cancelled) with payments, notifications and the website pages. Dates follow today's date, so the agenda always has a past and a future. Every demo account uses the password `Demo-Pass-2026`, and the accounts to try are printed at the end. If an admin already exists (from `seed:admin`) it is kept with its own password.
+
+### Demo mode
+
+To show the product to a prospect, set `DEMO_MODE=true` in `server/.env` on a database filled by `seed:demo`. The sign-in page then lists four accounts (physiotherapist, secretary, assistant, patient) with their password, and one click signs in.
+
+- The accounts appear only when **both** the setting is on and the database was made by the demo seed. In production the API refuses to start with one and not the other, so a real clinic can neither show these accounts nor run on them.
+- Visitors share the accounts, so passwords, sign-in details and message settings of the demo cannot be changed, file uploads are off, and wrong passwords do not lock an account. Everything else can be tried.
+- Visitors' changes stay until the demo is reset. On a public demo, run `npm run seed:demo -- --reset` every night (cron). In production it runs only with `DEMO_MODE=true`, and wipes only a database made by the demo seed.
 
 ### Useful scripts
 
@@ -121,7 +142,7 @@ The admin is asked to change the seeded password at first sign-in.
 
 ### End-to-end tests
 
-`npm run e2e` starts the API on port 4100 with a throwaway `rim-physio-e2e` database (dropped at the start of every run) and the web app on port 5273, then drives Chromium through:
+`npm run e2e` starts the API on port 4100 with a throwaway `physio-platform-e2e` database (dropped at the start of every run) and the web app on port 5273, then drives Chromium through:
 
 - the public site in French and Arabic, on desktop and mobile;
 - the full clinic path: first admin sign-in with forced password change, patient account creation, booking request, approval, session notes, bill and payment, and what the patient then sees;

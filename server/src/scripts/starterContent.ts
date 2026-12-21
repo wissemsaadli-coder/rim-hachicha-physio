@@ -2,7 +2,7 @@ import type { PageKind, PageText } from '../models/ContentPage.js';
 
 /**
  * Starter pages so the public site is not empty on day one. They are general
- * information written for patients; Rim can rewrite, illustrate or unpublish
+ * information written for patients; the clinic can rewrite, illustrate or unpublish
  * any of them from the content screens.
  */
 export interface StarterPage {

@@ -2,6 +2,7 @@ import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { useClinicBrand } from '../features/clinic/brand';
 import { useClinicInfo } from '../features/content/api';
 import { useAuth } from '../auth/AuthContext';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
@@ -16,6 +17,7 @@ export function PublicLayout() {
   const [open, setOpen] = useState(false);
   const { pathname, hash } = useLocation();
   const { data: clinic } = useClinicInfo();
+  const { name: clinicName } = useClinicBrand();
 
   // Links such as "/#services" work from any page; other navigations start at the top.
   useEffect(() => {
@@ -130,7 +132,7 @@ export function PublicLayout() {
             </ul>
           </nav>
           <p className="text-slate-500 md:text-end">
-            © {YEAR} {t('common.appName')} · {t('common.appTagline')}
+            © {YEAR} {clinicName}
           </p>
         </div>
       </footer>

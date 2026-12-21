@@ -12,8 +12,8 @@ import { emailSchema, passwordSchema } from '../utils/validation.js';
 const seedSchema = z.object({
   SEED_ADMIN_EMAIL: emailSchema,
   SEED_ADMIN_PASSWORD: passwordSchema,
-  SEED_ADMIN_FIRST_NAME: z.string().min(1).default('Rim'),
-  SEED_ADMIN_LAST_NAME: z.string().min(1).default('Hachicha'),
+  SEED_ADMIN_FIRST_NAME: z.string().min(1),
+  SEED_ADMIN_LAST_NAME: z.string().min(1),
 });
 
 async function run() {

@@ -1,3 +1,4 @@
+import { useClinicBrand } from '../clinic/brand';
 import { useQueryClient, type QueryKey } from '@tanstack/react-query';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
@@ -30,12 +31,13 @@ export function RealtimeProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const describe = useDescribeNotification();
+  const brand = useClinicBrand();
   const [connected, setConnected] = useState(false);
 
   // Handlers read the latest values without reopening the socket.
-  const latest = useRef({ user, describe, navigate });
+  const latest = useRef({ user, describe, navigate, brand });
   useEffect(() => {
-    latest.current = { user, describe, navigate };
+    latest.current = { user, describe, navigate, brand };
   });
 
   useEffect(() => unlockSoundOnFirstGesture(), []);
@@ -79,7 +81,7 @@ export function RealtimeProvider({ children }: { children: ReactNode }) {
       showToast({ id: notification.id, text, link });
       if (prefs?.sound !== false) playChime();
       if (prefs?.desktop && document.hidden && 'Notification' in window && Notification.permission === 'granted') {
-        const system = new Notification('Rim Hachicha', { body: text, tag: notification.id, icon: '/favicon.svg' });
+        const system = new Notification(latest.current.brand.name, { body: text, tag: notification.id, icon: latest.current.brand.logoUrl ?? '/favicon.svg' });
         system.onclick = () => {
           window.focus();
           go(link);

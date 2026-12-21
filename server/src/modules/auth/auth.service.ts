@@ -16,6 +16,10 @@ import { audit } from '../../utils/audit.js';
 import { randomToken, sha256 } from '../../utils/crypto.js';
 import { phoneSchema } from '../../utils/validation.js';
 import bcrypt from 'bcryptjs';
+import type { z } from 'zod';
+import { getClinicSettings } from '../../models/ClinicSettings.js';
+import { assertNotDemoAccount, isDemoAccount } from '../demo/demo.service.js';
+import type { registerSchema } from './auth.schemas.js';
 import { signAccessToken } from './tokens.js';
 
 export interface IssuedTokens {
@@ -60,6 +64,8 @@ export async function login(
     throw AppError.unauthorized('INVALID_CREDENTIALS');
   }
   if (!valid) {
+    // Anyone can try the public demo accounts: locking them would close the demo to everyone.
+    if (await isDemoAccount(user)) throw AppError.unauthorized('INVALID_CREDENTIALS');
     user.failedLoginAttempts = (user.failedLoginAttempts ?? 0) + 1;
     if (user.failedLoginAttempts >= MAX_FAILED_LOGINS) {
       user.lockUntil = new Date(Date.now() + LOCK_DURATION_MS);
@@ -81,6 +87,23 @@ export async function login(
 
   const tokens = await issueTokens(req, user, rememberMe, randomUUID());
   await audit(req, { action: 'auth.login', actor: user._id });
+  return { user, tokens };
+}
+
+/**
+ * A visitor opens their own patient account. They get the rights of any patient:
+ * their own data only, and appointment requests that the clinic accepts or not.
+ */
+export async function register(req: Request, input: z.infer<typeof registerSchema>): Promise<{ user: UserDocument; tokens: IssuedTokens }> {
+  if (!(await getClinicSettings()).allowSignup) throw AppError.forbidden('SIGNUP_CLOSED');
+  const { password, ...profile } = input;
+  const user = new User({ ...profile, role: 'client', selfRegistered: true, lastLoginAt: new Date() });
+  await user.setPassword(password);
+  // A phone or email already in use fails on the unique index (DUPLICATE_VALUE).
+  await user.save();
+  const tokens = await issueTokens(req, user, false, randomUUID());
+  await audit(req, { action: 'user.registered', actor: user._id, patient: user._id, targetType: 'User', targetId: user._id });
+  realtime.patientsChanged();
   return { user, tokens };
 }
 
@@ -166,6 +189,7 @@ export async function changePassword(
   newPassword: string,
   rememberMe = false,
 ): Promise<IssuedTokens> {
+  await assertNotDemoAccount(user);
   const withHash = await User.findById(user._id).select('+passwordHash +tokenVersion');
   if (!withHash) throw AppError.unauthorized();
   if (!(await withHash.verifyPassword(currentPassword))) {

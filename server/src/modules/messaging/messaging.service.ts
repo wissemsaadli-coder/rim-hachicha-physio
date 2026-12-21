@@ -2,7 +2,7 @@ import type { Types } from 'mongoose';
 import { env } from '../../config/env.js';
 import { logger } from '../../config/logger.js';
 import { Appointment } from '../../models/Appointment.js';
-import { getClinicSettings } from '../../models/ClinicSettings.js';
+import { BRAND_HEX, clinicNameIn, getClinicSettings } from '../../models/ClinicSettings.js';
 import { getMessagingSettings, PATIENT_EVENTS, type IMessagingSettings, type MessageEvent } from '../../models/MessagingSettings.js';
 import { OutboundMessage, type Channel, type IOutboundMessage } from '../../models/OutboundMessage.js';
 import { User } from '../../models/User.js';
@@ -80,7 +80,8 @@ export async function enqueueEvent(input: EventInput): Promise<number> {
         name: u.firstName,
         start: input.start,
         timezone: clinic.timezone,
-        clinicName: clinic.clinicName,
+        clinicName: clinicNameIn(lang, clinic),
+        color: BRAND_HEX[clinic.brandColor],
         clinicPhone: clinic.clinicPhone,
         patientName: input.patientName,
         reason: input.reason,
@@ -227,7 +228,8 @@ export async function sendTest(channel: Channel, to: string, lang: Lang, actorId
     name: 'Test',
     start: new Date(Date.now() + 24 * 3600_000),
     timezone: clinic.timezone,
-    clinicName: clinic.clinicName,
+    clinicName: clinicNameIn(lang, clinic),
+    color: BRAND_HEX[clinic.brandColor],
     clinicPhone: clinic.clinicPhone,
     link: linkFor('test', 'client'),
   };

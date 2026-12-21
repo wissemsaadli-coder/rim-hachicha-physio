@@ -11,11 +11,11 @@ function cookieNames(res: supertest.Response): string[] {
 
 describe('POST /api/auth/login', () => {
   it('logs in with email and sets httpOnly, SameSite=strict cookies', async () => {
-    const user = await createUser({ email: 'rim@example.com' });
-    const res = await agent().post('/api/auth/login').send({ identifier: 'RIM@example.com', password: PASSWORD });
+    const user = await createUser({ email: 'hela@example.com' });
+    const res = await agent().post('/api/auth/login').send({ identifier: 'HELA@example.com', password: PASSWORD });
 
     expect(res.status).toBe(200);
-    expect(res.body.user).toMatchObject({ id: String(user._id), email: 'rim@example.com', role: 'client' });
+    expect(res.body.user).toMatchObject({ id: String(user._id), email: 'hela@example.com', role: 'client' });
     expect(res.body.user.passwordHash).toBeUndefined();
     expect(res.body.user.tokenVersion).toBeUndefined();
     const cookies = (res.headers['set-cookie'] as unknown as string[]).join(';');

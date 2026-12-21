@@ -7,7 +7,7 @@ import { latestSocket } from './fakeSocket';
 import { makeUser, mockApi, renderApp } from './utils';
 
 const settings = { timezone: 'Africa/Tunis', sessionDurationMinutes: 60, defaultCapacity: 3, bookingWindowDays: 60 };
-const admin = makeUser({ id: 'a1', role: 'admin', firstName: 'Rim', lastName: 'Hachicha', email: 'rim@example.com', permissions: ['audit.read', 'billing.read', 'patients.read'] });
+const admin = makeUser({ id: 'a1', role: 'admin', firstName: 'Hela', lastName: 'Karoui', email: 'hela@example.com', permissions: ['audit.read', 'billing.read', 'patients.read'] });
 
 const stats = (extra: Partial<OverviewStats> = {}): OverviewStats => ({
   timezone: 'Africa/Tunis',
@@ -110,7 +110,7 @@ describe('activity log', () => {
     mockApi((url) => {
       if (url.pathname === '/api/auth/me') return { status: 200, body: { user: admin } };
       if (url.pathname === '/api/settings') return { status: 200, body: { settings } };
-      if (url.pathname === '/api/audit/actors') return { status: 200, body: { items: [{ id: 'a1', firstName: 'Rim', lastName: 'Hachicha', role: 'admin' }] } };
+      if (url.pathname === '/api/audit/actors') return { status: 200, body: { items: [{ id: 'a1', firstName: 'Hela', lastName: 'Karoui', role: 'admin' }] } };
       if (url.pathname === '/api/audit') {
         requests.push(url.search);
         return {
@@ -121,7 +121,7 @@ describe('activity log', () => {
                 id: 'l1',
                 action: 'invoice.payment_added',
                 createdAt: '2026-12-15T09:30:00.000Z',
-                actor: { id: 'a1', firstName: 'Rim', lastName: 'Hachicha', role: 'admin' },
+                actor: { id: 'a1', firstName: 'Hela', lastName: 'Karoui', role: 'admin' },
                 patient: { id: 'p1', firstName: 'Amira', lastName: 'Ben Ali', role: 'client' },
                 targetType: 'Invoice',
                 targetId: 'inv1',

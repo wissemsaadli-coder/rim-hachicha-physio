@@ -11,6 +11,7 @@ import { csrfGuard } from './middleware/csrf.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { apiLimiter } from './middleware/rateLimit.js';
 import { authRouter } from './modules/auth/auth.routes.js';
+import { demoRouter } from './modules/demo/demo.routes.js';
 import { usersRouter } from './modules/users/users.routes.js';
 import { statsRouter } from './modules/stats/stats.routes.js';
 import { auditRouter } from './modules/audit/audit.routes.js';
@@ -62,6 +63,7 @@ export function createApp(): Express {
   app.use('/api/admin/content', contentAdminRouter);
   app.use('/api/media', mediaAdminRouter);
   app.use('/api/auth', authRouter);
+  app.use('/api/demo', demoRouter);
   app.use('/api/users', usersRouter);
   app.use('/api/settings', settingsRouter);
   app.use('/api/schedule', scheduleRouter);

@@ -1,5 +1,19 @@
-import { Schema, model } from 'mongoose';
+import { Schema, model, type Types } from 'mongoose';
 import { env } from '../config/env.js';
+
+/** Colour themes of the site; the shades live in client/src/index.css. */
+export const BRAND_COLORS = ['teal', 'blue', 'indigo', 'violet', 'rose', 'green'] as const;
+export type BrandColor = (typeof BRAND_COLORS)[number];
+
+/** Main shade of each theme (white text on it passes WCAG AA), for emails. */
+export const BRAND_HEX: Record<BrandColor, string> = {
+  teal: '#0f766e',
+  blue: '#1d4ed8',
+  indigo: '#4338ca',
+  violet: '#6d28d9',
+  rose: '#be123c',
+  green: '#15803d',
+};
 
 export interface IClinicSettings {
   key: 'clinic';
@@ -18,8 +32,17 @@ export interface IClinicSettings {
   maxPendingRequestsPerPatient: number;
   /** Default price of a session in millimes (35 TND = 35000). */
   defaultSessionPrice: number;
-  /** Shown on bills. */
+  /** Shown on the site, bills and messages. */
   clinicName: string;
+  /** Name used when the visitor reads Arabic; the main name otherwise. */
+  clinicNameAr?: string;
+  /** An image of the media library. */
+  logo?: Types.ObjectId;
+  brandColor: BrandColor;
+  /** Visitors can open a patient account themselves and request appointments. */
+  allowSignup: boolean;
+  /** Set by the demo seed only: this database holds made-up data with public passwords. */
+  isDemo?: boolean;
   clinicAddress?: string;
   clinicPhone?: string;
   clinicEmail?: string;
@@ -39,7 +62,12 @@ const clinicSettingsSchema = new Schema<IClinicSettings>(
     minCancelNoticeHours: { type: Number, default: 24, min: 0, max: 168 },
     maxPendingRequestsPerPatient: { type: Number, default: 3, min: 1, max: 20 },
     defaultSessionPrice: { type: Number, default: 0, min: 0, max: 10_000_000 },
-    clinicName: { type: String, default: 'Cabinet de kinésithérapie Rim Hachicha', trim: true, maxlength: 150 },
+    clinicName: { type: String, default: 'Cabinet de kinésithérapie', trim: true, maxlength: 150 },
+    clinicNameAr: { type: String, trim: true, maxlength: 150 },
+    logo: { type: Schema.Types.ObjectId, ref: 'Media' },
+    brandColor: { type: String, enum: BRAND_COLORS, default: 'teal' },
+    allowSignup: { type: Boolean, default: true },
+    isDemo: { type: Boolean },
     clinicAddress: { type: String, trim: true, maxlength: 300 },
     clinicPhone: { type: String, trim: true, maxlength: 30 },
     clinicEmail: { type: String, trim: true, maxlength: 254 },
@@ -52,6 +80,7 @@ const clinicSettingsSchema = new Schema<IClinicSettings>(
         delete ret._id;
         delete ret.__v;
         delete ret.key;
+        delete ret.isDemo;
         return ret;
       },
     },
@@ -59,6 +88,11 @@ const clinicSettingsSchema = new Schema<IClinicSettings>(
 );
 
 export const ClinicSettings = model<IClinicSettings>('ClinicSettings', clinicSettingsSchema);
+
+/** The clinic's name for someone reading `lang`. */
+export function clinicNameIn(lang: string, s: Pick<IClinicSettings, 'clinicName' | 'clinicNameAr'>): string {
+  return (lang === 'ar' && s.clinicNameAr) || s.clinicName;
+}
 
 /** Returns the single settings document, creating it with defaults on first use. */
 export async function getClinicSettings() {

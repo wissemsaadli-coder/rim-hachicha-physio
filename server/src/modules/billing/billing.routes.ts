@@ -29,7 +29,7 @@ async function clinicToday() {
 /** Practice details printed on the bill. */
 async function issuer() {
   const s = await getClinicSettings();
-  return { name: s.clinicName, address: s.clinicAddress, phone: s.clinicPhone, email: s.clinicEmail, taxId: s.taxId };
+  return { name: s.clinicName, nameAr: s.clinicNameAr || undefined, address: s.clinicAddress, phone: s.clinicPhone, email: s.clinicEmail, taxId: s.taxId };
 }
 
 /** Patients see their bills without who recorded what. */

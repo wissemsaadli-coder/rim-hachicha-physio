@@ -183,7 +183,7 @@ describe('patient bills', () => {
     expect(list.body.items[0].payments[0].recordedBy).toBeUndefined();
 
     const one = await patient.agent.get(`/api/invoices/me/${mine.body.invoice.id}`);
-    expect(one.body.issuer).toMatchObject({ name: 'Cabinet de kinésithérapie Rim Hachicha', address: 'Sfax' });
+    expect(one.body.issuer).toMatchObject({ name: 'Cabinet de kinésithérapie', address: 'Sfax' });
     expect(one.body.patient.passwordHash).toBeUndefined();
     expect((await patient.agent.get(`/api/invoices/me/${theirs.body.invoice.id}`)).status).toBe(404);
     expect((await admin.agent.get('/api/invoices/me')).status).toBe(403);

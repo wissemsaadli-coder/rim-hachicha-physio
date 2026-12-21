@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Rim Hachicha",
+    "appName": "Physiotherapy practice",
     "appTagline": "Physiotherapy",
     "loading": "Loading…",
     "save": "Save",
@@ -55,7 +55,8 @@
     "content": "Website",
     "footerNavigation": "Site links",
     "activity": "Activity log",
-    "messages": "Messages & reminders"
+    "messages": "Messages & reminders",
+    "clinic": "My practice"
   },
   "roles": {
     "admin": "Administrator",
@@ -95,7 +96,24 @@
     "confirmPassword": "Confirm new password",
     "passwordRules": "At least 10 characters, including a letter and a number.",
     "passwordChanged": "Your password has been changed. Other devices have been signed out.",
-    "sessionExpired": "Your session has expired. Please sign in again."
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "noAccountYet": "No account yet?",
+    "createAccount": "Create an account",
+    "registerTitle": "Create your patient account",
+    "registerSubtitle": "You can then pick a time in the calendar. The practice confirms each request.",
+    "haveAccount": "Already have an account?",
+    "phoneHint": "You will sign in with it, and the practice can reach you on it.",
+    "alreadyRegistered": "An account already uses this phone or email. Sign in, or contact the practice to get your access back.",
+    "demoPrivacy": "This is a public demo: do not enter your real details, other visitors can see them.",
+    "demoTitle": "Try the demo",
+    "demoText": "Pick an account to sign in. All the data is made up.",
+    "demoPassword": "Password for every account:",
+    "demoAccount": {
+      "admin": "Physiotherapist (full access)",
+      "secretary": "Secretary",
+      "assistant": "Assistant physiotherapist",
+      "patient": "Patient"
+    }
   },
   "validation": {
     "REQUIRED": "This field is required.",
@@ -206,13 +224,14 @@
     "WHATSAPP_NOT_CONFIGURED": "Save the phone number ID and the access token first.",
     "WHATSAPP_TEMPLATE_MISSING": "Enter the WhatsApp template for the reminder first.",
     "MESSAGE_NOT_RETRYABLE": "This message can no longer be sent again.",
-    "SEND_FAILED": "Sending failed."
+    "SEND_FAILED": "Sending failed.",
+    "SIGNUP_CLOSED": "The practice creates its patients’ accounts itself. Contact it to get yours.",
+    "DEMO_LOCKED": "This is turned off in the demo, because all visitors share these accounts."
   },
   "home": {
     "heroEyebrow": "Physiotherapy practice",
     "heroTitle": "Recover, move better, get back to what you love",
     "heroText": "Personalised rehabilitation after surgery or injury, sports physiotherapy and pain management, with follow-up at every step.",
-    "ctaPatient": "Patient area",
     "ctaServices": "Our services",
     "servicesTitle": "How we can help",
     "servicesIntro": "Every treatment starts with a full assessment and a plan built around your goals.",
@@ -298,7 +317,8 @@
     "saved": "Changes saved.",
     "created": "Account created.",
     "details": "Details",
-    "identifierHelp": "Email or phone is required. It will be used to sign in."
+    "identifierHelp": "Email or phone is required. It will be used to sign in.",
+    "selfRegistered": "Signed up online"
   },
   "account": {
     "title": "My account",
@@ -671,7 +691,9 @@
     "contactTitle": "Find us",
     "contactText": "Patients treated at the practice receive login details to book and follow their rehabilitation online.",
     "address": "Address",
-    "phone": "Phone"
+    "phone": "Phone",
+    "contactTextSignup": "New patient or already treated here, book online: create your account and pick a free time.",
+    "bookTextSignup": "Create your account, pick a free time and the practice confirms your request."
   },
   "content": {
     "title": "Website",
@@ -874,7 +896,9 @@
       "media_uploaded": "Image or video added",
       "media_deleted": "Image or video deleted",
       "settings_messaging_updated": "Changed the message settings",
-      "settings_message_retried": "Sent a message again"
+      "settings_message_retried": "Sent a message again",
+      "user_registered": "Account opened by the patient on the website",
+      "settings_identity_updated": "Practice identity changed"
     }
   },
   "messaging": {
@@ -936,7 +960,7 @@
       "limits": "Gmail allows about 500 emails a day (2,000 with Google Workspace). If the account password changes, Google removes app passwords and a new one is needed.",
       "address": "Gmail address",
       "senderName": "Sender name",
-      "senderNameHint": "What patients see, e.g. \"Rim Hachicha Clinic\".",
+      "senderNameHint": "What patients see, e.g. \"Lakeside Clinic\".",
       "appPassword": "App password",
       "appPasswordHint": "Never shown again. It is encrypted in the database.",
       "enable": "Send emails",
@@ -1010,5 +1034,32 @@
       "attempts_other": "{{count}} attempts of {{max}}",
       "nextAttempt": "Next try at {{time}}"
     }
+  },
+  "clinic": {
+    "title": "My practice",
+    "intro": "The name, contact details and look used on the site, bills and messages.",
+    "details": "Name and contact details",
+    "detailsHelp": "Visible to everyone who visits the site.",
+    "name": "Practice name",
+    "nameAr": "Name in Arabic",
+    "nameArHelp": "Shown when the site is in Arabic.",
+    "look": "Logo and colour",
+    "lookHelp": "A square logo on a light or transparent background looks best.",
+    "logo": "Logo",
+    "chooseLogo": "Choose an image",
+    "removeLogo": "Remove",
+    "color": "Site colour",
+    "colors": {
+      "teal": "Teal",
+      "blue": "Blue",
+      "indigo": "Indigo",
+      "violet": "Violet",
+      "rose": "Red",
+      "green": "Green"
+    },
+    "signup": "New patients",
+    "allowSignup": "Visitors can create an account and request an appointment",
+    "allowSignupHelp": "You accept or decline each request. When off, only the practice creates accounts.",
+    "saved": "Changes saved. They are already visible on the site."
   }
 }

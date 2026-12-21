@@ -79,6 +79,7 @@ export function UserDetailPage({ role }: { role: 'client' | 'staff' }) {
           <div className="mt-1 flex flex-wrap gap-2">
             <Badge tone="brand">{t(`roles.${user.role}`)}</Badge>
             <Badge tone={user.isActive ? 'green' : 'red'}>{user.isActive ? t('common.active') : t('common.inactive')}</Badge>
+            {user.selfRegistered && <Badge>{t('users.selfRegistered')}</Badge>}
           </div>
         </div>
         {can('audit.read') && (

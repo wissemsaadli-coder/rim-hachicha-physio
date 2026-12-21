@@ -96,7 +96,7 @@ describe('staff agenda', () => {
       createdAt: new Date().toISOString(),
     };
     let approved = false;
-    const admin = makeUser({ id: 'a1', role: 'admin', firstName: 'Rim', permissions: ['appointments.read', 'appointments.write', 'schedule.read', 'patients.read'] });
+    const admin = makeUser({ id: 'a1', role: 'admin', firstName: 'Hela', permissions: ['appointments.read', 'appointments.write', 'schedule.read', 'patients.read'] });
     mockApi((url, init) => {
       if (url.pathname === '/api/auth/me') return { status: 200, body: { user: admin } };
       if (url.pathname === '/api/settings') return { status: 200, body: { settings } };

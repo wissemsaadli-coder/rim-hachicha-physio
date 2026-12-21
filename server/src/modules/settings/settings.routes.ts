@@ -1,9 +1,12 @@
 import { Router } from 'express';
 import { DateTime } from 'luxon';
 import { z } from 'zod';
-import { authenticate, requirePermission } from '../../middleware/auth.js';
+import { authenticate, requirePermission, requireRole } from '../../middleware/auth.js';
 import { getValidated, validate } from '../../middleware/validate.js';
-import { ClinicSettings, getClinicSettings } from '../../models/ClinicSettings.js';
+import { BRAND_COLORS, ClinicSettings, getClinicSettings } from '../../models/ClinicSettings.js';
+import { Media } from '../../models/Media.js';
+import { AppError } from '../../utils/AppError.js';
+import { objectId } from '../../utils/validation.js';
 import { audit } from '../../utils/audit.js';
 import { realtime } from '../../realtime/realtime.js';
 import { getMessagingSettings } from '../../models/MessagingSettings.js';
@@ -35,6 +38,17 @@ const updateClinicSchema = z
     clinicPhone: z.string().trim().max(30).optional(),
     clinicEmail: z.union([z.literal(''), z.string().trim().email('INVALID_EMAIL').max(254)]).optional(),
     taxId: z.string().trim().max(50).optional(),
+  })
+  .strict();
+
+/** What makes the platform this clinic's own. An empty text removes it. */
+const updateIdentitySchema = updateClinicSchema
+  .omit({ defaultSessionPrice: true, taxId: true })
+  .extend({
+    clinicNameAr: z.string().trim().max(150).optional(),
+    brandColor: z.enum(BRAND_COLORS).optional(),
+    logoId: objectId.nullable().optional(),
+    allowSignup: z.boolean().optional(),
   })
   .strict();
 
@@ -74,3 +88,19 @@ settingsRouter.put(
     res.json({ settings });
   },
 );
+
+/** Name, contact details, logo and colour of the clinic, and whether visitors can sign up. */
+settingsRouter.put('/identity', authenticate, requireRole('admin'), validate({ body: updateIdentitySchema }), async (req, res) => {
+  const { body } = getValidated<{ body: typeof updateIdentitySchema }>(req);
+  const { logoId, ...fields } = body;
+  if (logoId && !(await Media.exists({ _id: logoId, kind: 'image' }))) {
+    throw AppError.badRequest('VALIDATION_ERROR', [{ path: 'logoId', code: 'IMAGE_REQUIRED' }]);
+  }
+  const settings = await getClinicSettings();
+  settings.set(fields);
+  if (logoId !== undefined) settings.set('logo', logoId ?? undefined);
+  await settings.save();
+  await audit(req, { action: 'settings.identity_updated', metadata: { fields: Object.keys(body) } });
+  realtime.settingsChanged();
+  res.json({ settings });
+});

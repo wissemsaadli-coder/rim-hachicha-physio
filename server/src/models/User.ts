@@ -46,6 +46,8 @@ export interface IUser {
   gender?: 'female' | 'male';
   notificationSettings: NotificationSettings;
   createdBy?: Types.ObjectId;
+  /** The patient opened the account themselves on the website. */
+  selfRegistered?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -92,6 +94,7 @@ const userSchema = new Schema<IUser, UserModel, IUserMethods>(
       default: () => ({}),
     },
     createdBy: { type: Schema.Types.ObjectId, ref: 'User' },
+    selfRegistered: { type: Boolean },
   },
   {
     timestamps: true,

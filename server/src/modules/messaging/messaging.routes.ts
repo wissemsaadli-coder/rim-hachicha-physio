@@ -9,6 +9,7 @@ import { AppError } from '../../utils/AppError.js';
 import { audit } from '../../utils/audit.js';
 import { sealSecret } from '../../utils/secretBox.js';
 import { emailSchema, objectId, paginationSchema } from '../../utils/validation.js';
+import { blockedInDemo } from '../demo/demo.service.js';
 import { SUGGESTED_TEMPLATES } from './content.js';
 import { MAX_ATTEMPTS, appBaseUrl, readyChannels, sendTest } from './messaging.service.js';
 import { SendError } from './providers.js';
@@ -103,7 +104,7 @@ const updateSchema = z
   })
   .strict();
 
-messagingRouter.put('/settings', validate({ body: updateSchema }), async (req, res) => {
+messagingRouter.put('/settings', blockedInDemo, validate({ body: updateSchema }), async (req, res) => {
   const { body } = getValidated<{ body: typeof updateSchema }>(req);
   const s = await getMessagingSettings(true);
   const changed: string[] = [];
@@ -166,7 +167,7 @@ const testSchema = z
   })
   .strict();
 
-messagingRouter.post('/test', validate({ body: testSchema }), async (req, res) => {
+messagingRouter.post('/test', blockedInDemo, validate({ body: testSchema }), async (req, res) => {
   const { body } = getValidated<{ body: typeof testSchema }>(req);
   if (body.channel === 'email' && !emailSchema.safeParse(body.to).success) throw AppError.badRequest('INVALID_EMAIL');
   try {

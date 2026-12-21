@@ -3,6 +3,7 @@ import { Logo } from '../../components/Logo';
 import { formatDay, fullName } from '../../lib/format';
 import { useDocumentTitle } from '../../lib/useDocumentTitle';
 import { formatMoney } from '../../lib/money';
+import { clinicName } from '../clinic/brand';
 import type { Invoice, Issuer, PatientRef } from '../../lib/types';
 import { InvoiceStatusBadge } from './InvoiceStatusBadge';
 
@@ -27,7 +28,7 @@ export function InvoiceDocument({ invoice, issuer, patient }: Props) {
           <div className="mb-3">
             <Logo />
           </div>
-          <p className="font-semibold text-slate-900">{issuer.name}</p>
+          <p className="font-semibold text-slate-900">{clinicName(issuer, lang)}</p>
           {issuer.address && <p className="whitespace-pre-line">{issuer.address}</p>}
           {issuer.phone && (
             <p>

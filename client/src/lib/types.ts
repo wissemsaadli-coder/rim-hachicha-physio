@@ -32,6 +32,8 @@ export interface User {
   dateOfBirth?: string;
   gender?: 'female' | 'male';
   notificationSettings?: NotificationSettings;
+  /** Opened the account on the website. */
+  selfRegistered?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -65,6 +67,11 @@ export interface ClinicSettings {
   /** Millimes. */
   defaultSessionPrice: number;
   clinicName: string;
+  clinicNameAr?: string;
+  /** Id of an image in the media library. */
+  logo?: string;
+  brandColor: BrandColor;
+  allowSignup: boolean;
   clinicAddress?: string;
   clinicPhone?: string;
   clinicEmail?: string;
@@ -242,6 +249,7 @@ export interface Invoice {
 
 export interface Issuer {
   name: string;
+  nameAr?: string;
   address?: string;
   phone?: string;
   email?: string;
@@ -295,8 +303,17 @@ export interface ContentPage {
   updatedAt: string;
 }
 
+export type BrandColor = 'teal' | 'blue' | 'indigo' | 'violet' | 'rose' | 'green';
+
 export interface ClinicInfo {
   name: string;
+  nameAr?: string;
+  logoUrl?: string;
+  brandColor: BrandColor;
+  /** Visitors can open a patient account. */
+  allowSignup: boolean;
+  /** A demo installation, with shared accounts. */
+  demo: boolean;
   address?: string;
   phone?: string;
   email?: string;

@@ -30,6 +30,11 @@ const envSchema = z.object({
   MESSAGING_ENCRYPTION_KEY: z.string().min(32, 'MESSAGING_ENCRYPTION_KEY must be at least 32 characters').optional(),
   /** Set to "false" to stop the background sender (e.g. on extra API instances). */
   MESSAGING_WORKER: z.enum(['true', 'false']).default('true'),
+  /** "true" on a sales demo only: see modules/demo. A real clinic never sets it. */
+  DEMO_MODE: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).optional(),
 });
 

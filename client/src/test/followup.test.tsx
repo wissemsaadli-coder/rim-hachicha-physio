@@ -6,7 +6,7 @@ import { formatMoney, parseMoney } from '../lib/money';
 import type { Invoice, TreatmentPlan, TreatmentSession } from '../lib/types';
 import { makeUser, mockApi, renderApp } from './utils';
 
-const settings = { timezone: 'Africa/Tunis', sessionDurationMinutes: 60, defaultCapacity: 3, defaultSessionPrice: 35000, clinicName: 'Cabinet Rim Hachicha' };
+const settings = { timezone: 'Africa/Tunis', sessionDurationMinutes: 60, defaultCapacity: 3, defaultSessionPrice: 35000, clinicName: 'Cabinet Exemple' };
 
 const plan: TreatmentPlan = {
   id: 'p1',
@@ -101,7 +101,7 @@ describe('patient follow-up', () => {
 });
 
 describe('billing for the team', () => {
-  const admin = makeUser({ id: 'a1', role: 'admin', firstName: 'Rim', lastName: 'Hachicha', permissions: ['billing.read', 'billing.write', 'patients.read'] });
+  const admin = makeUser({ id: 'a1', role: 'admin', firstName: 'Hela', lastName: 'Karoui', permissions: ['billing.read', 'billing.write', 'patients.read'] });
 
   it('records a payment and refuses more than what is left', async () => {
     let posted: unknown;
@@ -111,7 +111,7 @@ describe('billing for the team', () => {
       if (url.pathname === '/api/invoices/i1' && init.method === 'GET')
         return {
           status: 200,
-          body: { invoice: { ...invoice, patient: { id: 'u1', firstName: 'Amine', lastName: 'Ben Salah' } }, issuer: { name: 'Cabinet Rim Hachicha' } },
+          body: { invoice: { ...invoice, patient: { id: 'u1', firstName: 'Amine', lastName: 'Ben Salah' } }, issuer: { name: 'Cabinet Exemple' } },
         };
       if (url.pathname === '/api/invoices/i1/payments' && init.method === 'POST') {
         posted = JSON.parse(String(init.body));

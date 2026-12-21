@@ -5,7 +5,7 @@ import type { MessagingSettings, MessageLog } from '../features/messaging/api';
 import { makeUser, mockApi, renderApp } from './utils';
 
 const clinic = { timezone: 'Africa/Tunis', sessionDurationMinutes: 60, defaultCapacity: 3, bookingWindowDays: 60 };
-const admin = makeUser({ id: 'a1', role: 'admin', firstName: 'Rim', lastName: 'Hachicha', email: 'rim@example.com' });
+const admin = makeUser({ id: 'a1', role: 'admin', firstName: 'Hela', lastName: 'Karoui', email: 'hela@example.com' });
 
 const baseSettings = (): MessagingSettings => ({
   email: { enabled: false, gmailAddress: '', senderName: '', appPasswordSet: false },
@@ -70,7 +70,7 @@ describe('admin messages page', () => {
     const card = (await screen.findByRole('heading', { name: 'E-mail (Gmail)' })).closest('div.rounded-2xl') as HTMLElement;
     expect(within(card).getByText('Désactivé')).toBeInTheDocument();
     // Each screen names itself in the browser tab.
-    expect(document.title).toBe('Messages et rappels · Rim Hachicha');
+    expect(document.title).toBe('Messages et rappels · Cabinet de kinésithérapie');
     expect(screen.getByText(/Aucun canal n'est activé/)).toBeInTheDocument();
     // Nothing to test until credentials are saved.
     expect(within(card).getByRole('button', { name: 'Envoyer' })).toBeDisabled();
@@ -92,11 +92,11 @@ describe('admin messages page', () => {
     // The provider's own words help when Gmail refuses.
     const send = within(card).getByRole('button', { name: 'Envoyer' });
     expect(send).toBeEnabled();
-    expect(within(card).getByLabelText('Adresse de test')).toHaveValue('rim@example.com');
+    expect(within(card).getByLabelText('Adresse de test')).toHaveValue('hela@example.com');
     await userEvent.click(send);
     expect(await within(card).findByText(/Gmail a refusé la connexion/)).toBeInTheDocument();
     expect(within(card).getByText(/535-5.7.8/)).toBeInTheDocument();
-    expect(tests[0]).toEqual({ channel: 'email', to: 'rim@example.com', language: 'fr' });
+    expect(tests[0]).toEqual({ channel: 'email', to: 'hela@example.com', language: 'fr' });
   });
 
   it('shows field errors from the server and keeps a saved token unless asked to remove it', async () => {
@@ -121,7 +121,7 @@ describe('admin messages page', () => {
             settings,
             suggestedTemplates: { fr: { 'appointment.approved': 'Bonjour {{patient_name}}, confirmé.' }, ar: {}, en: {} },
             patientEvents: [],
-            appUrl: 'https://rim.example.com',
+            appUrl: 'https://clinic.example.com',
           },
         };
       }
