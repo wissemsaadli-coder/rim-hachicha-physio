@@ -108,6 +108,7 @@ export function UsersPage({ role }: { role: 'client' | 'staff' }) {
                     <p>{t('users.lastLogin')}</p>
                     <p className="font-medium text-slate-700">{u.lastLoginAt ? formatDate(u.lastLoginAt, i18n.language) : t('users.never')}</p>
                   </div>
+                  {u.selfRegistered && <Badge>{t('users.selfRegistered')}</Badge>}
                   {!u.isActive && <Badge tone="red">{t('common.inactive')}</Badge>}
                   <ChevronRight className="size-4 text-slate-400 rtl:-scale-x-100" aria-hidden />
                 </Link>

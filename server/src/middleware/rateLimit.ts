@@ -14,6 +14,15 @@ export const apiLimiter = rateLimit({
   handler,
 });
 
+/** New accounts per IP. Successful ones count too, so nobody can fill the patient list. */
+export const signupLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: isTest ? 1000 : 10,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  handler,
+});
+
 /** Strict limit for login and password endpoints, against credential stuffing. */
 export const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,

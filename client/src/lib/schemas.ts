@@ -24,6 +24,24 @@ export const userFormSchema = z
   })
   .refine((d) => Boolean(d.email || d.phone), { message: 'EMAIL_OR_PHONE_REQUIRED', path: ['email'] });
 
+/** Sign-up on the website: the clinic needs a phone number to call back. */
+export const registerFormSchema = z.object({
+  firstName: z.string().trim().min(1, 'REQUIRED').max(80),
+  lastName: z.string().trim().min(1, 'REQUIRED').max(80),
+  phone: z
+    .string()
+    .trim()
+    .min(1, 'REQUIRED')
+    .refine((v) => phoneRegex.test(v.replace(/[\s.\-()]/g, '')), 'INVALID_PHONE'),
+  email: z
+    .string()
+    .trim()
+    .refine((v) => !v || z.string().email().safeParse(v).success, 'INVALID_EMAIL'),
+  password: passwordSchema,
+});
+
+export type RegisterFormValues = z.infer<typeof registerFormSchema>;
+
 export type UserFormValues = z.infer<typeof userFormSchema>;
 
 export const changePasswordFormSchema = z

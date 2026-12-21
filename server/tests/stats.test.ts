@@ -159,7 +159,7 @@ describe('activity log', () => {
   });
 
   it('lists who did what, newest first, with filters', async () => {
-    const admin = await signedIn({ role: 'admin', firstName: 'Rim', lastName: 'Hachicha' });
+    const admin = await signedIn({ role: 'admin', firstName: 'Hela', lastName: 'Karoui' });
     const created = await admin.agent.post('/api/users').send({ role: 'client', firstName: 'Sami', lastName: 'Trabelsi', email: 'sami@example.com' });
     expect(created.status).toBe(201);
     const sami = created.body.user.id as string;
@@ -169,7 +169,7 @@ describe('activity log', () => {
 
     const all = await admin.agent.get('/api/audit');
     expect(all.status).toBe(200);
-    expect(all.body.items[0]).toMatchObject({ action: 'invoice.created', actor: { firstName: 'Rim', role: 'admin' } });
+    expect(all.body.items[0]).toMatchObject({ action: 'invoice.created', actor: { firstName: 'Hela', role: 'admin' } });
     expect(all.body.total).toBeGreaterThanOrEqual(4); // logins, account, two bills
 
     const billing = await admin.agent.get('/api/audit?category=billing');

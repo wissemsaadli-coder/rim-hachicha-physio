@@ -7,7 +7,7 @@
 import type { Permission } from '../../config/permissions.js';
 import type { Language } from '../../models/User.js';
 
-export const DEMO_PASSWORD = 'Demo-Pass-2026';
+export { DEMO_PASSWORD } from '../../config/demo.js';
 
 export interface DemoStaff {
   key: string;
@@ -20,9 +20,9 @@ export interface DemoStaff {
 }
 
 export const ADMIN_PROFILE = {
-  firstName: 'Rim',
-  lastName: 'Hachicha',
-  email: 'rim.hachicha@example.com',
+  firstName: 'Hela',
+  lastName: 'Karoui',
+  email: 'hela.karoui@example.com',
   phone: '+21698111222',
   gender: 'female' as const,
 };
@@ -404,7 +404,7 @@ export interface DemoPatient {
   time: string;
   isActive?: boolean;
   /** Who usually treats the patient. */
-  therapist?: 'rim' | 'youssef';
+  therapist?: 'admin' | 'youssef';
 }
 
 export const PATIENTS: DemoPatient[] = [
@@ -440,7 +440,8 @@ export const REQUEST_NOTES = [
 export const CANCEL_REASONS = ['Empêchement professionnel', 'Malade, je préfère décaler', undefined];
 
 export const CLINIC = {
-  clinicName: 'Cabinet de kinésithérapie Rim Hachicha',
+  clinicName: 'Cabinet Démo',
+  clinicNameAr: 'عيادة تجريبية',
   clinicAddress: '15 avenue Habib Bourguiba, 2078 La Marsa',
   clinicPhone: '+216 71 000 000',
   clinicEmail: 'contact@example.com',

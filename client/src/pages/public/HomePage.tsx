@@ -2,6 +2,7 @@ import { Activity, ArrowRight, Bone, Brain, CalendarCheck, ClipboardList, Dumbbe
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { PageCard, pagePath } from '../../components/public/PageCard';
+import { useBookingLink } from '../../features/clinic/brand';
 import { useClinicInfo, usePublicPages } from '../../features/content/api';
 import { pageIcon } from '../../features/content/icons';
 import { pageText } from '../../features/content/localize';
@@ -25,6 +26,7 @@ export function HomePage() {
   const { data: servicePages } = usePublicPages('service');
   const { data: conditions } = usePublicPages('condition');
   const { data: clinic } = useClinicInfo();
+  const booking = useBookingLink();
   useDocumentTitle(undefined, t('home.heroText'));
   // Services written by the clinic replace the built-in ones once published.
   const services = servicePages?.length
@@ -45,8 +47,8 @@ export function HomePage() {
             <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{t('home.heroTitle')}</h1>
             <p className="mt-5 max-w-xl text-lg text-slate-600">{t('home.heroText')}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/login" className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-700 px-6 font-medium text-white shadow-sm hover:bg-brand-800">
-                {t('home.ctaPatient')}
+              <Link {...booking} className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-700 px-6 font-medium text-white shadow-sm hover:bg-brand-800">
+                {t('site.bookCta')}
                 <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden />
               </Link>
               <a href="#services" className="inline-flex h-12 items-center rounded-lg bg-white px-6 font-medium text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">
@@ -150,8 +152,8 @@ export function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-2">
           <div>
             <h2 id="contact-title" className="text-3xl font-bold tracking-tight">{t('site.contactTitle')}</h2>
-            <p className="mt-3 text-brand-100">{t('site.contactText')}</p>
-            <Link to="/login" className="mt-6 inline-flex h-12 items-center gap-2 rounded-lg bg-white px-6 font-medium text-brand-900 hover:bg-brand-50">
+            <p className="mt-3 text-brand-100">{t(clinic?.allowSignup ? 'site.contactTextSignup' : 'site.contactText')}</p>
+            <Link {...booking} className="mt-6 inline-flex h-12 items-center gap-2 rounded-lg bg-white px-6 font-medium text-brand-900 hover:bg-brand-50">
               <CalendarCheck className="size-4" aria-hidden />
               {t('site.bookCta')}
             </Link>

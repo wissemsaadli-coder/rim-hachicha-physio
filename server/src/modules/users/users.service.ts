@@ -5,6 +5,7 @@ import { AppError } from '../../utils/AppError.js';
 import { audit } from '../../utils/audit.js';
 import { generateTemporaryPassword } from '../../utils/crypto.js';
 import { escapeRegex } from '../../utils/validation.js';
+import { assertNotDemoAccount } from '../demo/demo.service.js';
 import { revokeAllSessions } from '../auth/auth.service.js';
 import type { z } from 'zod';
 import type { createUserSchema, listUsersQuerySchema, updateUserSchema } from './users.schemas.js';
@@ -101,6 +102,7 @@ export async function updateUser(req: Request, actor: UserDocument, id: string, 
     else if (input[key] !== undefined) user.set(key, input[key]);
   }
 
+  if ((['email', 'phone', 'isActive', 'permissions'] as const).some((k) => user.isModified(k))) await assertNotDemoAccount(user);
   const deactivated = user.isModified('isActive') && !user.isActive;
   const permissionsChanged = user.isModified('permissions');
   await user.save();
@@ -124,6 +126,7 @@ export async function resetPassword(req: Request, actor: UserDocument, id: strin
   if (!user) throw AppError.notFound('USER_NOT_FOUND');
   assertCanManageRole(actor, user.role, 'write');
   if (String(user._id) === String(actor._id)) throw AppError.badRequest('USE_CHANGE_PASSWORD');
+  await assertNotDemoAccount(user);
 
   const temporaryPassword = generateTemporaryPassword();
   await user.setPassword(temporaryPassword);

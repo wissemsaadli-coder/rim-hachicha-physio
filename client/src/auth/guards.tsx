@@ -28,14 +28,14 @@ export function RequirePermission({ permission, children }: { permission: Permis
   return children ?? <Outlet />;
 }
 
-/** For the login page: signed-in users go straight to their space. */
-export function RedirectIfAuthenticated({ children }: { children: ReactNode }) {
+/** For the login and sign-up pages: signed-in users go where they were heading, or to `fallback`. */
+export function RedirectIfAuthenticated({ children, fallback = '/app' }: { children: ReactNode; fallback?: string }) {
   const { user, isLoading } = useAuth();
   const location = useLocation();
   if (isLoading) return <PageLoader />;
   if (user) {
     const from = (location.state as { from?: string } | null)?.from;
-    return <Navigate to={from && from.startsWith('/app') ? from : '/app'} replace />;
+    return <Navigate to={from && from.startsWith('/app') ? from : fallback} replace />;
   }
   return children;
 }

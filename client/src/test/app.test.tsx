@@ -159,7 +159,7 @@ describe('role-based navigation', () => {
 
 describe('creating a patient', () => {
   it('requires a phone or email, then shows the temporary password', async () => {
-    const admin = makeUser({ id: 'a1', role: 'admin', firstName: 'Rim', permissions: ['patients.read', 'patients.write'] });
+    const admin = makeUser({ id: 'a1', role: 'admin', firstName: 'Hela', permissions: ['patients.read', 'patients.write'] });
     let postedBody: Record<string, unknown> | undefined;
     mockApi((url, init) => {
       if (url.pathname === '/api/auth/me') return { status: 200, body: { user: admin } };

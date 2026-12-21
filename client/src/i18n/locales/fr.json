@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Rim Hachicha",
+    "appName": "Cabinet de kinésithérapie",
     "appTagline": "Kinésithérapie",
     "loading": "Chargement…",
     "save": "Enregistrer",
@@ -55,10 +55,11 @@
     "content": "Site web",
     "footerNavigation": "Liens du site",
     "activity": "Journal d'activité",
-    "messages": "Messages et rappels"
+    "messages": "Messages et rappels",
+    "clinic": "Mon cabinet"
   },
   "roles": {
-    "admin": "Administratrice",
+    "admin": "Administrateur",
     "staff": "Équipe",
     "client": "Patient"
   },
@@ -95,7 +96,24 @@
     "confirmPassword": "Confirmer le nouveau mot de passe",
     "passwordRules": "Au moins 10 caractères, dont une lettre et un chiffre.",
     "passwordChanged": "Votre mot de passe a été modifié. Vos autres appareils ont été déconnectés.",
-    "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter."
+    "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+    "noAccountYet": "Pas encore de compte ?",
+    "createAccount": "Créer un compte",
+    "registerTitle": "Créer votre compte patient",
+    "registerSubtitle": "Vous pourrez ensuite choisir un créneau dans le calendrier. Le cabinet confirme chaque demande.",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "phoneHint": "Il vous servira à vous connecter, et au cabinet à vous joindre.",
+    "alreadyRegistered": "Un compte existe déjà avec ce téléphone ou cet e-mail. Connectez-vous, ou contactez le cabinet pour récupérer l'accès.",
+    "demoPrivacy": "Ceci est une démonstration publique : n'entrez pas vos vraies coordonnées, les autres visiteurs peuvent les voir.",
+    "demoTitle": "Essayer la démo",
+    "demoText": "Choisissez un compte pour entrer. Toutes les données sont fictives.",
+    "demoPassword": "Mot de passe de tous les comptes :",
+    "demoAccount": {
+      "admin": "Kinésithérapeute (accès complet)",
+      "secretary": "Secrétaire",
+      "assistant": "Kinésithérapeute assistant",
+      "patient": "Patient"
+    }
   },
   "validation": {
     "REQUIRED": "Ce champ est obligatoire.",
@@ -206,13 +224,14 @@
     "WHATSAPP_NOT_CONFIGURED": "Enregistrez d'abord l'identifiant du numéro et le jeton d'accès.",
     "WHATSAPP_TEMPLATE_MISSING": "Indiquez d'abord le modèle WhatsApp du rappel.",
     "MESSAGE_NOT_RETRYABLE": "Ce message ne peut plus être renvoyé.",
-    "SEND_FAILED": "L'envoi a échoué."
+    "SEND_FAILED": "L'envoi a échoué.",
+    "SIGNUP_CLOSED": "Le cabinet crée lui-même les comptes de ses patients. Contactez-le pour obtenir le vôtre.",
+    "DEMO_LOCKED": "Cette action est désactivée dans la démo, car tous les visiteurs partagent ces comptes."
   },
   "home": {
     "heroEyebrow": "Cabinet de kinésithérapie",
     "heroTitle": "Récupérer, mieux bouger, retrouver ce que vous aimez",
     "heroText": "Rééducation personnalisée après une opération ou une blessure, kinésithérapie du sport et prise en charge de la douleur, avec un suivi à chaque étape.",
-    "ctaPatient": "Espace patient",
     "ctaServices": "Nos soins",
     "servicesTitle": "Nos domaines de prise en charge",
     "servicesIntro": "Chaque traitement commence par un bilan complet et un programme construit autour de vos objectifs.",
@@ -283,7 +302,7 @@
     "never": "Jamais",
     "createdOn": "Créé le",
     "permissions": "Autorisations",
-    "permissionsHelp": "Choisissez ce que cette personne peut faire. L'administratrice peut toujours tout faire.",
+    "permissionsHelp": "Choisissez ce que cette personne peut faire. L'administrateur peut toujours tout faire.",
     "contact": "Contact",
     "searchPlaceholder": "Rechercher par nom, e-mail ou téléphone",
     "empty": "Aucun compte pour le moment.",
@@ -298,7 +317,8 @@
     "saved": "Modifications enregistrées.",
     "created": "Compte créé.",
     "details": "Détails",
-    "identifierHelp": "Un e-mail ou un téléphone est obligatoire. Il servira à se connecter."
+    "identifierHelp": "Un e-mail ou un téléphone est obligatoire. Il servira à se connecter.",
+    "selfRegistered": "Inscrit en ligne"
   },
   "account": {
     "title": "Mon compte",
@@ -671,7 +691,9 @@
     "contactTitle": "Nous trouver",
     "contactText": "Les patients suivis au cabinet reçoivent leurs identifiants pour réserver et suivre leur rééducation en ligne.",
     "address": "Adresse",
-    "phone": "Téléphone"
+    "phone": "Téléphone",
+    "contactTextSignup": "Nouveau patient ou déjà suivi au cabinet, réservez en ligne : créez votre compte et choisissez un créneau libre.",
+    "bookTextSignup": "Créez votre compte, choisissez un créneau libre et le cabinet confirme votre demande."
   },
   "content": {
     "title": "Site web",
@@ -874,7 +896,9 @@
       "media_uploaded": "Image ou vidéo ajoutée",
       "media_deleted": "Image ou vidéo supprimée",
       "settings_messaging_updated": "Réglages des messages modifiés",
-      "settings_message_retried": "Message renvoyé"
+      "settings_message_retried": "Message renvoyé",
+      "user_registered": "Compte créé par le patient sur le site",
+      "settings_identity_updated": "Identité du cabinet modifiée"
     }
   },
   "messaging": {
@@ -936,7 +960,7 @@
       "limits": "Gmail limite l'envoi à environ 500 e-mails par jour (2 000 avec Google Workspace). Si le mot de passe du compte change, Google supprime les mots de passe d'application : il faudra en créer un nouveau.",
       "address": "Adresse Gmail",
       "senderName": "Nom de l'expéditeur",
-      "senderNameHint": "Ce que voient les patients, par ex. « Cabinet Rim Hachicha ».",
+      "senderNameHint": "Ce que voient les patients, par ex. « Cabinet du Lac ».",
       "appPassword": "Mot de passe d'application",
       "appPasswordHint": "Jamais réaffiché. Il est chiffré dans la base de données.",
       "enable": "Envoyer les e-mails",
@@ -1010,5 +1034,32 @@
       "attempts_other": "{{count}} tentatives sur {{max}}",
       "nextAttempt": "Nouvel essai à {{time}}"
     }
+  },
+  "clinic": {
+    "title": "Mon cabinet",
+    "intro": "Le nom, les coordonnées et le style affichés sur le site, les factures et les messages.",
+    "details": "Identité et coordonnées",
+    "detailsHelp": "Visibles par tous les visiteurs du site.",
+    "name": "Nom du cabinet",
+    "nameAr": "Nom en arabe",
+    "nameArHelp": "Affiché quand le site est en arabe.",
+    "look": "Logo et couleur",
+    "lookHelp": "Un logo carré sur fond clair ou transparent rend le mieux.",
+    "logo": "Logo",
+    "chooseLogo": "Choisir une image",
+    "removeLogo": "Retirer",
+    "color": "Couleur du site",
+    "colors": {
+      "teal": "Turquoise",
+      "blue": "Bleu",
+      "indigo": "Indigo",
+      "violet": "Violet",
+      "rose": "Rouge",
+      "green": "Vert"
+    },
+    "signup": "Nouveaux patients",
+    "allowSignup": "Les visiteurs peuvent créer un compte et demander un rendez-vous",
+    "allowSignupHelp": "Vous acceptez ou refusez chaque demande. Sinon, seul le cabinet crée les comptes.",
+    "saved": "Modifications enregistrées. Elles sont déjà visibles sur le site."
   }
 }

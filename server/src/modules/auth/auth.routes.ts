@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import { effectivePermissions } from '../../config/permissions.js';
 import { authenticate } from '../../middleware/auth.js';
-import { authLimiter } from '../../middleware/rateLimit.js';
+import { authLimiter, signupLimiter } from '../../middleware/rateLimit.js';
 import { getValidated, validate } from '../../middleware/validate.js';
 import type { UserDocument } from '../../models/User.js';
-import { changePasswordSchema, loginSchema, updateMeSchema } from './auth.schemas.js';
+import { changePasswordSchema, loginSchema, registerSchema, updateMeSchema } from './auth.schemas.js';
 import * as authService from './auth.service.js';
 import { REFRESH_COOKIE, clearAuthCookies, setAuthCookies } from './tokens.js';
 
@@ -19,6 +19,14 @@ authRouter.post('/login', authLimiter, validate({ body: loginSchema }), async (r
   const { user, tokens } = await authService.login(req, body.identifier, body.password, body.rememberMe);
   setAuthCookies(res, tokens.accessToken, tokens.refreshToken, tokens.refreshExpires, tokens.rememberMe);
   res.json({ user: serializeSessionUser(user) });
+});
+
+/** Opens a patient account and signs it in, when the clinic allows it. */
+authRouter.post('/register', signupLimiter, validate({ body: registerSchema }), async (req, res) => {
+  const { body } = getValidated<{ body: typeof registerSchema }>(req);
+  const { user, tokens } = await authService.register(req, body);
+  setAuthCookies(res, tokens.accessToken, tokens.refreshToken, tokens.refreshExpires, tokens.rememberMe);
+  res.status(201).json({ user: serializeSessionUser(user) });
 });
 
 authRouter.post('/refresh', async (req, res) => {

@@ -2,6 +2,7 @@ import { createApp } from './app.js';
 import { connectDatabase, disconnectDatabase } from './config/db.js';
 import { env, isProduction } from './config/env.js';
 import { logger } from './config/logger.js';
+import { checkDemoSetup } from './modules/demo/demo.service.js';
 import { startMessagingWorker, stopMessagingWorker } from './modules/messaging/messaging.service.js';
 import { closeRealtime, initRealtime } from './realtime/realtime.js';
 
@@ -12,6 +13,7 @@ async function main() {
     logger.warn('TRUST_PROXY is 0: set it to the number of proxies in front of the API (usually 1) when deployed behind one');
   }
   await connectDatabase(env.MONGODB_URI);
+  await checkDemoSetup();
   const app = createApp();
   const server = app.listen(env.PORT, () => logger.info(`API listening on http://localhost:${env.PORT}`));
   initRealtime(server);

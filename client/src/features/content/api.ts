@@ -28,10 +28,33 @@ export function usePublicPage(slug: string) {
   });
 }
 
+const CLINIC_CACHE = 'clinic';
+
+/** The clinic as last seen on this device, so its name and colours show from the first frame. */
+export function cachedClinic(): ClinicInfo | undefined {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CLINIC_CACHE) ?? 'null') as ClinicInfo | null;
+    return saved?.name ? saved : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function useClinicInfo() {
   return useQuery({
     queryKey: contentKeys.clinic,
-    queryFn: () => api.get<{ clinic: ClinicInfo }>('/content/clinic').then((r) => r.clinic),
+    queryFn: async () => {
+      const { clinic } = await api.get<{ clinic: ClinicInfo }>('/content/clinic');
+      try {
+        localStorage.setItem(CLINIC_CACHE, JSON.stringify(clinic));
+      } catch {
+        /* private browsing: just not remembered */
+      }
+      return clinic;
+    },
+    initialData: cachedClinic,
+    // Shown at once, but always checked again.
+    initialDataUpdatedAt: 0,
     staleTime: 30 * 60 * 1000,
   });
 }

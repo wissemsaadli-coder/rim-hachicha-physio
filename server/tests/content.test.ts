@@ -176,7 +176,7 @@ describe('content pages', () => {
     const a = await admin();
     await a.put('/api/settings/clinic').send({ clinicPhone: '+216 74 000 000' });
     const res = await agent().get('/api/content/clinic');
-    expect(res.body.clinic).toMatchObject({ name: 'Cabinet de kinésithérapie Rim Hachicha', phone: '+216 74 000 000' });
+    expect(res.body.clinic).toMatchObject({ name: 'Cabinet de kinésithérapie', phone: '+216 74 000 000' });
     expect(res.body.clinic.taxId).toBeUndefined();
   });
 });

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { NOTIFICATION_TYPES } from '../../models/Notification.js';
-import { languageSchema, passwordSchema } from '../../utils/validation.js';
+import { emailSchema, languageSchema, passwordSchema, phoneSchema } from '../../utils/validation.js';
 
 export const loginSchema = z
   .object({
@@ -8,6 +8,18 @@ export const loginSchema = z
     identifier: z.string().trim().min(3).max(254),
     password: z.string().min(1).max(128),
     rememberMe: z.boolean().optional().default(false),
+  })
+  .strict();
+
+/** A visitor opening a patient account. The phone is required so the clinic can call back. */
+export const registerSchema = z
+  .object({
+    firstName: z.string().trim().min(1, 'REQUIRED').max(80),
+    lastName: z.string().trim().min(1, 'REQUIRED').max(80),
+    phone: phoneSchema,
+    email: emailSchema.optional(),
+    password: passwordSchema,
+    preferredLanguage: languageSchema.default('fr'),
   })
   .strict();
 

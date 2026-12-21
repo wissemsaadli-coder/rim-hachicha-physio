@@ -3,12 +3,13 @@ import { Types } from 'mongoose';
 import { z } from 'zod';
 import { authenticate, requirePermission } from '../../middleware/auth.js';
 import { getValidated, validate } from '../../middleware/validate.js';
-import { getClinicSettings } from '../../models/ClinicSettings.js';
+import { ClinicSettings, getClinicSettings } from '../../models/ClinicSettings.js';
 import { ContentPage, PAGE_KINDS, SLUG_RE, type ContentPageDocument } from '../../models/ContentPage.js';
 import { Media } from '../../models/Media.js';
 import { AppError } from '../../utils/AppError.js';
 import { audit } from '../../utils/audit.js';
 import { objectId } from '../../utils/validation.js';
+import { blockedInDemo, isDemo } from '../demo/demo.service.js';
 import { deleteStored, parseVideoUrl, receiveUpload, sendStored } from './media.js';
 
 // ---------- Public ----------
@@ -54,11 +55,24 @@ publicContentRouter.get('/pages/:slug', validate({ params: slugParams }), async 
   res.json({ page: publicPage(page as ContentPageDocument, true) });
 });
 
-/** Contact details for the site footer and contact section. */
+/** Name, look and contact details of the clinic, for every page of the site. */
 publicContentRouter.get('/clinic', async (_req, res) => {
   const s = await getClinicSettings();
-  res.set('Cache-Control', 'public, max-age=300');
-  res.json({ clinic: { name: s.clinicName, address: s.clinicAddress, phone: s.clinicPhone, email: s.clinicEmail } });
+  // Revalidated each time, so a new name or colour shows at once.
+  res.set('Cache-Control', 'no-cache');
+  res.json({
+    clinic: {
+      name: s.clinicName,
+      nameAr: s.clinicNameAr || undefined,
+      address: s.clinicAddress,
+      phone: s.clinicPhone,
+      email: s.clinicEmail,
+      logoUrl: s.logo ? `/api/media/${String(s.logo)}/file` : undefined,
+      brandColor: s.brandColor,
+      allowSignup: s.allowSignup,
+      demo: isDemo(s),
+    },
+  });
 });
 
 const idParams = z.object({ id: objectId });
@@ -214,7 +228,7 @@ mediaAdminRouter.get('/', validate({ query: mediaListQuery }), async (req, res) 
   res.json({ items });
 });
 
-mediaAdminRouter.post('/', async (req, res) => {
+mediaAdminRouter.post('/', blockedInDemo, async (req, res) => {
   if (!req.is('multipart/form-data')) throw AppError.badRequest('FILE_REQUIRED');
   const file = await receiveUpload(req);
   const media = await Media.create({ ...file, uploadedBy: req.user!._id });
@@ -234,7 +248,7 @@ mediaAdminRouter.patch('/:id', validate({ params: idParams, body: altSchema }), 
 mediaAdminRouter.delete('/:id', validate({ params: idParams }), async (req, res) => {
   const { params } = getValidated<{ params: typeof idParams }>(req);
   const used = await ContentPage.exists({ $or: [{ coverImage: params.id }, { 'gallery.media': params.id }, { 'videos.media': params.id }] });
-  if (used) throw AppError.conflict('MEDIA_IN_USE');
+  if (used || (await ClinicSettings.exists({ logo: params.id }))) throw AppError.conflict('MEDIA_IN_USE');
   const media = await Media.findByIdAndDelete(params.id);
   if (!media) throw AppError.notFound('MEDIA_NOT_FOUND');
   await deleteStored(media.fileId);

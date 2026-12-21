@@ -8,7 +8,7 @@ import { latestSocket } from './fakeSocket';
 import { makeUser, mockApi, renderApp } from './utils';
 
 const settings = { timezone: 'Africa/Tunis', sessionDurationMinutes: 60, defaultCapacity: 3, bookingWindowDays: 60 };
-const admin = makeUser({ id: 'a1', role: 'admin', firstName: 'Rim', lastName: 'Hachicha', email: 'rim@example.com', permissions: ['appointments.read', 'appointments.write'] });
+const admin = makeUser({ id: 'a1', role: 'admin', firstName: 'Hela', lastName: 'Karoui', email: 'hela@example.com', permissions: ['appointments.read', 'appointments.write'] });
 
 const request: AppNotification = {
   id: 'n1',

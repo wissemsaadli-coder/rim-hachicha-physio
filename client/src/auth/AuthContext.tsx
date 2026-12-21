@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiError, api, setSessionExpiredHandler } from '../lib/api';
-import type { Permission, User } from '../lib/types';
+import type { Language, Permission, User } from '../lib/types';
 
 interface LoginInput {
   identifier: string;
@@ -10,10 +10,21 @@ interface LoginInput {
   rememberMe: boolean;
 }
 
+interface RegisterInput {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email?: string;
+  password: string;
+  preferredLanguage: Language;
+}
+
 interface AuthContextValue {
   user: User | null;
   isLoading: boolean;
   login: (input: LoginInput) => Promise<User>;
+  /** Opens a patient account and signs it in. */
+  register: (input: RegisterInput) => Promise<User>;
   logout: () => Promise<void>;
   setUser: (user: User) => void;
   can: (permission: Permission) => boolean;
@@ -83,6 +94,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [loginMutation, switchUser],
   );
 
+  const register = useCallback(
+    async (input: RegisterInput) => {
+      const { user: u } = await api.post<{ user: User }>('/auth/register', input);
+      switchUser(u);
+      return u;
+    },
+    [switchUser],
+  );
+
   const logout = useCallback(async () => {
     try {
       await api.post('/auth/logout');
@@ -98,11 +118,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       isLoading,
       login,
+      register,
       logout,
       setUser,
       can: (p) => Boolean(user?.permissions.includes(p)),
     }),
-    [user, isLoading, login, logout, setUser],
+    [user, isLoading, login, register, logout, setUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

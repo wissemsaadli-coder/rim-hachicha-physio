@@ -5,8 +5,8 @@ import type { Role } from '../../config/permissions.js';
 
 export const ACCESS_COOKIE = 'access_token';
 export const REFRESH_COOKIE = 'refresh_token';
-const JWT_ISSUER = 'rim-physio-api';
-const JWT_AUDIENCE = 'rim-physio-web';
+const JWT_ISSUER = 'physio-platform-api';
+const JWT_AUDIENCE = 'physio-platform-web';
 
 export interface AccessTokenPayload {
   sub: string;

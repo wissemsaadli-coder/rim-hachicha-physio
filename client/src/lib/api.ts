@@ -73,7 +73,7 @@ function buildUrl(path: string, query?: Query): string {
   return qs ? `${url}?${qs}` : url;
 }
 
-const NO_REFRESH = ['/auth/login', '/auth/refresh', '/auth/logout'];
+const NO_REFRESH = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/logout'];
 
 export async function apiRequest<T>(path: string, options: RequestOptions = {}, retry = true): Promise<T> {
   const { method = 'GET', body, query, signal } = options;

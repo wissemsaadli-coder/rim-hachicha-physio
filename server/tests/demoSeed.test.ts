@@ -1,5 +1,7 @@
 import { DateTime } from 'luxon';
 import { describe, expect, it } from 'vitest';
+import { DEMO_ACCOUNTS } from '../src/config/demo.js';
+import { ClinicSettings } from '../src/models/ClinicSettings.js';
 import { Appointment } from '../src/models/Appointment.js';
 import { Invoice } from '../src/models/Invoice.js';
 import { Notification } from '../src/models/Notification.js';
@@ -56,8 +58,12 @@ describe('demo seed', () => {
     expect(await Appointment.countDocuments({ status: 'confirmed', start: { $lt: now } })).toBeGreaterThan(0);
 
     // The team has unread booking requests.
-    const rim = await User.findOne({ role: 'admin' });
-    expect(await Notification.countDocuments({ recipient: rim!._id, type: 'appointment.requested', readAt: { $exists: false } })).toBe(summary.appointments.requested);
+    const admin = await User.findOne({ role: 'admin' });
+    expect(await Notification.countDocuments({ recipient: admin!._id, type: 'appointment.requested', readAt: { $exists: false } })).toBe(summary.appointments.requested);
+
+    // Every account offered on the sign-in page exists.
+    expect(await User.countDocuments({ email: { $in: DEMO_ACCOUNTS.map((a) => a.email) }, isActive: true })).toBe(DEMO_ACCOUNTS.length);
+    expect((await ClinicSettings.findOne())!.isDemo).toBe(true);
 
     // Demo accounts sign in with the documented password, a deactivated one cannot.
     const patient = await loginAs('+21698765432', DEMO_PASSWORD);

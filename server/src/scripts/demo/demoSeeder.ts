@@ -76,7 +76,7 @@ export async function seedDemo(options: { now?: Date; existingAdmin?: UserDocume
   // ---- Settings and working hours -------------------------------------------------
   await ClinicSettings.updateOne(
     { key: 'clinic' },
-    { $set: { ...CLINIC, sessionDurationMinutes: 60, defaultCapacity: 3, bookingWindowDays: 60, minBookingNoticeHours: 2, minCancelNoticeHours: 24, maxPendingRequestsPerPatient: 3 } },
+    { $set: { ...CLINIC, isDemo: true, sessionDurationMinutes: 60, defaultCapacity: 3, bookingWindowDays: 60, minBookingNoticeHours: 2, minCancelNoticeHours: 24, maxPendingRequestsPerPatient: 3 } },
     { upsert: true },
   );
   const settings = await getClinicSettings();

@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
 import { RedirectIfAuthenticated, RequireAuth, RequirePermission, RequireRole } from './auth/guards';
 import { PageLoader } from './components/ui/Spinner';
+import { BrandTheme } from './features/clinic/brand';
 import { PublicLayout } from './layouts/PublicLayout';
 import { HomePage } from './pages/public/HomePage';
 import { NotFoundPage } from './pages/public/NotFoundPage';
@@ -30,11 +31,14 @@ const MediaPage = lazy(() => import('./pages/app/MediaPage').then((m) => ({ defa
 const MessagingPage = lazy(() => import('./pages/app/MessagingPage').then((m) => ({ default: m.MessagingPage })));
 const ActivityPage = lazy(() => import('./pages/app/ActivityPage').then((m) => ({ default: m.ActivityPage })));
 const LoginPage = lazy(() => import('./pages/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
+const RegisterPage = lazy(() => import('./pages/auth/RegisterPage').then((m) => ({ default: m.RegisterPage })));
+const ClinicPage = lazy(() => import('./pages/app/ClinicPage').then((m) => ({ default: m.ClinicPage })));
 const ChangePasswordPage = lazy(() => import('./pages/auth/ChangePasswordPage').then((m) => ({ default: m.ChangePasswordPage })));
 
 export function AppRoutes() {
   return (
     <Suspense fallback={<PageLoader />}>
+      <BrandTheme />
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<HomePage />} />
@@ -48,6 +52,14 @@ export function AppRoutes() {
           element={
             <RedirectIfAuthenticated>
               <LoginPage />
+            </RedirectIfAuthenticated>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <RedirectIfAuthenticated fallback="/app/book">
+              <RegisterPage />
             </RedirectIfAuthenticated>
           }
         />
@@ -97,6 +109,9 @@ export function AppRoutes() {
             </Route>
             <Route path="messages" element={<RequireRole roles={['admin']} />}>
               <Route index element={<MessagingPage />} />
+            </Route>
+            <Route path="clinic" element={<RequireRole roles={['admin']} />}>
+              <Route index element={<ClinicPage />} />
             </Route>
             <Route path="team" element={<RequireRole roles={['admin']} />}>
               <Route index element={<UsersPage role="staff" />} />

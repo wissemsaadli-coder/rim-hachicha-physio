@@ -7,7 +7,7 @@ import { env } from '../config/env.js';
  * leak alone does not reveal them.
  */
 const key = Buffer.from(
-  hkdfSync('sha256', env.MESSAGING_ENCRYPTION_KEY ?? env.JWT_REFRESH_SECRET, 'rim-physio', 'messaging-secrets-v1', 32),
+  hkdfSync('sha256', env.MESSAGING_ENCRYPTION_KEY ?? env.JWT_REFRESH_SECRET, 'physio-platform', 'messaging-secrets-v1', 32),
 );
 
 export function sealSecret(plain: string): string {

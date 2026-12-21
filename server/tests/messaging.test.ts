@@ -30,7 +30,7 @@ beforeEach(() => {
 afterEach(() => setTransports(null));
 
 const fullSettings = {
-  email: { enabled: true, gmailAddress: 'cabinet.rim@gmail.com', senderName: 'Cabinet Rim Hachicha', appPassword: 'abcd efgh ijkl mnop' },
+  email: { enabled: true, gmailAddress: 'cabinet.exemple@gmail.com', senderName: 'Cabinet Exemple', appPassword: 'abcd efgh ijkl mnop' },
   whatsapp: {
     enabled: true,
     phoneNumberId: '106540352242922',
@@ -77,7 +77,7 @@ describe('messaging settings', () => {
     const text = JSON.stringify(res.body);
     expect(text).not.toContain('abcd');
     expect(text).not.toContain('EAAJB');
-    expect(res.body.settings.email).toMatchObject({ enabled: true, appPasswordSet: true, gmailAddress: 'cabinet.rim@gmail.com' });
+    expect(res.body.settings.email).toMatchObject({ enabled: true, appPasswordSet: true, gmailAddress: 'cabinet.exemple@gmail.com' });
     expect(res.body.settings.whatsapp).toMatchObject({ enabled: true, accessTokenSet: true, apiVersion: 'v26.0', defaultCountryCode: '216' });
     expect(res.body.suggestedTemplates.fr['appointment.reminder']).toContain('{{patient_name}}');
 
@@ -87,7 +87,7 @@ describe('messaging settings', () => {
     expect(openSecret(raw!.email.appPasswordSealed)).toBe('abcdefghijklmnop');
 
     // Leaving a secret out keeps it; null removes it, and the channel cannot stay on without it.
-    expect((await admin.agent.put('/api/messaging/settings').send({ email: { senderName: 'Rim' } })).body.settings.email.appPasswordSet).toBe(true);
+    expect((await admin.agent.put('/api/messaging/settings').send({ email: { senderName: 'Hela' } })).body.settings.email.appPasswordSet).toBe(true);
     expect((await admin.agent.put('/api/messaging/settings').send({ email: { appPassword: null } })).body.error.code).toBe('EMAIL_SETTINGS_INCOMPLETE');
     const off = await admin.agent.put('/api/messaging/settings').send({ email: { enabled: false, appPassword: null } });
     expect(off.body.settings.email).toMatchObject({ enabled: false, appPasswordSet: false });
@@ -292,12 +292,12 @@ describe('reminders', () => {
 describe('test messages', () => {
   it('sends a test email and reports provider errors', async () => {
     const admin = await adminWithMessaging();
-    const ok = await admin.agent.post('/api/messaging/test').send({ channel: 'email', to: 'rim@example.com', language: 'en' });
+    const ok = await admin.agent.post('/api/messaging/test').send({ channel: 'email', to: 'hela@example.com', language: 'en' });
     expect(ok.status).toBe(200);
     expect((sent[0]!.content as EmailContent).subject).toMatch(/^Test message/);
 
     failNext = new SendError('535-5.7.8 Username and Password not accepted', true, 'EMAIL_AUTH_FAILED');
-    const bad = await admin.agent.post('/api/messaging/test').send({ channel: 'email', to: 'rim@example.com' });
+    const bad = await admin.agent.post('/api/messaging/test').send({ channel: 'email', to: 'hela@example.com' });
     expect(bad.status).toBe(400);
     expect(bad.body.error).toMatchObject({ code: 'EMAIL_AUTH_FAILED', details: { message: expect.stringContaining('535') } });
 
@@ -314,11 +314,11 @@ describe('test messages before switching on', () => {
   it('lets the admin check saved credentials while the channel is still off', async () => {
     const admin = await adminWithMessaging();
     await admin.agent.put('/api/messaging/settings').send({ email: { enabled: false } });
-    const ok = await admin.agent.post('/api/messaging/test').send({ channel: 'email', to: 'rim@example.com' });
+    const ok = await admin.agent.post('/api/messaging/test').send({ channel: 'email', to: 'hela@example.com' });
     expect(ok.status).toBe(200);
     // Without credentials there is nothing to test.
     await admin.agent.put('/api/messaging/settings').send({ email: { appPassword: null } });
-    const none = await admin.agent.post('/api/messaging/test').send({ channel: 'email', to: 'rim@example.com' });
+    const none = await admin.agent.post('/api/messaging/test').send({ channel: 'email', to: 'hela@example.com' });
     expect(none.body.error.code).toBe('EMAIL_NOT_CONFIGURED');
   });
 });

@@ -1,8 +1,8 @@
 {
-  "name": "rim-hachicha-physio",
+  "name": "physio-platform",
   "private": true,
   "version": "0.1.0",
-  "description": "Physiotherapy clinic platform for Rim Hachicha (MERN)",
+  "description": "Website and practice management platform for physiotherapy clinics (MERN)",
   "workspaces": ["server", "client", "e2e"],
   "engines": { "node": ">=20" },
   "scripts": {
