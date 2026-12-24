@@ -12,6 +12,7 @@ SERVER=$!
 
 finish() {
   adb logcat -d > smoke/logcat.txt || true
+  grep -E 'FATAL EXCEPTION|AndroidRuntime|ReactNativeJS' smoke/logcat.txt | tail -40 || true
   adb exec-out screencap -p > smoke/last.png || true
   kill "$SERVER" || true
 }
@@ -30,7 +31,8 @@ find_on_screen() {
     if screen > smoke/ui.xml && python3 scripts/ui-find.py smoke/ui.xml "$1"; then return 0; fi
     sleep 1
   done
-  echo "Not on screen after 30 tries: $1" >&2
+  echo "Not on screen after 30 tries: $1. What is there:" >&2
+  python3 scripts/ui-find.py smoke/ui.xml >&2 || true
   return 1
 }
 see() { find_on_screen "$1" > /dev/null; echo "seen: $1"; }
@@ -54,10 +56,10 @@ shot 2-found
 tap 'Oui, continuer'
 tap 'E-mail ou numéro'
 adb shell input text 'amine@example.com'
-adb shell input keyevent KEYCODE_BACK
+adb shell input keyevent KEYCODE_ESCAPE
 tap 'Mot de passe'
 adb shell input text 'Demo-Pass-2026'
-adb shell input keyevent KEYCODE_BACK
+adb shell input keyevent KEYCODE_ESCAPE
 shot 3-login
 tap 'Se connecter'
 see 'Bonjour Amine'
