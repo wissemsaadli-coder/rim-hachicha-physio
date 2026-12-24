@@ -23,6 +23,9 @@ export const registerSchema = z
   })
   .strict();
 
+/** How the phone app presents its refresh token, where browsers use a cookie. */
+export const mobileTokenSchema = z.object({ refreshToken: z.string().min(20).max(200) }).strict();
+
 export const changePasswordSchema = z
   .object({
     currentPassword: z.string().min(1).max(128),

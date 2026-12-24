@@ -3,7 +3,8 @@
  *
  * The server only ever pushes; it ignores anything a browser sends. A socket
  * is signed in with the same httpOnly access-token cookie as the API (which is
- * why the socket lives under /api), and joins private rooms:
+ * why the socket lives under /api), or with the phone app's access token sent as
+ * `auth.token`, and joins private rooms:
  *   user:<id>        what concerns this person only (their notifications, their file)
  *   perm:<permission> what every team member holding that permission may see
  *   all              signed-in users, for changes without personal data (free seats)
@@ -39,9 +40,13 @@ const room = {
 
 let io: Server | null = null;
 
+function accessCookie(req: IncomingMessage): string | undefined {
+  return parseCookies(req.headers.cookie ?? '')[ACCESS_COOKIE];
+}
+
 /** The signed-in user behind a handshake, or null. Same rules as the API middleware. */
-async function authenticateHandshake(req: IncomingMessage) {
-  const token = parseCookies(req.headers.cookie ?? '')[ACCESS_COOKIE];
+async function authenticateHandshake(req: IncomingMessage, appToken: unknown) {
+  const token = typeof appToken === 'string' ? appToken : accessCookie(req);
   if (!token) return null;
   const payload = verifyAccessToken(token);
   if (!payload) return null;
@@ -55,18 +60,19 @@ export function initRealtime(server: HttpServer): Server {
     path: SOCKET_PATH,
     serveClient: false,
     cors: { origin: env.CORS_ORIGINS, credentials: true },
-    // Browsers send the cookie with any cross-site WebSocket: only our own pages may connect.
+    // Browsers send the cookie with any cross-site WebSocket: only our own pages may connect with it.
+    // The phone app announces an origin of its own but has no cookie; it must then give its token.
     allowRequest: (req, callback) => {
       const origin = req.headers.origin;
-      callback(null, !origin || env.CORS_ORIGINS.includes(origin));
+      callback(null, !origin || env.CORS_ORIGINS.includes(origin) || !accessCookie(req));
     },
-    // Nothing useful ever comes from the browser.
-    maxHttpBufferSize: 1024,
+    // Nothing useful ever comes from the client, except the app's token.
+    maxHttpBufferSize: 2048,
   });
 
   io.use(async (socket, next) => {
     try {
-      const auth = await authenticateHandshake(socket.request);
+      const auth = await authenticateHandshake(socket.request, socket.handshake.auth.token);
       if (!auth) return next(new Error('UNAUTHORIZED'));
       socket.data.userId = String(auth.user._id);
       socket.data.permissions = effectivePermissions(auth.user);

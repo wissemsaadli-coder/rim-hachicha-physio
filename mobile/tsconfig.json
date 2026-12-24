@@ -1,0 +1,15 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@shared/*": ["../client/src/lib/*"],
+      "@locales/*": ["../client/src/i18n/locales/*"],
+      "luxon": ["./src/types/luxon", "./node_modules/luxon"]
+    }
+  },
+  "include": ["src", "tests", "vitest.config.mts", "app.config.ts", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}
