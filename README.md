@@ -14,6 +14,7 @@ Built with the MERN stack (MongoDB, Express, React, Node.js) and TypeScript, in 
 | Management: patients, agenda, recurring working hours, booking requests | Admin and staff | Done |
 | Management: patient file (plans, sessions, appointments, bills), billing and payments | Admin and staff | Done |
 | Management: website pages, images and videos | Admin (and staff given `content.write`) | Done |
+| Mobile app for Android and iPhone, see [mobile/README.md](mobile/README.md) | Patients and team | Done, not in the stores yet |
 
 ### Roles and permissions
 
@@ -95,6 +96,7 @@ The admin sets everything up on **Messages et rappels** (`/app/messages`); nothi
 ```
 server/   Express + Mongoose REST API (TypeScript)
 client/   React + Vite + Tailwind single-page app (TypeScript)
+mobile/   Android and iPhone app, Expo + React Native (TypeScript), with its own package-lock
 e2e/      Playwright end-to-end tests of both together
 ```
 
@@ -155,6 +157,7 @@ Run `npx playwright install chromium` once in `e2e/` first. Set `E2E_MONGODB_URI
 
 - Passwords hashed with bcrypt (12 rounds); policy of 10+ characters with a letter and a digit.
 - Short-lived access token (15 min) and rotating refresh token, both in `httpOnly`, `SameSite=Strict` cookies (`Secure` in production). A reused refresh token revokes the whole session family.
+- The mobile app cannot use those cookies: with `X-Client: mobile` it receives the same tokens in the response body instead, sends the access token as `Authorization: Bearer`, and keeps them in the phone's secure storage. A browser session never exposes its tokens this way: a request carrying the header gets no cookies and cookies are never turned into tokens.
 - Every request reloads the user, so disabling an account, changing permissions or changing a password takes effect immediately.
 - Account lockout after 5 failed sign-ins (15 min) and rate limiting on auth endpoints; identical errors for unknown accounts and wrong passwords.
 - CSRF protection: SameSite cookies plus a required `X-Requested-With` header on every state-changing request, with a strict CORS allow-list.

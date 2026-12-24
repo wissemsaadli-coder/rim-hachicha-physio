@@ -1,0 +1,50 @@
+{
+  "name": "@physio/mobile",
+  "private": true,
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@formatjs/intl-locale": "^5.6.1",
+    "@formatjs/intl-pluralrules": "^8.0.0",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@tanstack/react-query": "^5.108.9",
+    "expo": "~58.1.5",
+    "expo-build-properties": "~58.0.12",
+    "expo-constants": "~58.0.16",
+    "expo-linking": "~58.0.18",
+    "expo-localization": "~58.0.5",
+    "expo-router": "~58.1.2",
+    "expo-secure-store": "~58.0.4",
+    "expo-splash-screen": "~58.0.16",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "i18next": "^27.2.16",
+    "lucide-react-native": "^1.96.0",
+    "luxon": "^3.7.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-i18next": "^18.0.4",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "~0.21.4",
+    "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.6",
+    "@types/react": "~19.3.0",
+    "oxlint": "^1.99.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

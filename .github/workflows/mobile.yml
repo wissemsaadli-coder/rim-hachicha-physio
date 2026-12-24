@@ -1,0 +1,115 @@
+name: Mobile app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mobile/**'
+      # Shared with the website: translations, types and formatting.
+      - 'client/src/i18n/**'
+      - 'client/src/lib/**'
+      - '.github/workflows/mobile.yml'
+  pull_request:
+    paths:
+      - 'mobile/**'
+      - 'client/src/i18n/**'
+      - 'client/src/lib/**'
+      - '.github/workflows/mobile.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EXPO_NO_TELEMETRY: 1
+
+defaults:
+  run:
+    working-directory: mobile
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: mobile/.nvmrc
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Bundle for iPhone
+        run: npx expo export --platform ios --output-dir /tmp/ios
+
+  # A test build that installs on any Android phone, next to the store app.
+  # It is signed with Android's public debug key, so it can never be published by mistake.
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      APP_VARIANT: preview
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: mobile/.nvmrc
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+      - name: Build
+        # Real phones are arm; x86_64 is for the emulator below.
+        run: ./gradlew app:assembleRelease --no-daemon -PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64
+        working-directory: mobile/android
+      - run: cp android/app/build/outputs/apk/release/app-release.apk physiotherapy-test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: physiotherapy-android-test
+          path: mobile/physiotherapy-test.apk
+          retention-days: 30
+
+  # Separate from the build, so that a failure here can be run again on its own.
+  emulator:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: physiotherapy-android-test
+          path: mobile
+      - name: Let the emulator use the machine's virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Start the app on an Android emulator
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          disable-animations: true
+          working-directory: mobile
+          script: bash scripts/android-smoke.sh physiotherapy-test.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-emulator-screens
+          path: mobile/smoke
+          if-no-files-found: ignore
+          retention-days: 7

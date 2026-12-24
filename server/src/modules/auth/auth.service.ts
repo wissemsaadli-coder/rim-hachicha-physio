@@ -94,14 +94,18 @@ export async function login(
  * A visitor opens their own patient account. They get the rights of any patient:
  * their own data only, and appointment requests that the clinic accepts or not.
  */
-export async function register(req: Request, input: z.infer<typeof registerSchema>): Promise<{ user: UserDocument; tokens: IssuedTokens }> {
+export async function register(
+  req: Request,
+  input: z.infer<typeof registerSchema>,
+  rememberMe = false,
+): Promise<{ user: UserDocument; tokens: IssuedTokens }> {
   if (!(await getClinicSettings()).allowSignup) throw AppError.forbidden('SIGNUP_CLOSED');
   const { password, ...profile } = input;
   const user = new User({ ...profile, role: 'client', selfRegistered: true, lastLoginAt: new Date() });
   await user.setPassword(password);
   // A phone or email already in use fails on the unique index (DUPLICATE_VALUE).
   await user.save();
-  const tokens = await issueTokens(req, user, false, randomUUID());
+  const tokens = await issueTokens(req, user, rememberMe, randomUUID());
   await audit(req, { action: 'user.registered', actor: user._id, patient: user._id, targetType: 'User', targetId: user._id });
   realtime.patientsChanged();
   return { user, tokens };

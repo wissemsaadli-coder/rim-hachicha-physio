@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { hasPermission, type Permission, type Role } from '../config/permissions.js';
-import { ACCESS_COOKIE, verifyAccessToken } from '../modules/auth/tokens.js';
+import { accessTokenOf, verifyAccessToken } from '../modules/auth/tokens.js';
 import { User, type UserDocument } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 
@@ -14,11 +14,11 @@ declare module 'express-serve-static-core' {
 const PASSWORD_CHANGE_ALLOWLIST = new Set(['/api/auth/me', '/api/auth/change-password', '/api/auth/logout']);
 
 /**
- * Loads the user from the access token cookie on every request, so a
+ * Loads the user from the access token on every request, so a
  * deactivation, role change or password change takes effect immediately.
  */
 export async function authenticate(req: Request, _res: Response, next: NextFunction) {
-  const token = req.cookies?.[ACCESS_COOKIE] as string | undefined;
+  const token = accessTokenOf(req);
   if (!token) return next(AppError.unauthorized());
   const payload = verifyAccessToken(token);
   if (!payload) return next(AppError.unauthorized('TOKEN_INVALID'));

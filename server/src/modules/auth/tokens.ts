@@ -1,4 +1,4 @@
-import type { CookieOptions, Response } from 'express';
+import type { CookieOptions, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { env, isProduction } from '../../config/env.js';
 import type { Role } from '../../config/permissions.js';
@@ -7,6 +7,25 @@ export const ACCESS_COOKIE = 'access_token';
 export const REFRESH_COOKIE = 'refresh_token';
 const JWT_ISSUER = 'physio-platform-api';
 const JWT_AUDIENCE = 'physio-platform-web';
+
+/**
+ * The phone app has no browser protecting cookies for it. It says so with this
+ * header, receives its tokens in the response body and keeps them in the
+ * phone's secure storage. The two ways never mix: a mobile request is never
+ * answered from cookies, so a script on the website cannot use this header to
+ * read the tokens the httpOnly cookies hide.
+ */
+export const CLIENT_HEADER = 'x-client';
+
+export function isMobileClient(req: Request): boolean {
+  return req.get(CLIENT_HEADER) === 'mobile';
+}
+
+/** The access token of a request: the app's Authorization header, or the browser's cookie. */
+export function accessTokenOf(req: Request): string | undefined {
+  const bearer = /^Bearer (\S+)$/.exec(req.get('authorization') ?? '');
+  return bearer?.[1] ?? (req.cookies?.[ACCESS_COOKIE] as string | undefined);
+}
 
 export interface AccessTokenPayload {
   sub: string;

@@ -79,6 +79,23 @@ describe('real-time updates', () => {
     await expect(open(cookie)).resolves.toBeDefined();
   });
 
+  it('accepts the phone app with its token, from any origin but never with a browser cookie', async () => {
+    const { cookie } = await signIn();
+    const token = /access_token=([^;]+)/.exec(cookie)![1]!;
+    const fromApp = (auth: Record<string, unknown>, extraHeaders: Record<string, string> = {}) => {
+      const socket = connect(url, { path: SOCKET_PATH, transports: ['websocket'], reconnection: false, auth, extraHeaders: { origin: url, ...extraHeaders } });
+      sockets.push(socket);
+      return new Promise((resolve, reject) => {
+        socket.on('connect', () => resolve(socket));
+        socket.on('connect_error', reject);
+      });
+    };
+    await expect(fromApp({ token })).resolves.toBeDefined();
+    await expect(fromApp({})).rejects.toThrow('UNAUTHORIZED');
+    await expect(fromApp({ token: 'forged.token.value' })).rejects.toThrow('UNAUTHORIZED');
+    await expect(fromApp({ token }, { cookie })).rejects.toThrow();
+  });
+
   it('pushes a booking request to the team, and only seat counts to other patients', async () => {
     await AvailabilityRule.create({ weekdays: [1, 2, 3, 4, 5, 6, 7], startTime: '14:00', isActive: true });
     const admin = await signIn({ role: 'admin' });
