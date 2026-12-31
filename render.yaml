@@ -1,0 +1,40 @@
+# The API on Render's free plan, for a demo. See docs/free-demo.md.
+services:
+  - type: web
+    name: physio-demo-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    # Render sets NODE_ENV=production during the build too; the compiler is a dev dependency.
+    buildCommand: npm ci --include=dev -w server && npm run build -w server
+    startCommand: node server/dist/index.js
+    healthCheckPath: /api/health
+    buildFilter:
+      paths:
+        - server/**
+        - package.json
+        - package-lock.json
+        - render.yaml
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Asked for when the service is created.
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: MESSAGING_ENCRYPTION_KEY
+        generateValue: true
+      # Netlify, then Render's own proxies. Too high is harmless on a demo; too low would
+      # count all visitors as one address and block sign-in for everyone after a few errors.
+      - key: TRUST_PROXY
+        value: 4
+      - key: DEMO_MODE
+        value: "true"
+      # Creates the demo clinic at the first start, and starts afresh after a day.
+      - key: DEMO_RESET_HOURS
+        value: 24

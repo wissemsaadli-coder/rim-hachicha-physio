@@ -35,6 +35,11 @@ const envSchema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((v) => v === 'true'),
+  /**
+   * With DEMO_MODE: fill an empty database with the demo clinic at startup, and start
+   * afresh when that data is older than this many hours. 0 leaves the data alone.
+   */
+  DEMO_RESET_HOURS: z.coerce.number().min(0).default(0),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).optional(),
 });
 

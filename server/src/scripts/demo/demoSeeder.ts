@@ -479,6 +479,9 @@ export async function seedDemo(options: { now?: Date; existingAdmin?: UserDocume
 
   const activity = await seedActivityLog({ now, timezone: tz, rng });
 
+  // Last: a demo without this date was interrupted half-way.
+  await ClinicSettings.updateOne({ key: 'clinic' }, { $set: { demoSeededAt: now } });
+
   const appointments: Record<string, number> = {};
   for (const a of appointmentDocs) appointments[a.status!] = (appointments[a.status!] ?? 0) + 1;
   return {

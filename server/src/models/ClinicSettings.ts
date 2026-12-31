@@ -43,6 +43,8 @@ export interface IClinicSettings {
   allowSignup: boolean;
   /** Set by the demo seed only: this database holds made-up data with public passwords. */
   isDemo?: boolean;
+  /** When the demo seed finished. Missing on a demo whose seed was interrupted. */
+  demoSeededAt?: Date;
   clinicAddress?: string;
   clinicPhone?: string;
   clinicEmail?: string;
@@ -68,6 +70,7 @@ const clinicSettingsSchema = new Schema<IClinicSettings>(
     brandColor: { type: String, enum: BRAND_COLORS, default: 'teal' },
     allowSignup: { type: Boolean, default: true },
     isDemo: { type: Boolean },
+    demoSeededAt: { type: Date },
     clinicAddress: { type: String, trim: true, maxlength: 300 },
     clinicPhone: { type: String, trim: true, maxlength: 30 },
     clinicEmail: { type: String, trim: true, maxlength: 254 },
@@ -81,6 +84,7 @@ const clinicSettingsSchema = new Schema<IClinicSettings>(
         delete ret.__v;
         delete ret.key;
         delete ret.isDemo;
+        delete ret.demoSeededAt;
         return ret;
       },
     },

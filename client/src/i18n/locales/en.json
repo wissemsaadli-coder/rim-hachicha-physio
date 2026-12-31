@@ -1,4 +1,8 @@
 {
+  "wake": {
+    "title": "The server is waking up",
+    "text": "It goes to sleep when nobody uses it. This takes about a minute, and the page will open by itself."
+  },
   "common": {
     "appName": "Physiotherapy practice",
     "appTagline": "Physiotherapy",

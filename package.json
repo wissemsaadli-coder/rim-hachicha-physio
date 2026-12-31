@@ -7,6 +7,8 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "dev": "npm run dev --workspace server & npm run dev --workspace client",
+    "dev:server": "npm run dev --workspace server",
+    "dev:client": "npm run dev --workspace client",
     "build": "npm run build -w server -w client",
     "test": "npm run test -w server -w client",
     "lint": "npm run lint -w server -w client",
