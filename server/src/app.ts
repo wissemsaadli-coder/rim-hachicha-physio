@@ -51,6 +51,13 @@ export function createApp(): Express {
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
 
+  // Answers hold personal data: no proxy or CDN in front of the API may keep a copy.
+  // The few public routes (website content, images) set their own header.
+  app.use('/api', (_req, res, next) => {
+    res.set('Cache-Control', 'private, no-store');
+    next();
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', db: mongoose.connection.readyState === 1 ? 'up' : 'down' });
   });

@@ -118,6 +118,16 @@ export const api = {
   delete: <T>(path: string) => apiRequest<T>(path, { method: 'DELETE' }),
 };
 
+/** Whether the API answers. A sleeping host may reply with an error or its own waiting page instead. */
+export async function isServerUp(signal?: AbortSignal): Promise<boolean> {
+  try {
+    const res = await fetch(`${API_URL}/health`, { cache: 'no-store', signal });
+    return res.ok && ((await res.json()) as { status?: string }).status === 'ok';
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Sends one file as multipart form data, reporting progress (0 to 1).
  * XMLHttpRequest is used because fetch cannot report upload progress.

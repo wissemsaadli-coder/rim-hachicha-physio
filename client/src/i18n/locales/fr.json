@@ -1,4 +1,8 @@
 {
+  "wake": {
+    "title": "Le serveur se réveille",
+    "text": "Il se met en veille quand personne ne l'utilise. Comptez environ une minute, la page s'ouvrira toute seule."
+  },
   "common": {
     "appName": "Cabinet de kinésithérapie",
     "appTagline": "Kinésithérapie",

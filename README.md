@@ -107,8 +107,11 @@ npm install                       # installs both workspaces
 cp server/.env.example server/.env   # then set MONGODB_URI and the two JWT secrets
 npm run seed:admin                # creates the first admin from SEED_ADMIN_* variables
 npm run seed:content              # optional: starter service and condition pages
-npm run dev                       # API on :4000, web app on http://localhost:5173
+npm run dev:server                # API on :4000
+npm run dev:client                # in a second terminal: web app on http://localhost:5173
 ```
+
+On macOS and Linux, `npm run dev` starts both in one terminal.
 
 Mongoose creates the collections and indexes automatically on first use.
 
@@ -130,6 +133,8 @@ To show the product to a prospect, set `DEMO_MODE=true` in `server/.env` on a da
 - The accounts appear only when **both** the setting is on and the database was made by the demo seed. In production the API refuses to start with one and not the other, so a real clinic can neither show these accounts nor run on them.
 - Visitors share the accounts, so passwords, sign-in details and message settings of the demo cannot be changed, file uploads are off, and wrong passwords do not lock an account. Everything else can be tried.
 - Visitors' changes stay until the demo is reset. On a public demo, run `npm run seed:demo -- --reset` every night (cron). In production it runs only with `DEMO_MODE=true`, and wipes only a database made by the demo seed.
+
+To put a demo online for free (web app on Netlify, API on Render), follow [docs/free-demo.md](docs/free-demo.md). There, `DEMO_RESET_HOURS` replaces the cron job.
 
 ### Useful scripts
 

@@ -60,6 +60,9 @@ export function initRealtime(server: HttpServer): Server {
       const origin = req.headers.origin;
       callback(null, !origin || env.CORS_ORIGINS.includes(origin));
     },
+    // Below the 25 s default: proxies that only pass plain HTTP (Netlify) cut requests at
+    // 26 s, and a waiting socket request lasts one ping interval.
+    pingInterval: 20_000,
     // Nothing useful ever comes from the browser.
     maxHttpBufferSize: 1024,
   });
