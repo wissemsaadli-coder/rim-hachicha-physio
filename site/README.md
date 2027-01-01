@@ -29,7 +29,7 @@ npm test               # browser, accessibility and security tests
 2. Set **Base directory** to `site`. Netlify then reads `site/netlify.toml`; leave the other settings as they are. No variable is needed.
 3. Deploy. With your own domain, add it in Netlify and deploy once more, so that the addresses given to search engines are the right ones.
 
-Before the first deploy, confirm the prices in `config.json` and whether they include VAT.
+Before the first deploy, decide how the page should mention VAT: it does not say whether the prices include it.
 
 ## Security
 
