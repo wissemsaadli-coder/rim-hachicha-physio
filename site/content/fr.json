@@ -1,0 +1,143 @@
+{
+  "title": "Physiotherapy : l’application et le site web des cabinets de kinésithérapie",
+  "description": "Rendez-vous en ligne, dossiers patients, exercices, rappels et factures en dinars, avec le site web de votre cabinet. En français, en arabe et en anglais.",
+  "skip": "Aller au contenu",
+  "language": "Langue",
+  "menu": "Menu",
+  "nav": { "features": "Fonctions", "site": "Votre site", "demo": "Démo", "pricing": "Tarifs", "faq": "Questions", "contact": "Contact" },
+  "hero": {
+    "title": "Gardez vos mains sur vos patients, pas sur le téléphone.",
+    "text": "Physiotherapy est l’application et le site web de votre cabinet de kinésithérapie : rendez-vous en ligne, dossiers, exercices, rappels et factures en dinars.",
+    "demo": "Essayer la démo",
+    "contact": "Demander une présentation",
+    "altDesktop": "Le tableau de bord du cabinet : rendez-vous du jour, demandes à traiter, montant à encaisser et graphique des revenus.",
+    "altPhone": "Sur le téléphone d’un patient : le calendrier des créneaux libres."
+  },
+  "film": {
+    "title": "Et si le patient, c’était votre cabinet ?",
+    "text": "Téléphone qui sonne en pleine séance, agenda débordé, factures égarées : une minute pour voir le diagnostic et le traitement.",
+    "label": "Le film de présentation, 60 secondes",
+    "play": "Lire la vidéo"
+  },
+  "videoNote": "",
+  "features": [
+    {
+      "id": "booking",
+      "title": "Votre agenda répond, même à 23 h 47.",
+      "text": "Le patient voit les places libres et demande la sienne depuis son téléphone. Vous acceptez ou refusez en un clic : rien n’est confirmé sans vous.",
+      "points": ["Plusieurs patients par créneau, si vous le souhaitez", "Le nom des autres patients n’est jamais affiché", "Par téléphone, votre secrétaire réserve à la place du patient"],
+      "img": "req", "alt": "La liste des demandes de rendez-vous, avec les boutons Refuser et Accepter.",
+      "video": "Vidéo « 23 h 47 » : un patient demande son rendez-vous la nuit, le cabinet l’accepte le matin."
+    },
+    {
+      "id": "reminders",
+      "title": "Les lapins restent au terrier.",
+      "text": "Chaque patient reçoit un rappel avant sa séance, par e-mail ou WhatsApp, dans sa langue. Vous réglez le délai une fois, l’application s’occupe du reste.",
+      "points": ["Rappel envoyé 24 heures avant, ou au moment que vous choisissez", "Réponse à une demande et annulation annoncées automatiquement", "Une annulation vous prévient, et la place se libère"],
+      "img": "rem", "alt": "Les réglages des rappels et des messages automatiques.",
+      "video": "Vidéo « Le lapin » : la salle d’attente se remplit de lapins, puis les rappels partent tout seuls."
+    },
+    {
+      "id": "exercises",
+      "title": "« C’était lesquels, déjà ? » Ils ont la réponse.",
+      "text": "Le patient retrouve sur son téléphone ses exercices, ses séances et la prochaine étape de sa rééducation. Il arrive mieux préparé et comprend ses progrès.",
+      "points": ["Exercices à la maison, séance par séance", "Plan de traitement par étapes, avec l’avancement", "Vos notes internes restent invisibles pour lui"],
+      "img": "plan", "alt": "Un plan de traitement : progression, prochaine étape, objectifs et étapes de la rééducation.",
+      "video": "Vidéo « Oui, oui » : les excuses des patients, puis leurs exercices écrits dans leur téléphone."
+    },
+    {
+      "id": "billing",
+      "title": "Aucune séance oubliée sur la facture.",
+      "text": "L’application garde la liste des séances non facturées. Vous les ajoutez en un clic, et elle calcule en dinars ce qui est payé et ce qui reste dû.",
+      "points": ["Facture à imprimer ou à enregistrer en PDF, avec votre matricule fiscal", "Paiement en plusieurs fois : espèces, chèque, carte ou virement", "Le reste à payer de chaque patient, toujours à jour"],
+      "img": "bill", "alt": "La page Facturation : total facturé, encaissé et restant, puis la liste des factures.",
+      "video": "Vidéo « Le genou » : le kiné se souvient de chaque genou, l’application se souvient des factures."
+    }
+  ],
+  "site": {
+    "title": "Votre cabinet a aussi son site web.",
+    "text": "Vos soins, les pathologies que vous traitez, vos horaires et la prise de rendez-vous. Vous changez textes, photos et vidéos vous-même, sans informaticien.",
+    "pick": "Choisissez une couleur pour voir le site changer",
+    "colors": { "teal": "Turquoise", "blue": "Bleu", "violet": "Violet", "rose": "Rose", "green": "Vert" },
+    "alt": "La page d’accueil du site d’un cabinet",
+    "points": [
+      ["Votre nom, votre logo", "Le site est au nom de votre cabinet, pas au nôtre."],
+      ["Des pages déjà rédigées", "Quatre soins et cinq pathologies, à relire et à adapter : ligament croisé, cheville, lombalgie, épaule, prothèse."],
+      ["Français, arabe, anglais", "L’arabe s’affiche de droite à gauche, sur le site comme dans l’application."]
+    ],
+    "altArabic": "L’espace patient en arabe, sur un téléphone."
+  },
+  "trust": {
+    "title": "Chacun voit seulement ce qui le concerne.",
+    "text": "Votre secrétaire n’a pas besoin des mêmes accès que votre assistant. Vous cochez ce que chaque personne peut voir et faire.",
+    "alt": "Les autorisations d’un membre de l’équipe, à cocher une par une.",
+    "points": [
+      ["Une base de données par cabinet", "Vos dossiers ne sont pas mélangés avec ceux d’un autre cabinet."],
+      ["Un journal d’activité", "Vous savez qui a fait quoi, et quand."],
+      ["Des comptes protégés", "Plusieurs mots de passe faux de suite, et le compte se bloque un moment."]
+    ]
+  },
+  "demo": {
+    "title": "Essayez-la maintenant, sans inscription.",
+    "text": "La démo est un cabinet fictif que vous pouvez utiliser librement. Entrez en un clic comme :",
+    "roles": [
+      ["Kinésithérapeute", "Le cabinet entier"],
+      ["Secrétaire", "L’accueil et l’agenda"],
+      ["Assistant", "Les séances et le suivi"],
+      ["Patient", "Ses rendez-vous et ses exercices"]
+    ],
+    "button": "Ouvrir la démo",
+    "note": "La première ouverture peut prendre environ une minute. N’y saisissez aucune vraie donnée de patient : la démo est publique et remise à zéro régulièrement."
+  },
+  "pricing": {
+    "title": "Un seul abonnement, tout compris.",
+    "text": "Le même contenu au mois ou à l’année.",
+    "currency": "DT",
+    "month": "Au mois", "perMonth": "par mois",
+    "year": "À l’année", "perYear": "par an",
+    "saving": "Vous économisez {amount} DT par an",
+    "includedTitle": "Dans les deux cas",
+    "included": ["L’application, pour vous, votre équipe et vos patients", "Le site web de votre cabinet", "L’hébergement et les sauvegardes", "Les mises à jour et l’assistance"],
+    "setupTitle": "Mise en place",
+    "setup": "{amount} DT, une seule fois : votre site, vos couleurs, vos horaires, vos tarifs et une séance de formation.",
+    "offer": "Offre de lancement : la mise en place est offerte aux {n} premiers cabinets qui choisissent l’année, en échange de leur témoignage.",
+    "extra": "Les messages WhatsApp demandent un compte WhatsApp Business, et Meta peut facturer leur envoi.",
+    "button": "En parler avec nous",
+    "hidden": "Dites-nous comment vous travaillez, et nous vous envoyons un tarif clair.",
+    "hiddenTitle": "Un tarif pour votre cabinet."
+  },
+  "faq": {
+    "title": "Les questions qu’on nous pose",
+    "items": [
+      ["Faut-il installer quelque chose ?", "Non. Tout s’ouvre dans un navigateur, sur ordinateur, tablette ou téléphone."],
+      ["Un patient peut-il prendre un rendez-vous sans mon accord ?", "Non. Il envoie une demande et sa place est gardée jusqu’à votre réponse. Vous pouvez aussi fermer l’inscription en ligne et créer vous-même les comptes."],
+      ["Et mes patients qui n’ont pas d’e-mail ?", "Un numéro de téléphone suffit pour créer un compte. Vous ou votre secrétaire pouvez aussi tout faire à leur place."],
+      ["Les patients peuvent-ils payer en ligne ?", "Non. Ils paient au cabinet, et vous enregistrez le paiement dans l’application."],
+      ["Que dois-je prévoir pour les rappels ?", "Un compte Gmail au nom du cabinet pour les e-mails. WhatsApp est facultatif : il demande un compte WhatsApp Business chez Meta et un numéro réservé à cet usage."]
+    ]
+  },
+  "contact": {
+    "title": "Montrez-nous votre semaine, nous vous montrons l’application.",
+    "text": "Une présentation dure environ 15 minutes, à votre cabinet ou à distance.",
+    "call": "Appeler", "email": "E-mail", "whatsapp": "WhatsApp",
+    "name": "Votre nom", "clinic": "Cabinet et ville", "message": "Votre message", "optional": "facultatif",
+    "sendWhatsapp": "Écrire sur WhatsApp", "sendEmail": "Écrire par e-mail",
+    "formNote": "Le bouton ouvre WhatsApp ou votre messagerie avec le message prêt. Rien n’est envoyé ni enregistré par ce site.",
+    "nameError": "Indiquez votre nom pour que nous sachions à qui répondre.",
+    "greeting": "Bonjour, je suis {name}.", "clinicLine": "Cabinet : {clinic}", "default": "Je voudrais une présentation de l’application Physiotherapy.",
+    "subject": "Demande de présentation Physiotherapy"
+  },
+  "footer": { "line": "Le site et l’application des cabinets de kinésithérapie.", "fiction": "Les cabinets et les patients montrés sur les écrans sont fictifs.", "privacy": "Confidentialité", "home": "Retour à l’accueil" },
+  "privacy": {
+    "title": "Confidentialité de ce site",
+    "description": "Ce que le site de présentation de Physiotherapy fait, et ne fait pas, de vos données.",
+    "items": [
+      ["Pas de cookies ni de suivi", "Ce site ne dépose aucun cookie, n’utilise aucun outil de mesure d’audience et ne charge rien depuis d’autres sites."],
+      ["Le formulaire de contact", "Ce que vous écrivez reste dans votre navigateur. Le bouton prépare un message dans WhatsApp ou dans votre messagerie, et c’est vous qui l’envoyez. Nous l’utilisons seulement pour vous répondre."],
+      ["L’hébergeur", "Comme pour tout site web, l’hébergeur reçoit l’adresse IP des visiteurs pour afficher les pages et protéger le service."],
+      ["La démo", "La démo est un site séparé, qui utilise des cookies pour la connexion. Ses comptes sont partagés par tous les visiteurs : n’y saisissez aucune donnée réelle."],
+      ["Vos droits", "Pour savoir ce que nous gardons de nos échanges, le corriger ou le faire effacer, écrivez-nous à"]
+    ]
+  },
+  "notFound": { "title": "Cette page n’existe pas.", "text": "Le lien est peut-être ancien." }
+}

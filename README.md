@@ -96,6 +96,7 @@ The admin sets everything up on **Messages et rappels** (`/app/messages`); nothi
 server/   Express + Mongoose REST API (TypeScript)
 client/   React + Vite + Tailwind single-page app (TypeScript)
 e2e/      Playwright end-to-end tests of both together
+site/     Public sales website for the product, static and separate from the app (see site/README.md)
 ```
 
 ## Getting started
