@@ -29,8 +29,6 @@ npm test               # browser, accessibility and security tests
 2. Set **Base directory** to `site`. Netlify then reads `site/netlify.toml`; leave the other settings as they are. No variable is needed.
 3. Deploy. With your own domain, add it in Netlify and deploy once more, so that the addresses given to search engines are the right ones.
 
-Before the first deploy, decide how the page should mention VAT: it does not say whether the prices include it.
-
 ## Security
 
 No server code, form handler, cookie, analytics or outside file. The contact form only prepares a WhatsApp or email message that the visitor sends. The content policy allows the site's own files and nothing else, so an injected script would neither run nor send data out. `tests/security.spec.mjs` attacks the site on each of these points.
