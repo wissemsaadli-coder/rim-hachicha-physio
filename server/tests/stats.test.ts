@@ -61,8 +61,10 @@ describe('dashboard statistics', () => {
 
     const todayAt = t.startOf('day').set({ hour: 14 });
     await appointment(pid, aid, todayAt, 'confirmed');
-    await appointment(pid, aid, t.startOf('month').plus({ hours: 9 }), 'completed');
-    await appointment(pid, aid, t.startOf('month').plus({ days: 1, hours: 9 }), 'no_show');
+    // Two other days of this month: on the 1st or the 2nd, one of them would be today.
+    const [day1, day2] = [1, 2, 3].filter((d) => d !== t.day);
+    await appointment(pid, aid, t.startOf('month').set({ day: day1, hour: 9 }), 'completed');
+    await appointment(pid, aid, t.startOf('month').set({ day: day2, hour: 9 }), 'no_show');
     await appointment(pid, aid, t.startOf('month').minus({ months: 1 }).plus({ hours: 9 }), 'completed');
     await appointment(pid, aid, t.plus({ days: 2 }).startOf('day').set({ hour: 14 }), 'requested');
     await appointment(pid, aid, t.plus({ days: 3 }).startOf('day').set({ hour: 14 }), 'cancelled');
